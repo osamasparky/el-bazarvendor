@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:intl/intl.dart';
 import 'package:zeina_seller/main.export.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -68,7 +67,8 @@ class LocaleNotifier extends Notifier<Locale> {
   Locale build() {
     final l = _pref.getString(_key);
     return Locale.fromSubtags(
-      languageCode: l ?? Intl.getCurrentLocale(),
+      // El-Bazar is Arabic first.
+      languageCode: l ?? AppLang.ar,
     );
   }
 

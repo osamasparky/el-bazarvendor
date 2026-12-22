@@ -20,458 +20,467 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'ar';
 
-  static String m0(data) => "تسمية الحقل ${data}";
+  static String m0(data) => "عنوان الخانة${data}";
 
-  static String m1(data) => "اسم الحقل ${data}";
+  static String m1(data) => "اسم الخانة${data}";
 
-  static String m2(data) => "نوع الحقل ${data}";
+  static String m2(data) => "نوع الخانة${data}";
 
-  static String m3(data) => "خيارات الحقل ${data}";
+  static String m3(data) => "اختيارات الخانة${data}";
 
-  static String m4(data) => "الحقل المطلوب ${data}";
+  static String m4(data) => "خانة مطلوبة${data}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
-        "Product": MessageLookupByLibrary.simpleMessage("منتج"),
-        "account_settlement":
-            MessageLookupByLibrary.simpleMessage("تسوية الحساب"),
-        "action": MessageLookupByLibrary.simpleMessage("فعل"),
-        "active": MessageLookupByLibrary.simpleMessage("نشيط"),
-        "addAttribute": MessageLookupByLibrary.simpleMessage("إضافة السمة"),
-        "addCustomData":
-            MessageLookupByLibrary.simpleMessage("أضف بيانات مخصصة"),
-        "addNew": MessageLookupByLibrary.simpleMessage("أضف جديد"),
-        "addValue": MessageLookupByLibrary.simpleMessage("أضف القيمة"),
-        "add_a_categories_first":
-            MessageLookupByLibrary.simpleMessage("أضف فئات أولاً"),
-        "add_attribute": MessageLookupByLibrary.simpleMessage("إضافة السمة"),
-        "add_basic_info":
-            MessageLookupByLibrary.simpleMessage("أضف المعلومات الأساسية"),
-        "add_digital_product":
-            MessageLookupByLibrary.simpleMessage("إضافة المنتج الرقمي"),
-        "add_new_attribute":
-            MessageLookupByLibrary.simpleMessage("أضف سمة جديدة"),
-        "add_physical_product":
-            MessageLookupByLibrary.simpleMessage("أضف المنتج المادي"),
-        "add_product": MessageLookupByLibrary.simpleMessage("أضف المنتج"),
-        "add_product_title":
-            MessageLookupByLibrary.simpleMessage("تنويع مخزونك ، وارفع متجرك!"),
-        "add_warranty_policy":
-            MessageLookupByLibrary.simpleMessage("أضف سياسة الضمان للمنتج"),
-        "added": MessageLookupByLibrary.simpleMessage("وأضاف"),
-        "address": MessageLookupByLibrary.simpleMessage("عنوان"),
-        "all": MessageLookupByLibrary.simpleMessage("الجميع"),
-        "all_currency": MessageLookupByLibrary.simpleMessage("كل العملة"),
-        "all_language": MessageLookupByLibrary.simpleMessage("كل اللغة"),
-        "all_order": MessageLookupByLibrary.simpleMessage("كل الترتيب"),
-        "all_order_overview":
-            MessageLookupByLibrary.simpleMessage("كل نظرة عامة على الطلب"),
-        "all_product": MessageLookupByLibrary.simpleMessage("كل المنتج"),
-        "all_transaction_log":
-            MessageLookupByLibrary.simpleMessage("كل سجل المعاملات"),
-        "all_withdraw":
-            MessageLookupByLibrary.simpleMessage("جميع قائمة الانسحاب"),
-        "all_withdraw_method":
-            MessageLookupByLibrary.simpleMessage("كل طريقة سحب"),
-        "already_have_account":
-            MessageLookupByLibrary.simpleMessage("بالفعل حساب"),
-        "amount": MessageLookupByLibrary.simpleMessage("كمية"),
-        "amount_exceeds_max_limit":
-            MessageLookupByLibrary.simpleMessage("المبلغ يتجاوز الحد الأقصى"),
-        "amount_is_too_low":
-            MessageLookupByLibrary.simpleMessage("الكمية منخفضة للغاية"),
-        "approved_product":
-            MessageLookupByLibrary.simpleMessage("المنتج المعتمد"),
-        "areYouSure": MessageLookupByLibrary.simpleMessage("هل أنت متأكد ؟"),
-        "are_you_want_to":
-            MessageLookupByLibrary.simpleMessage("هل أنت متأكد أنك تريد ذلك"),
-        "attribute": MessageLookupByLibrary.simpleMessage("يصف"),
-        "attributeName": MessageLookupByLibrary.simpleMessage("اسم السمة"),
-        "attributeValue": MessageLookupByLibrary.simpleMessage("قيمة السمة"),
-        "attributeValues": MessageLookupByLibrary.simpleMessage("قيم السمة"),
-        "attribute_name": MessageLookupByLibrary.simpleMessage("اسم السمة"),
-        "attribute_price": MessageLookupByLibrary.simpleMessage("سعر السمة"),
-        "brand": MessageLookupByLibrary.simpleMessage("ماركة"),
-        "campaign": MessageLookupByLibrary.simpleMessage("حملة"),
-        "cancel": MessageLookupByLibrary.simpleMessage("يلغي"),
-        "cancel_rate": MessageLookupByLibrary.simpleMessage("معدل إلغاء"),
-        "canceled_order": MessageLookupByLibrary.simpleMessage("أوامر إلغاء"),
-        "categories": MessageLookupByLibrary.simpleMessage("فئات"),
-        "changePassword":
-            MessageLookupByLibrary.simpleMessage("تغيير كلمة المرور"),
-        "change_password":
-            MessageLookupByLibrary.simpleMessage("تغيير كلمة المرور"),
-        "charge": MessageLookupByLibrary.simpleMessage("تكلفة"),
-        "chat": MessageLookupByLibrary.simpleMessage("محادثة"),
-        "city": MessageLookupByLibrary.simpleMessage("مدينة"),
-        "clear": MessageLookupByLibrary.simpleMessage("واضح"),
-        "confirm": MessageLookupByLibrary.simpleMessage("يتأكد"),
-        "confirmPassword":
-            MessageLookupByLibrary.simpleMessage("تأكيد كلمة المرور"),
-        "confirm_password":
-            MessageLookupByLibrary.simpleMessage("تأكيد كلمة المرور"),
-        "confirmed": MessageLookupByLibrary.simpleMessage("مؤكد"),
-        "contactAdmin":
-            MessageLookupByLibrary.simpleMessage("يرجى الاتصال بمسؤولك"),
-        "conversionRate": MessageLookupByLibrary.simpleMessage("معدل التحويل"),
-        "copy": MessageLookupByLibrary.simpleMessage("ينسخ"),
-        "createTicket": MessageLookupByLibrary.simpleMessage("إنشاء تذكرة"),
-        "create_account": MessageLookupByLibrary.simpleMessage("إنشاء حساب"),
-        "create_an_account": MessageLookupByLibrary.simpleMessage("إنشاء حساب"),
-        "create_ticket": MessageLookupByLibrary.simpleMessage("إنشاء تذكرة"),
-        "currency": MessageLookupByLibrary.simpleMessage("عملة"),
-        "currentPassword":
-            MessageLookupByLibrary.simpleMessage("كلمة المرور الحالية"),
-        "customer_info": MessageLookupByLibrary.simpleMessage("معلومات العميل"),
-        "customer_name": MessageLookupByLibrary.simpleMessage("اسم العميل"),
-        "date": MessageLookupByLibrary.simpleMessage("تاريخ"),
-        "delete": MessageLookupByLibrary.simpleMessage("يمسح"),
-        "delivered": MessageLookupByLibrary.simpleMessage("تم التوصيل"),
-        "delivered_order": MessageLookupByLibrary.simpleMessage("ترتيب تسليم"),
-        "delivery_note": MessageLookupByLibrary.simpleMessage("مذكرة التسليم"),
-        "delivery_rate": MessageLookupByLibrary.simpleMessage("معدل التسليم"),
-        "delivery_status": MessageLookupByLibrary.simpleMessage("حالة التسليم"),
-        "deposit": MessageLookupByLibrary.simpleMessage("إيداع"),
-        "depositMethod": MessageLookupByLibrary.simpleMessage("طريقة الإيداع"),
-        "description": MessageLookupByLibrary.simpleMessage("وصف"),
-        "details": MessageLookupByLibrary.simpleMessage("تفاصيل"),
-        "digital_order": MessageLookupByLibrary.simpleMessage("ترتيب رقمي"),
-        "digital_order_rate":
-            MessageLookupByLibrary.simpleMessage("معدل الطلب الرقمي"),
-        "digital_product":
-            MessageLookupByLibrary.simpleMessage("المنتج الرقمي"),
-        "digital_product_attribute_list":
-            MessageLookupByLibrary.simpleMessage("قائمة سمة المنتج الرقمي"),
-        "discount_percentage":
-            MessageLookupByLibrary.simpleMessage("نسبة الخصم (٪)"),
-        "do_not_have_account":
-            MessageLookupByLibrary.simpleMessage("ليس لديك حساب"),
-        "do_not_have_any_subscription": MessageLookupByLibrary.simpleMessage(
-            "ليس لديك أي اشتراك في المنتج.اشترك لإضافة المنتج."),
-        "download_invoice":
-            MessageLookupByLibrary.simpleMessage("تنزيل فاتورة"),
-        "duration": MessageLookupByLibrary.simpleMessage("مدة"),
-        "edit": MessageLookupByLibrary.simpleMessage("يحرر"),
-        "edit_stock": MessageLookupByLibrary.simpleMessage("تحرير الأسهم"),
-        "email": MessageLookupByLibrary.simpleMessage("بريد إلكتروني"),
-        "enterAttributeName":
-            MessageLookupByLibrary.simpleMessage("أدخل اسم السمة"),
-        "enterAttributePrice":
-            MessageLookupByLibrary.simpleMessage("أدخل سعر السمة"),
-        "enter_address": MessageLookupByLibrary.simpleMessage("أدخل العنوان"),
-        "enter_amount": MessageLookupByLibrary.simpleMessage("أدخل المبلغ"),
-        "enter_attribute_name":
-            MessageLookupByLibrary.simpleMessage("أدخل اسم السمة"),
-        "enter_attribute_price":
-            MessageLookupByLibrary.simpleMessage("أدخل سعر السمة"),
-        "enter_city": MessageLookupByLibrary.simpleMessage("أدخل المدينة"),
-        "enter_confirm_password":
-            MessageLookupByLibrary.simpleMessage("أدخل تأكيد كلمة المرور"),
-        "enter_email":
-            MessageLookupByLibrary.simpleMessage("أدخل البريد الإلكتروني"),
-        "enter_gmail_account":
-            MessageLookupByLibrary.simpleMessage("أدخل حساب Gmail"),
-        "enter_massage": MessageLookupByLibrary.simpleMessage("أدخل التدليك"),
-        "enter_meta_title":
-            MessageLookupByLibrary.simpleMessage("أدخل عنوان التعريف"),
-        "enter_new_password":
-            MessageLookupByLibrary.simpleMessage("أدخل كلمة مرور جديدة"),
-        "enter_otp": MessageLookupByLibrary.simpleMessage("أدخل OTP"),
-        "enter_password":
-            MessageLookupByLibrary.simpleMessage("أدخل كلمة المرور"),
-        "enter_phone_number":
-            MessageLookupByLibrary.simpleMessage("أدخل رقم هاتفك"),
-        "enter_product_description":
-            MessageLookupByLibrary.simpleMessage("أدخل وصف المنتج"),
-        "enter_product_title":
-            MessageLookupByLibrary.simpleMessage("أدخل عنوان المنتج"),
-        "enter_short_description":
-            MessageLookupByLibrary.simpleMessage("أدخل وصفًا قصيرًا"),
-        "enter_state": MessageLookupByLibrary.simpleMessage("أدخل الحالة"),
-        "enter_subject": MessageLookupByLibrary.simpleMessage("أدخل الموضوع"),
-        "enter_user_name":
-            MessageLookupByLibrary.simpleMessage("أدخل اسم المستخدم"),
-        "enter_warranty_policy":
-            MessageLookupByLibrary.simpleMessage("أدخل سياسة الضمان"),
-        "enter_your_name": MessageLookupByLibrary.simpleMessage("أدخل اسمك"),
-        "enter_zip_code":
-            MessageLookupByLibrary.simpleMessage("أدخل الرمز البريدي"),
-        "exit": MessageLookupByLibrary.simpleMessage("مخرج"),
-        "expire_date":
-            MessageLookupByLibrary.simpleMessage("تاريخ انتهاء صلاحيته"),
-        "feature_image": MessageLookupByLibrary.simpleMessage("ميزة الصورة"),
-        "fieldLabel": m0,
-        "fieldName": m1,
-        "fieldType": m2,
-        "field_options": m3,
-        "finalAmount": MessageLookupByLibrary.simpleMessage("المبلغ النهائي"),
-        "forgot_password":
-            MessageLookupByLibrary.simpleMessage("هل نسيت كلمة السر"),
-        "gallery_image": MessageLookupByLibrary.simpleMessage("معرض صورة"),
-        "goToHome": MessageLookupByLibrary.simpleMessage("اذهب إلى المنزل"),
-        "home": MessageLookupByLibrary.simpleMessage("بيت"),
-        "image_size_should_be":
-            MessageLookupByLibrary.simpleMessage("يجب أن يكون حجم الصورة"),
-        "in_house_product":
-            MessageLookupByLibrary.simpleMessage("المنتج في المنزل"),
-        "inactive": MessageLookupByLibrary.simpleMessage("غير نشط"),
-        "item": MessageLookupByLibrary.simpleMessage("غرض"),
-        "kycDetails": MessageLookupByLibrary.simpleMessage("تفاصيل KYC"),
-        "kycLogs": MessageLookupByLibrary.simpleMessage("سجلات KYC"),
-        "kycVerification":
-            MessageLookupByLibrary.simpleMessage("التحقق من KYC"),
-        "kycVerificationMsg": MessageLookupByLibrary.simpleMessage(
-            "يرجى التقدم للحصول على التحقق من KYC"),
-        "language": MessageLookupByLibrary.simpleMessage("لغة"),
-        "login": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
-        "logout": MessageLookupByLibrary.simpleMessage("تسجيل الخروج"),
-        "manage_order": MessageLookupByLibrary.simpleMessage("إدارة النظام"),
-        "manage_product": MessageLookupByLibrary.simpleMessage("إدارة المنتج"),
-        "massage": MessageLookupByLibrary.simpleMessage("تدليك"),
-        "max_qty_unlimited":
-            MessageLookupByLibrary.simpleMessage("رقم Max Qty Unlimited"),
-        "meta_data": MessageLookupByLibrary.simpleMessage("بيانات التعريف"),
-        "meta_description": MessageLookupByLibrary.simpleMessage("وصف التعريف"),
-        "meta_keyword":
-            MessageLookupByLibrary.simpleMessage("الكلمات الرئيسية الوصفية"),
-        "meta_title": MessageLookupByLibrary.simpleMessage("لقب التعريف"),
-        "method": MessageLookupByLibrary.simpleMessage("طريقة"),
-        "method_details":
-            MessageLookupByLibrary.simpleMessage("تفاصيل الطريقة"),
-        "min_qty_should_be": MessageLookupByLibrary.simpleMessage(
-            "يجب أن يكون Min qty أكثر من 0"),
-        "monthly_order_overview":
-            MessageLookupByLibrary.simpleMessage("نظرة عامة على الطلب الشهري"),
-        "name": MessageLookupByLibrary.simpleMessage("اسم"),
-        "newPassword":
-            MessageLookupByLibrary.simpleMessage("كلمة المرور الجديدة"),
-        "new_password":
-            MessageLookupByLibrary.simpleMessage("كلمة المرور الجديدة"),
-        "new_product": MessageLookupByLibrary.simpleMessage("منتج جديد"),
-        "next": MessageLookupByLibrary.simpleMessage("التالي"),
-        "no_brand_found": MessageLookupByLibrary.simpleMessage(
-            "لم يتم العثور على علامة تجارية"),
-        "no_categories_found":
-            MessageLookupByLibrary.simpleMessage("لم يتم العثور على فئات"),
-        "no_shipping_delivery_provider_found":
-            MessageLookupByLibrary.simpleMessage(
-                "لم يتم العثور على مزود توصيل الشحن"),
-        "no_sub_categories_found": MessageLookupByLibrary.simpleMessage(
-            "لم يتم العثور على فئات فرعية"),
-        "notRequired": MessageLookupByLibrary.simpleMessage("غير مطلوب"),
-        "note": MessageLookupByLibrary.simpleMessage("ملحوظة"),
-        "ok": MessageLookupByLibrary.simpleMessage("نعم"),
-        "ongoing_campaign": MessageLookupByLibrary.simpleMessage("حملة مستمرة"),
-        "or": MessageLookupByLibrary.simpleMessage("أو"),
-        "order": MessageLookupByLibrary.simpleMessage("طلب"),
-        "order_details": MessageLookupByLibrary.simpleMessage("طلب تفاصيل"),
-        "order_id_copied":
-            MessageLookupByLibrary.simpleMessage("نسخ معرف الطلب"),
-        "order_placement": MessageLookupByLibrary.simpleMessage("وضع الترتيب"),
-        "out_of_stock": MessageLookupByLibrary.simpleMessage("إنتهى من المخزن"),
-        "password": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
-        "passwordNotMatch":
-            MessageLookupByLibrary.simpleMessage("كلمات المرور لا تتطابق"),
-        "payment_method": MessageLookupByLibrary.simpleMessage("طريقة الدفع"),
-        "payment_note": MessageLookupByLibrary.simpleMessage("مذكرة الدفع"),
-        "payment_status": MessageLookupByLibrary.simpleMessage("حالة الدفع"),
-        "phone": MessageLookupByLibrary.simpleMessage("هاتف"),
-        "phone_number_copied":
-            MessageLookupByLibrary.simpleMessage("تم نسخ رقم الهاتف"),
-        "physical_order": MessageLookupByLibrary.simpleMessage("النظام المادي"),
-        "physical_order_rate":
-            MessageLookupByLibrary.simpleMessage("معدل الطلب المادي"),
-        "physical_product":
-            MessageLookupByLibrary.simpleMessage("المنتج المادي"),
-        "placed": MessageLookupByLibrary.simpleMessage("وضعت"),
-        "placed_order": MessageLookupByLibrary.simpleMessage("ترتيب وضع"),
-        "plan": MessageLookupByLibrary.simpleMessage("يخطط"),
-        "plan_update": MessageLookupByLibrary.simpleMessage("تحديث خطة"),
-        "please_fill_the_input":
-            MessageLookupByLibrary.simpleMessage("يرجى ملء المدخلات هنا"),
-        "please_select_status_first":
-            MessageLookupByLibrary.simpleMessage("الرجاء تحديد الحالة أولاً"),
-        "please_sign_in":
-            MessageLookupByLibrary.simpleMessage("يرجى تسجيل الدخول للمتابعة"),
-        "post_balance": MessageLookupByLibrary.simpleMessage("توازن بعد"),
-        "previous": MessageLookupByLibrary.simpleMessage("سابق"),
-        "price": MessageLookupByLibrary.simpleMessage("سعر"),
-        "priority": MessageLookupByLibrary.simpleMessage("أولوية"),
-        "processing": MessageLookupByLibrary.simpleMessage("يعالج"),
-        "processing_time": MessageLookupByLibrary.simpleMessage("وقت المعالجة"),
-        "product": MessageLookupByLibrary.simpleMessage("منتج"),
-        "product_attribute": MessageLookupByLibrary.simpleMessage("سمة المنتج"),
-        "product_basic_info":
-            MessageLookupByLibrary.simpleMessage("المعلومات الأساسية للمنتج"),
-        "product_brand":
-            MessageLookupByLibrary.simpleMessage("العلامة التجارية للمنتج"),
-        "product_categories":
-            MessageLookupByLibrary.simpleMessage("فئات المنتجات"),
-        "product_description":
-            MessageLookupByLibrary.simpleMessage("وصف المنتج"),
-        "product_details":
-            MessageLookupByLibrary.simpleMessage("تفاصيل المنتج"),
-        "product_gallery": MessageLookupByLibrary.simpleMessage("معرض المنتج"),
-        "product_price": MessageLookupByLibrary.simpleMessage("سعر المنتج"),
-        "product_shipping": MessageLookupByLibrary.simpleMessage("شحن المنتج"),
-        "product_stock": MessageLookupByLibrary.simpleMessage("مخزون المنتج"),
-        "product_title": MessageLookupByLibrary.simpleMessage("عنوان المنتج"),
-        "product_warranty_policy":
-            MessageLookupByLibrary.simpleMessage("سياسة ضمان المنتج"),
-        "profile": MessageLookupByLibrary.simpleMessage("حساب تعريفي"),
-        "purchase_quantity_max":
-            MessageLookupByLibrary.simpleMessage("شراء كمية (الحد الأقصى)"),
-        "purchase_quantity_min":
-            MessageLookupByLibrary.simpleMessage("شراء كمية (دقيقة)"),
-        "quantity": MessageLookupByLibrary.simpleMessage("كمية"),
-        "really_want_to_delete_this_attribute":
-            MessageLookupByLibrary.simpleMessage("هل تريد حقًا حذف هذه السمة؟"),
-        "really_want_to_delete_this_product":
-            MessageLookupByLibrary.simpleMessage(
-                "هل تريد حقًا حذف هذا المنتج؟"),
-        "receivable": MessageLookupByLibrary.simpleMessage("القبض"),
-        "refuse_product": MessageLookupByLibrary.simpleMessage("رفض المنتج"),
-        "regain_access": MessageLookupByLibrary.simpleMessage(
-            "استعد الوصول ، أعد ضبط كلمة المرور الخاصة بك الآن"),
-        "regular_price": MessageLookupByLibrary.simpleMessage("سعر منتظم"),
-        "renew": MessageLookupByLibrary.simpleMessage("تجديد"),
-        "requestWithdrawErr": MessageLookupByLibrary.simpleMessage(
-            "حدث خطأ ما أثناء طلب الانسحاب"),
-        "required": MessageLookupByLibrary.simpleMessage("مطلوب"),
-        "requiredField": m4,
-        "reset_password":
-            MessageLookupByLibrary.simpleMessage("إعادة تعيين كلمة المرور"),
-        "restore": MessageLookupByLibrary.simpleMessage("يعيد"),
-        "restore_this_product":
-            MessageLookupByLibrary.simpleMessage("استعادة هذا المنتج؟"),
-        "retry": MessageLookupByLibrary.simpleMessage("إعادة المحاولة"),
-        "search_by_date":
-            MessageLookupByLibrary.simpleMessage("البحث حسب التاريخ"),
-        "search_by_trx_id":
-            MessageLookupByLibrary.simpleMessage("البحث بواسطة TRX ID"),
-        "search_via_name":
-            MessageLookupByLibrary.simpleMessage("ابحث عبر الاسم"),
-        "search_via_order_id_customer_name":
-            MessageLookupByLibrary.simpleMessage(
-                "ابحث عبر معرف الطلب ، اسم العميل ، البريد الإلكتروني"),
-        "select": MessageLookupByLibrary.simpleMessage("يختار"),
-        "select_file": MessageLookupByLibrary.simpleMessage("حدد الملف"),
-        "select_item": MessageLookupByLibrary.simpleMessage("حدد العنصر"),
-        "select_priority": MessageLookupByLibrary.simpleMessage("حدد الأولوية"),
-        "selected_currency":
-            MessageLookupByLibrary.simpleMessage("العملة المختارة"),
-        "selected_language": MessageLookupByLibrary.simpleMessage("لغة مختارة"),
-        "seller_center": MessageLookupByLibrary.simpleMessage("مركز البائع"),
-        "seller_profile":
-            MessageLookupByLibrary.simpleMessage("ملف تعريف البائع"),
-        "share": MessageLookupByLibrary.simpleMessage("يشارك"),
-        "ship_and_bill_to":
-            MessageLookupByLibrary.simpleMessage("شحن وفاتورة إلى"),
-        "shipped_order": MessageLookupByLibrary.simpleMessage("أوامر الشحن"),
-        "shipping_area":
-            MessageLookupByLibrary.simpleMessage("منطقة الشحن/المنطقة/البلد"),
-        "shipping_charge": MessageLookupByLibrary.simpleMessage("رسوم الشحن"),
-        "shop_address": MessageLookupByLibrary.simpleMessage("عنوان متجر"),
-        "shop_email":
-            MessageLookupByLibrary.simpleMessage("تسوق البريد الإلكتروني"),
-        "shop_logo": MessageLookupByLibrary.simpleMessage("شعار متجر"),
-        "shop_phone": MessageLookupByLibrary.simpleMessage("هاتف التسوق"),
-        "shop_short_des": MessageLookupByLibrary.simpleMessage("تسوق وصف قصير"),
-        "short_description": MessageLookupByLibrary.simpleMessage("وصف قصير"),
-        "short_details": MessageLookupByLibrary.simpleMessage("تفاصيل قصيرة"),
-        "sign_in": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
-        "sign_up": MessageLookupByLibrary.simpleMessage("اشتراك"),
-        "site_logo": MessageLookupByLibrary.simpleMessage("شعار الموقع"),
-        "site_logo_icon":
-            MessageLookupByLibrary.simpleMessage("أيقونة شعار الموقع"),
-        "state": MessageLookupByLibrary.simpleMessage("ولاية"),
-        "status": MessageLookupByLibrary.simpleMessage("حالة"),
-        "stock": MessageLookupByLibrary.simpleMessage("مخزون"),
-        "store_info": MessageLookupByLibrary.simpleMessage("تخزين المعلومات"),
-        "store_name": MessageLookupByLibrary.simpleMessage("اسم المتجر"),
-        "store_performance":
-            MessageLookupByLibrary.simpleMessage("أداء المتجر"),
-        "street_name": MessageLookupByLibrary.simpleMessage("اسم الشارع"),
-        "sub_categories":
-            MessageLookupByLibrary.simpleMessage("الفئات الفرعية"),
-        "sub_total": MessageLookupByLibrary.simpleMessage("المجموع الفرعي:"),
-        "subject": MessageLookupByLibrary.simpleMessage("موضوع"),
-        "submit": MessageLookupByLibrary.simpleMessage("يُقدِّم"),
-        "subscribe": MessageLookupByLibrary.simpleMessage("يشترك"),
-        "subscribeNow": MessageLookupByLibrary.simpleMessage("اشترك الآن"),
-        "subscribeToAddProduct":
-            MessageLookupByLibrary.simpleMessage("اشترك في إضافة المنتج"),
-        "subscribe_now": MessageLookupByLibrary.simpleMessage("اشترك الآن"),
-        "subscription": MessageLookupByLibrary.simpleMessage("الاشتراك"),
-        "subscription_history":
-            MessageLookupByLibrary.simpleMessage("تاريخ الاشتراك"),
-        "subscription_plan":
-            MessageLookupByLibrary.simpleMessage("خطة الاشتراك"),
-        "support_ticket": MessageLookupByLibrary.simpleMessage("تذكرة الدعم"),
-        "support_ticket_create":
-            MessageLookupByLibrary.simpleMessage("دعم تذكرة"),
-        "taxInformation":
-            MessageLookupByLibrary.simpleMessage("المعلومات الضريبية"),
-        "this_product_out_of_stock":
-            MessageLookupByLibrary.simpleMessage("هذا المنتج حاليًا غير منفرد"),
-        "this_ticket_is_closed":
-            MessageLookupByLibrary.simpleMessage("هذه التذكرة مغلقة"),
-        "thumbnail_image":
-            MessageLookupByLibrary.simpleMessage("صورة الصورة المصغرة"),
-        "ticket": MessageLookupByLibrary.simpleMessage("تذكرة"),
-        "title": MessageLookupByLibrary.simpleMessage("عنوان"),
-        "total": MessageLookupByLibrary.simpleMessage("المجموع"),
-        "total_balance": MessageLookupByLibrary.simpleMessage("التوازن الكلي"),
-        "total_order": MessageLookupByLibrary.simpleMessage("الترتيب الكلي"),
-        "total_product": MessageLookupByLibrary.simpleMessage("إجمالي المنتج"),
-        "total_ticket": MessageLookupByLibrary.simpleMessage("إجمالي التذكرة"),
-        "total_withdraw":
-            MessageLookupByLibrary.simpleMessage("الانسحاب الكلي"),
-        "transId": MessageLookupByLibrary.simpleMessage("معرف المعاملة"),
-        "trashed_product": MessageLookupByLibrary.simpleMessage("منتج محطمة"),
-        "type_keywords":
-            MessageLookupByLibrary.simpleMessage("اكتب الكلمات الرئيسية"),
-        "update": MessageLookupByLibrary.simpleMessage("تحديث"),
-        "updateAttribute": MessageLookupByLibrary.simpleMessage("تحديث السمة"),
-        "update_digital_product":
-            MessageLookupByLibrary.simpleMessage("تحديث المنتج الرقمي"),
-        "update_product": MessageLookupByLibrary.simpleMessage("تحديث المنتج"),
-        "upgrade": MessageLookupByLibrary.simpleMessage("يرقي"),
-        "upload_product": MessageLookupByLibrary.simpleMessage("تحميل المنتج"),
-        "upload_your_file": MessageLookupByLibrary.simpleMessage("تحميل ملفك"),
-        "user_name": MessageLookupByLibrary.simpleMessage("اسم المستخدم"),
-        "verify": MessageLookupByLibrary.simpleMessage("يؤكد"),
-        "verifyKyc": MessageLookupByLibrary.simpleMessage("تحقق من KYC"),
-        "verify_mail": MessageLookupByLibrary.simpleMessage("تحقق من البريد"),
-        "viewKycLogs": MessageLookupByLibrary.simpleMessage("عرض سجلات KYC"),
-        "view_all": MessageLookupByLibrary.simpleMessage("عرض الكل"),
-        "whatsapp_number": MessageLookupByLibrary.simpleMessage("رقم WhatsApp"),
-        "whatsapp_order": MessageLookupByLibrary.simpleMessage("أمر WhatsApp"),
-        "whatsapp_tooltip": MessageLookupByLibrary.simpleMessage(
-            "الرقم الذي تريد استلام رسالة طلب WhatsApp (أدخل الرقم برمز بلدك)"),
-        "withdraw": MessageLookupByLibrary.simpleMessage("ينسحب"),
-        "withdrawAmount": MessageLookupByLibrary.simpleMessage("سحب المبلغ"),
-        "withdrawMethod": MessageLookupByLibrary.simpleMessage("طريقة سحب"),
-        "withdrawPreview": MessageLookupByLibrary.simpleMessage("سحب المعاينة"),
-        "withdrawRequest": MessageLookupByLibrary.simpleMessage("طلب سحب"),
-        "withdraw_Info": MessageLookupByLibrary.simpleMessage("سحب المعلومات"),
-        "withdraw_limit": MessageLookupByLibrary.simpleMessage("سحب الحد"),
-        "withdraw_method": MessageLookupByLibrary.simpleMessage("طريقة سحب"),
-        "withdraw_method_title": MessageLookupByLibrary.simpleMessage(
-            "للحصول على معلومات السحب ، حدد أولاً طريقة السحب من القائمة أدناه."),
-        "withdraw_now": MessageLookupByLibrary.simpleMessage("انسحب الآن"),
-        "withdraw_title": MessageLookupByLibrary.simpleMessage(
-            "لسحب رصيدك ، انقر فوق الزر \"سحب الآن\" أدناه"),
-        "write_massage": MessageLookupByLibrary.simpleMessage("اكتب التدليك"),
-        "write_short_note":
-            MessageLookupByLibrary.simpleMessage("اكتب ملاحظة قصيرة"),
-        "you_are_permanently_deleting_product":
-            MessageLookupByLibrary.simpleMessage(
-                "أنت تحذف هذا المنتج بشكل دائم.\nهل أنت متأكد؟"),
-        "yourShopIsBanned":
-            MessageLookupByLibrary.simpleMessage("تم حظر متجرك"),
-        "yourShopIsNotActive":
-            MessageLookupByLibrary.simpleMessage("متجرك غير نشط"),
-        "zip_code": MessageLookupByLibrary.simpleMessage("الرمز البريدي")
-      };
+    "Product": MessageLookupByLibrary.simpleMessage("منتج"),
+    "account_settlement": MessageLookupByLibrary.simpleMessage("حساباتك"),
+    "action": MessageLookupByLibrary.simpleMessage("إجراء"),
+    "active": MessageLookupByLibrary.simpleMessage("شغّال"),
+    "addAttribute": MessageLookupByLibrary.simpleMessage("ضيف مواصفة"),
+    "addCustomData": MessageLookupByLibrary.simpleMessage("ضيف بيانات زيادة"),
+    "addNew": MessageLookupByLibrary.simpleMessage("ضيف جديد"),
+    "addValue": MessageLookupByLibrary.simpleMessage("ضيف قيمة"),
+    "add_a_categories_first": MessageLookupByLibrary.simpleMessage(
+      "اختار القسم الأول",
+    ),
+    "add_attribute": MessageLookupByLibrary.simpleMessage("ضيف مواصفة"),
+    "add_basic_info": MessageLookupByLibrary.simpleMessage(
+      "ضيف البيانات الأساسية",
+    ),
+    "add_digital_product": MessageLookupByLibrary.simpleMessage(
+      "ضيف منتج رقمي",
+    ),
+    "add_new_attribute": MessageLookupByLibrary.simpleMessage("ضيف مواصفة"),
+    "add_physical_product": MessageLookupByLibrary.simpleMessage(
+      "ضيف منتج عادي",
+    ),
+    "add_product": MessageLookupByLibrary.simpleMessage("ضيف منتج"),
+    "add_product_title": MessageLookupByLibrary.simpleMessage(
+      "نوّع منتجاتك وكبّر متجرك!",
+    ),
+    "add_warranty_policy": MessageLookupByLibrary.simpleMessage(
+      "ضيف ضمان المنتج",
+    ),
+    "added": MessageLookupByLibrary.simpleMessage("اتضاف"),
+    "address": MessageLookupByLibrary.simpleMessage("العنوان"),
+    "all": MessageLookupByLibrary.simpleMessage("الكل"),
+    "all_currency": MessageLookupByLibrary.simpleMessage("كل العملات"),
+    "all_language": MessageLookupByLibrary.simpleMessage("كل اللغات"),
+    "all_order": MessageLookupByLibrary.simpleMessage("كل الطلبات"),
+    "all_order_overview": MessageLookupByLibrary.simpleMessage("كل الطلبات"),
+    "all_product": MessageLookupByLibrary.simpleMessage("كل المنتجات"),
+    "all_transaction_log": MessageLookupByLibrary.simpleMessage("كل الحركات"),
+    "all_withdraw": MessageLookupByLibrary.simpleMessage("كل عمليات السحب"),
+    "all_withdraw_method": MessageLookupByLibrary.simpleMessage("طرق السحب"),
+    "already_have_account": MessageLookupByLibrary.simpleMessage("عندك حساب؟"),
+    "amount": MessageLookupByLibrary.simpleMessage("المبلغ"),
+    "amount_exceeds_max_limit": MessageLookupByLibrary.simpleMessage(
+      "المبلغ أكبر من المسموح",
+    ),
+    "amount_is_too_low": MessageLookupByLibrary.simpleMessage(
+      "المبلغ أقل من المسموح",
+    ),
+    "approved_product": MessageLookupByLibrary.simpleMessage(
+      "منتجات اتوافق عليها",
+    ),
+    "areYouSure": MessageLookupByLibrary.simpleMessage("متأكد؟"),
+    "are_you_want_to": MessageLookupByLibrary.simpleMessage("متأكد إنك عايز"),
+    "attribute": MessageLookupByLibrary.simpleMessage("المواصفة"),
+    "attributeName": MessageLookupByLibrary.simpleMessage("اسم المواصفة"),
+    "attributeValue": MessageLookupByLibrary.simpleMessage("قيمة المواصفة"),
+    "attributeValues": MessageLookupByLibrary.simpleMessage("قيم المواصفة"),
+    "attribute_name": MessageLookupByLibrary.simpleMessage("اسم المواصفة"),
+    "attribute_price": MessageLookupByLibrary.simpleMessage("سعر المواصفة"),
+    "brand": MessageLookupByLibrary.simpleMessage("الماركة"),
+    "campaign": MessageLookupByLibrary.simpleMessage("العروض"),
+    "cancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
+    "cancel_rate": MessageLookupByLibrary.simpleMessage("نسبة الإلغاء"),
+    "canceled_order": MessageLookupByLibrary.simpleMessage("طلبات اتلغت"),
+    "categories": MessageLookupByLibrary.simpleMessage("الأقسام"),
+    "changePassword": MessageLookupByLibrary.simpleMessage("غيّر كلمة السر"),
+    "change_password": MessageLookupByLibrary.simpleMessage("غيّر كلمة السر"),
+    "charge": MessageLookupByLibrary.simpleMessage("الرسوم"),
+    "chat": MessageLookupByLibrary.simpleMessage("الرسايل"),
+    "city": MessageLookupByLibrary.simpleMessage("المدينة"),
+    "clear": MessageLookupByLibrary.simpleMessage("امسح"),
+    "confirm": MessageLookupByLibrary.simpleMessage("أكّد"),
+    "confirmPassword": MessageLookupByLibrary.simpleMessage(
+      "اكتب كلمة السر تاني",
+    ),
+    "confirm_password": MessageLookupByLibrary.simpleMessage(
+      "اكتب كلمة السر تاني",
+    ),
+    "confirmed": MessageLookupByLibrary.simpleMessage("اتأكد"),
+    "contactAdmin": MessageLookupByLibrary.simpleMessage("كلّم إدارة البازار"),
+    "conversionRate": MessageLookupByLibrary.simpleMessage("سعر التحويل"),
+    "copy": MessageLookupByLibrary.simpleMessage("انسخ"),
+    "createTicket": MessageLookupByLibrary.simpleMessage("طلب دعم جديد"),
+    "create_account": MessageLookupByLibrary.simpleMessage("اعمل حساب"),
+    "create_an_account": MessageLookupByLibrary.simpleMessage("اعمل حساب"),
+    "create_ticket": MessageLookupByLibrary.simpleMessage("طلب دعم جديد"),
+    "currency": MessageLookupByLibrary.simpleMessage("العملة"),
+    "currentPassword": MessageLookupByLibrary.simpleMessage(
+      "كلمة السر الحالية",
+    ),
+    "customer_info": MessageLookupByLibrary.simpleMessage("بيانات العميل"),
+    "customer_name": MessageLookupByLibrary.simpleMessage("اسم العميل"),
+    "date": MessageLookupByLibrary.simpleMessage("التاريخ"),
+    "delete": MessageLookupByLibrary.simpleMessage("امسح"),
+    "delivered": MessageLookupByLibrary.simpleMessage("اتسلّم"),
+    "delivered_order": MessageLookupByLibrary.simpleMessage("طلبات اتسلّمت"),
+    "delivery_note": MessageLookupByLibrary.simpleMessage("ملحوظة التوصيل"),
+    "delivery_rate": MessageLookupByLibrary.simpleMessage("نسبة التسليم"),
+    "delivery_status": MessageLookupByLibrary.simpleMessage("حالة التوصيل"),
+    "deposit": MessageLookupByLibrary.simpleMessage("إيداع"),
+    "depositMethod": MessageLookupByLibrary.simpleMessage("طريقة الإيداع"),
+    "description": MessageLookupByLibrary.simpleMessage("الوصف"),
+    "details": MessageLookupByLibrary.simpleMessage("التفاصيل"),
+    "digital_order": MessageLookupByLibrary.simpleMessage("طلبات رقمية"),
+    "digital_order_rate": MessageLookupByLibrary.simpleMessage(
+      "نسبة الطلبات الرقمية",
+    ),
+    "digital_product": MessageLookupByLibrary.simpleMessage("منتج رقمي"),
+    "digital_product_attribute_list": MessageLookupByLibrary.simpleMessage(
+      "باقات المنتج الرقمي",
+    ),
+    "discount_percentage": MessageLookupByLibrary.simpleMessage(
+      "نسبة الخصم (%)",
+    ),
+    "do_not_have_account": MessageLookupByLibrary.simpleMessage("معندكش حساب؟"),
+    "do_not_have_any_subscription": MessageLookupByLibrary.simpleMessage(
+      "معندكش اشتراك لسه. اشترك عشان تقدر تضيف منتجات.",
+    ),
+    "download_invoice": MessageLookupByLibrary.simpleMessage("نزّل الفاتورة"),
+    "duration": MessageLookupByLibrary.simpleMessage("المدة"),
+    "edit": MessageLookupByLibrary.simpleMessage("عدّل"),
+    "edit_stock": MessageLookupByLibrary.simpleMessage("عدّل المخزون"),
+    "email": MessageLookupByLibrary.simpleMessage("الإيميل"),
+    "enterAttributeName": MessageLookupByLibrary.simpleMessage(
+      "اكتب اسم المواصفة",
+    ),
+    "enterAttributePrice": MessageLookupByLibrary.simpleMessage(
+      "اكتب سعر المواصفة",
+    ),
+    "enter_address": MessageLookupByLibrary.simpleMessage("اكتب العنوان"),
+    "enter_amount": MessageLookupByLibrary.simpleMessage("اكتب المبلغ"),
+    "enter_attribute_name": MessageLookupByLibrary.simpleMessage(
+      "اكتب اسم المواصفة",
+    ),
+    "enter_attribute_price": MessageLookupByLibrary.simpleMessage(
+      "اكتب سعر المواصفة",
+    ),
+    "enter_city": MessageLookupByLibrary.simpleMessage("اكتب المدينة"),
+    "enter_confirm_password": MessageLookupByLibrary.simpleMessage(
+      "اكتبها تاني",
+    ),
+    "enter_email": MessageLookupByLibrary.simpleMessage("اكتب الإيميل"),
+    "enter_gmail_account": MessageLookupByLibrary.simpleMessage("اكتب إيميلك"),
+    "enter_massage": MessageLookupByLibrary.simpleMessage("اكتب رسالتك"),
+    "enter_meta_title": MessageLookupByLibrary.simpleMessage(
+      "اكتب العنوان في جوجل",
+    ),
+    "enter_new_password": MessageLookupByLibrary.simpleMessage(
+      "اكتب كلمة سر جديدة",
+    ),
+    "enter_otp": MessageLookupByLibrary.simpleMessage("اكتب الكود"),
+    "enter_password": MessageLookupByLibrary.simpleMessage("اكتب كلمة السر"),
+    "enter_phone_number": MessageLookupByLibrary.simpleMessage(
+      "اكتب رقم موبايلك",
+    ),
+    "enter_product_description": MessageLookupByLibrary.simpleMessage(
+      "اكتب وصف المنتج",
+    ),
+    "enter_product_title": MessageLookupByLibrary.simpleMessage(
+      "اكتب اسم المنتج",
+    ),
+    "enter_short_description": MessageLookupByLibrary.simpleMessage(
+      "اكتب وصف قصير",
+    ),
+    "enter_state": MessageLookupByLibrary.simpleMessage("اكتب المحافظة"),
+    "enter_subject": MessageLookupByLibrary.simpleMessage("اكتب الموضوع"),
+    "enter_user_name": MessageLookupByLibrary.simpleMessage(
+      "اكتب اسم المستخدم",
+    ),
+    "enter_warranty_policy": MessageLookupByLibrary.simpleMessage(
+      "اكتب الضمان",
+    ),
+    "enter_your_name": MessageLookupByLibrary.simpleMessage("اكتب اسمك"),
+    "enter_zip_code": MessageLookupByLibrary.simpleMessage(
+      "اكتب الرمز البريدي",
+    ),
+    "exit": MessageLookupByLibrary.simpleMessage("خروج"),
+    "expire_date": MessageLookupByLibrary.simpleMessage("بتخلص يوم"),
+    "feature_image": MessageLookupByLibrary.simpleMessage("الصورة الرئيسية"),
+    "fieldLabel": m0,
+    "fieldName": m1,
+    "fieldType": m2,
+    "field_options": m3,
+    "finalAmount": MessageLookupByLibrary.simpleMessage("المبلغ النهائي"),
+    "forgot_password": MessageLookupByLibrary.simpleMessage("نسيت كلمة السر؟"),
+    "gallery_image": MessageLookupByLibrary.simpleMessage("صور إضافية"),
+    "goToHome": MessageLookupByLibrary.simpleMessage("ارجع للرئيسية"),
+    "home": MessageLookupByLibrary.simpleMessage("الرئيسية"),
+    "image_size_should_be": MessageLookupByLibrary.simpleMessage(
+      "مقاس الصورة لازم يكون",
+    ),
+    "in_house_product": MessageLookupByLibrary.simpleMessage("منتجات المتجر"),
+    "inactive": MessageLookupByLibrary.simpleMessage("متوقف"),
+    "item": MessageLookupByLibrary.simpleMessage("منتج"),
+    "kycDetails": MessageLookupByLibrary.simpleMessage("تفاصيل التوثيق"),
+    "kycLogs": MessageLookupByLibrary.simpleMessage("طلبات التوثيق"),
+    "kycVerification": MessageLookupByLibrary.simpleMessage("توثيق الحساب"),
+    "kycVerificationMsg": MessageLookupByLibrary.simpleMessage(
+      "وثّق حسابك عشان تبدأ تبيع",
+    ),
+    "language": MessageLookupByLibrary.simpleMessage("اللغة"),
+    "login": MessageLookupByLibrary.simpleMessage("دخول"),
+    "logout": MessageLookupByLibrary.simpleMessage("خروج"),
+    "manage_order": MessageLookupByLibrary.simpleMessage("الطلبات"),
+    "manage_product": MessageLookupByLibrary.simpleMessage("المنتجات"),
+    "massage": MessageLookupByLibrary.simpleMessage("الرسالة"),
+    "max_qty_unlimited": MessageLookupByLibrary.simpleMessage("من غير حد أقصى"),
+    "meta_data": MessageLookupByLibrary.simpleMessage("بيانات جوجل (SEO)"),
+    "meta_description": MessageLookupByLibrary.simpleMessage("الوصف في جوجل"),
+    "meta_keyword": MessageLookupByLibrary.simpleMessage("كلمات البحث"),
+    "meta_title": MessageLookupByLibrary.simpleMessage("العنوان في جوجل"),
+    "method": MessageLookupByLibrary.simpleMessage("الطريقة"),
+    "method_details": MessageLookupByLibrary.simpleMessage("تفاصيل الطريقة"),
+    "min_qty_should_be": MessageLookupByLibrary.simpleMessage(
+      "أقل كمية لازم تكون أكبر من 0",
+    ),
+    "monthly_order_overview": MessageLookupByLibrary.simpleMessage(
+      "طلبات الشهر",
+    ),
+    "name": MessageLookupByLibrary.simpleMessage("الاسم"),
+    "newPassword": MessageLookupByLibrary.simpleMessage("كلمة السر الجديدة"),
+    "new_password": MessageLookupByLibrary.simpleMessage("كلمة السر الجديدة"),
+    "new_product": MessageLookupByLibrary.simpleMessage("منتجات جديدة"),
+    "next": MessageLookupByLibrary.simpleMessage("التالي"),
+    "no_brand_found": MessageLookupByLibrary.simpleMessage("مفيش ماركات"),
+    "no_categories_found": MessageLookupByLibrary.simpleMessage("مفيش أقسام"),
+    "no_shipping_delivery_provider_found": MessageLookupByLibrary.simpleMessage(
+      "مفيش شركات شحن",
+    ),
+    "no_sub_categories_found": MessageLookupByLibrary.simpleMessage(
+      "مفيش أقسام فرعية",
+    ),
+    "notRequired": MessageLookupByLibrary.simpleMessage("مش مطلوب"),
+    "note": MessageLookupByLibrary.simpleMessage("ملحوظة"),
+    "ok": MessageLookupByLibrary.simpleMessage("تمام"),
+    "ongoing_campaign": MessageLookupByLibrary.simpleMessage("عروض شغّالة"),
+    "or": MessageLookupByLibrary.simpleMessage("أو"),
+    "order": MessageLookupByLibrary.simpleMessage("الطلب"),
+    "order_details": MessageLookupByLibrary.simpleMessage("تفاصيل الطلب"),
+    "order_id_copied": MessageLookupByLibrary.simpleMessage("اتنسخ رقم الطلب"),
+    "order_placement": MessageLookupByLibrary.simpleMessage("اتطلب يوم"),
+    "out_of_stock": MessageLookupByLibrary.simpleMessage("خلصان"),
+    "password": MessageLookupByLibrary.simpleMessage("كلمة السر"),
+    "passwordNotMatch": MessageLookupByLibrary.simpleMessage(
+      "كلمتين السر مش زي بعض",
+    ),
+    "payment_method": MessageLookupByLibrary.simpleMessage("طريقة الدفع"),
+    "payment_note": MessageLookupByLibrary.simpleMessage("ملحوظة الدفع"),
+    "payment_status": MessageLookupByLibrary.simpleMessage("حالة الدفع"),
+    "phone": MessageLookupByLibrary.simpleMessage("رقم الموبايل"),
+    "phone_number_copied": MessageLookupByLibrary.simpleMessage(
+      "اتنسخ رقم الموبايل",
+    ),
+    "physical_order": MessageLookupByLibrary.simpleMessage("طلبات المنتجات"),
+    "physical_order_rate": MessageLookupByLibrary.simpleMessage(
+      "نسبة طلبات المنتجات",
+    ),
+    "physical_product": MessageLookupByLibrary.simpleMessage("منتج عادي"),
+    "placed": MessageLookupByLibrary.simpleMessage("جديد"),
+    "placed_order": MessageLookupByLibrary.simpleMessage("طلبات جديدة"),
+    "plan": MessageLookupByLibrary.simpleMessage("الباقة"),
+    "plan_update": MessageLookupByLibrary.simpleMessage("غيّر الباقة"),
+    "please_fill_the_input": MessageLookupByLibrary.simpleMessage(
+      "املا الخانة دي",
+    ),
+    "please_select_status_first": MessageLookupByLibrary.simpleMessage(
+      "اختار الحالة الأول",
+    ),
+    "please_sign_in": MessageLookupByLibrary.simpleMessage(
+      "ادخل على حسابك عشان تكمّل",
+    ),
+    "post_balance": MessageLookupByLibrary.simpleMessage("الرصيد بعدها"),
+    "previous": MessageLookupByLibrary.simpleMessage("السابق"),
+    "price": MessageLookupByLibrary.simpleMessage("السعر"),
+    "priority": MessageLookupByLibrary.simpleMessage("الأهمية"),
+    "processing": MessageLookupByLibrary.simpleMessage("بيتجهّز"),
+    "processing_time": MessageLookupByLibrary.simpleMessage("مدة التنفيذ"),
+    "product": MessageLookupByLibrary.simpleMessage("المنتجات"),
+    "product_attribute": MessageLookupByLibrary.simpleMessage("مواصفات المنتج"),
+    "product_basic_info": MessageLookupByLibrary.simpleMessage("بيانات المنتج"),
+    "product_brand": MessageLookupByLibrary.simpleMessage("ماركة المنتج"),
+    "product_categories": MessageLookupByLibrary.simpleMessage("أقسام المنتج"),
+    "product_description": MessageLookupByLibrary.simpleMessage("وصف المنتج"),
+    "product_details": MessageLookupByLibrary.simpleMessage("تفاصيل المنتج"),
+    "product_gallery": MessageLookupByLibrary.simpleMessage("صور المنتج"),
+    "product_price": MessageLookupByLibrary.simpleMessage("سعر المنتج"),
+    "product_shipping": MessageLookupByLibrary.simpleMessage("شحن المنتج"),
+    "product_stock": MessageLookupByLibrary.simpleMessage("المخزون"),
+    "product_title": MessageLookupByLibrary.simpleMessage("اسم المنتج"),
+    "product_warranty_policy": MessageLookupByLibrary.simpleMessage(
+      "ضمان المنتج",
+    ),
+    "profile": MessageLookupByLibrary.simpleMessage("حسابي"),
+    "purchase_quantity_max": MessageLookupByLibrary.simpleMessage(
+      "أكبر كمية للطلب",
+    ),
+    "purchase_quantity_min": MessageLookupByLibrary.simpleMessage(
+      "أقل كمية للطلب",
+    ),
+    "quantity": MessageLookupByLibrary.simpleMessage("الكمية"),
+    "really_want_to_delete_this_attribute":
+        MessageLookupByLibrary.simpleMessage("عايز تمسح المواصفة دي؟"),
+    "really_want_to_delete_this_product": MessageLookupByLibrary.simpleMessage(
+      "عايز تمسح المنتج ده؟",
+    ),
+    "receivable": MessageLookupByLibrary.simpleMessage("هيوصلك"),
+    "refuse_product": MessageLookupByLibrary.simpleMessage("منتجات اترفضت"),
+    "regain_access": MessageLookupByLibrary.simpleMessage(
+      "رجّع حسابك وغيّر كلمة السر",
+    ),
+    "regular_price": MessageLookupByLibrary.simpleMessage("السعر"),
+    "renew": MessageLookupByLibrary.simpleMessage("جدّد"),
+    "requestWithdrawErr": MessageLookupByLibrary.simpleMessage(
+      "حصلت مشكلة في طلب السحب، جرّب تاني",
+    ),
+    "required": MessageLookupByLibrary.simpleMessage("مطلوب"),
+    "requiredField": m4,
+    "reset_password": MessageLookupByLibrary.simpleMessage("رجّع كلمة السر"),
+    "restore": MessageLookupByLibrary.simpleMessage("رجّعه"),
+    "restore_this_product": MessageLookupByLibrary.simpleMessage(
+      "ترجّع المنتج ده؟",
+    ),
+    "retry": MessageLookupByLibrary.simpleMessage("جرّب تاني"),
+    "search_by_date": MessageLookupByLibrary.simpleMessage("دوّر بالتاريخ"),
+    "search_by_trx_id": MessageLookupByLibrary.simpleMessage(
+      "دوّر برقم العملية",
+    ),
+    "search_via_name": MessageLookupByLibrary.simpleMessage("دوّر بالاسم"),
+    "search_via_order_id_customer_name": MessageLookupByLibrary.simpleMessage(
+      "دوّر برقم الطلب أو اسم العميل أو الإيميل",
+    ),
+    "select": MessageLookupByLibrary.simpleMessage("اختار"),
+    "select_file": MessageLookupByLibrary.simpleMessage("اختار ملف"),
+    "select_item": MessageLookupByLibrary.simpleMessage("اختار"),
+    "select_priority": MessageLookupByLibrary.simpleMessage("اختار الأهمية"),
+    "selected_currency": MessageLookupByLibrary.simpleMessage("العملة الحالية"),
+    "selected_language": MessageLookupByLibrary.simpleMessage("اللغة الحالية"),
+    "seller_center": MessageLookupByLibrary.simpleMessage("مركز البائع"),
+    "seller_profile": MessageLookupByLibrary.simpleMessage("بيانات البائع"),
+    "share": MessageLookupByLibrary.simpleMessage("شارك"),
+    "ship_and_bill_to": MessageLookupByLibrary.simpleMessage(
+      "الشحن والفاتورة باسم",
+    ),
+    "shipped_order": MessageLookupByLibrary.simpleMessage("طلبات اتشحنت"),
+    "shipping_area": MessageLookupByLibrary.simpleMessage("أماكن الشحن"),
+    "shipping_charge": MessageLookupByLibrary.simpleMessage("الشحن"),
+    "shop_address": MessageLookupByLibrary.simpleMessage("عنوان المتجر"),
+    "shop_email": MessageLookupByLibrary.simpleMessage("إيميل المتجر"),
+    "shop_logo": MessageLookupByLibrary.simpleMessage("لوجو المتجر"),
+    "shop_phone": MessageLookupByLibrary.simpleMessage("موبايل المتجر"),
+    "shop_short_des": MessageLookupByLibrary.simpleMessage("نبذة عن المتجر"),
+    "short_description": MessageLookupByLibrary.simpleMessage("وصف قصير"),
+    "short_details": MessageLookupByLibrary.simpleMessage("نبذة قصيرة"),
+    "sign_in": MessageLookupByLibrary.simpleMessage("دخول"),
+    "sign_up": MessageLookupByLibrary.simpleMessage("اعمل حساب"),
+    "site_logo": MessageLookupByLibrary.simpleMessage("لوجو الموقع"),
+    "site_logo_icon": MessageLookupByLibrary.simpleMessage("أيقونة اللوجو"),
+    "state": MessageLookupByLibrary.simpleMessage("المحافظة"),
+    "status": MessageLookupByLibrary.simpleMessage("الحالة"),
+    "stock": MessageLookupByLibrary.simpleMessage("المخزون"),
+    "store_info": MessageLookupByLibrary.simpleMessage("بيانات المتجر"),
+    "store_name": MessageLookupByLibrary.simpleMessage("اسم المتجر"),
+    "store_performance": MessageLookupByLibrary.simpleMessage("أداء متجرك"),
+    "street_name": MessageLookupByLibrary.simpleMessage("اسم الشارع"),
+    "sub_categories": MessageLookupByLibrary.simpleMessage("أقسام فرعية"),
+    "sub_total": MessageLookupByLibrary.simpleMessage("المجموع:"),
+    "subject": MessageLookupByLibrary.simpleMessage("الموضوع"),
+    "submit": MessageLookupByLibrary.simpleMessage("ابعت"),
+    "subscribe": MessageLookupByLibrary.simpleMessage("اشترك"),
+    "subscribeNow": MessageLookupByLibrary.simpleMessage("اشترك دلوقتي"),
+    "subscribeToAddProduct": MessageLookupByLibrary.simpleMessage(
+      "اشترك عشان تضيف منتجات",
+    ),
+    "subscribe_now": MessageLookupByLibrary.simpleMessage("اشترك دلوقتي"),
+    "subscription": MessageLookupByLibrary.simpleMessage("الاشتراك"),
+    "subscription_history": MessageLookupByLibrary.simpleMessage(
+      "اشتراكاتك اللي فاتت",
+    ),
+    "subscription_plan": MessageLookupByLibrary.simpleMessage("باقة الاشتراك"),
+    "support_ticket": MessageLookupByLibrary.simpleMessage("طلبات الدعم"),
+    "support_ticket_create": MessageLookupByLibrary.simpleMessage(
+      "طلب دعم جديد",
+    ),
+    "taxInformation": MessageLookupByLibrary.simpleMessage("بيانات الضريبة"),
+    "this_product_out_of_stock": MessageLookupByLibrary.simpleMessage(
+      "المنتج ده خلصان دلوقتي",
+    ),
+    "this_ticket_is_closed": MessageLookupByLibrary.simpleMessage(
+      "الطلب ده اتقفل",
+    ),
+    "thumbnail_image": MessageLookupByLibrary.simpleMessage("الصورة الرئيسية"),
+    "ticket": MessageLookupByLibrary.simpleMessage("طلبات الدعم"),
+    "title": MessageLookupByLibrary.simpleMessage("العنوان"),
+    "total": MessageLookupByLibrary.simpleMessage("الإجمالي"),
+    "total_balance": MessageLookupByLibrary.simpleMessage("رصيدك"),
+    "total_order": MessageLookupByLibrary.simpleMessage("كل الطلبات"),
+    "total_product": MessageLookupByLibrary.simpleMessage("عدد المنتجات"),
+    "total_ticket": MessageLookupByLibrary.simpleMessage("كل طلبات الدعم"),
+    "total_withdraw": MessageLookupByLibrary.simpleMessage("إجمالي السحب"),
+    "transId": MessageLookupByLibrary.simpleMessage("رقم العملية"),
+    "trashed_product": MessageLookupByLibrary.simpleMessage(
+      "المنتجات الممسوحة",
+    ),
+    "type_keywords": MessageLookupByLibrary.simpleMessage("اكتب كلمات البحث"),
+    "update": MessageLookupByLibrary.simpleMessage("احفظ"),
+    "updateAttribute": MessageLookupByLibrary.simpleMessage("احفظ المواصفة"),
+    "update_digital_product": MessageLookupByLibrary.simpleMessage(
+      "احفظ المنتج الرقمي",
+    ),
+    "update_product": MessageLookupByLibrary.simpleMessage("احفظ المنتج"),
+    "upgrade": MessageLookupByLibrary.simpleMessage("رقّي الباقة"),
+    "upload_product": MessageLookupByLibrary.simpleMessage("ارفع المنتج"),
+    "upload_your_file": MessageLookupByLibrary.simpleMessage("ارفع الملف"),
+    "user_name": MessageLookupByLibrary.simpleMessage("اسم المستخدم"),
+    "verify": MessageLookupByLibrary.simpleMessage("أكّد"),
+    "verifyKyc": MessageLookupByLibrary.simpleMessage("وثّق حسابك"),
+    "verify_mail": MessageLookupByLibrary.simpleMessage("أكّد الإيميل"),
+    "viewKycLogs": MessageLookupByLibrary.simpleMessage("شوف طلبات التوثيق"),
+    "view_all": MessageLookupByLibrary.simpleMessage("عرض الكل"),
+    "whatsapp_number": MessageLookupByLibrary.simpleMessage("رقم الواتساب"),
+    "whatsapp_order": MessageLookupByLibrary.simpleMessage("طلبات واتساب"),
+    "whatsapp_tooltip": MessageLookupByLibrary.simpleMessage(
+      "الرقم اللي هتستقبل عليه طلبات الواتساب (اكتبه بكود الدولة، مثلًا 20)",
+    ),
+    "withdraw": MessageLookupByLibrary.simpleMessage("سحب الفلوس"),
+    "withdrawAmount": MessageLookupByLibrary.simpleMessage("مبلغ السحب"),
+    "withdrawMethod": MessageLookupByLibrary.simpleMessage("طريقة السحب"),
+    "withdrawPreview": MessageLookupByLibrary.simpleMessage("راجع السحب"),
+    "withdrawRequest": MessageLookupByLibrary.simpleMessage("طلب سحب"),
+    "withdraw_Info": MessageLookupByLibrary.simpleMessage("بيانات السحب"),
+    "withdraw_limit": MessageLookupByLibrary.simpleMessage("حدود السحب"),
+    "withdraw_method": MessageLookupByLibrary.simpleMessage("طريقة السحب"),
+    "withdraw_method_title": MessageLookupByLibrary.simpleMessage(
+      "اختار طريقة سحب من تحت عشان تظهرلك بياناتها.",
+    ),
+    "withdraw_now": MessageLookupByLibrary.simpleMessage("اسحب دلوقتي"),
+    "withdraw_title": MessageLookupByLibrary.simpleMessage(
+      "عشان تسحب رصيدك، دوس على \"اسحب دلوقتي\" تحت",
+    ),
+    "write_massage": MessageLookupByLibrary.simpleMessage("اكتب رسالتك"),
+    "write_short_note": MessageLookupByLibrary.simpleMessage(
+      "اكتب ملحوظة قصيرة",
+    ),
+    "you_are_permanently_deleting_product":
+        MessageLookupByLibrary.simpleMessage("المنتج ده هيتمسح خالص.\nمتأكد؟"),
+    "yourShopIsBanned": MessageLookupByLibrary.simpleMessage("متجرك اتوقف"),
+    "yourShopIsNotActive": MessageLookupByLibrary.simpleMessage(
+      "متجرك لسه مش متفعّل",
+    ),
+    "zip_code": MessageLookupByLibrary.simpleMessage("الرمز البريدي"),
+  };
 }
