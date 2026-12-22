@@ -884,10 +884,10 @@ class TR {
     );
   }
 
-  /// `Forgot Password`
+  /// `Forgot Password?`
   String get forgot_password {
     return Intl.message(
-      'Forgot Password',
+      'Forgot Password?',
       name: 'forgot_password',
       desc: '',
       args: [],
@@ -1024,10 +1024,10 @@ class TR {
     return Intl.message('Sign Up', name: 'sign_up', desc: '', args: []);
   }
 
-  /// `Already have a account`
+  /// `Already have an account?`
   String get already_have_account {
     return Intl.message(
-      'Already have a account',
+      'Already have an account?',
       name: 'already_have_account',
       desc: '',
       args: [],

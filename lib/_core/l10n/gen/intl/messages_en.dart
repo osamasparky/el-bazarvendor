@@ -83,7 +83,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "All Withdraw Method",
     ),
     "already_have_account": MessageLookupByLibrary.simpleMessage(
-      "Already have a account",
+      "Already have an account?",
     ),
     "amount": MessageLookupByLibrary.simpleMessage("Amount"),
     "amount_exceeds_max_limit": MessageLookupByLibrary.simpleMessage(
@@ -234,7 +234,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "fieldType": m2,
     "field_options": m3,
     "finalAmount": MessageLookupByLibrary.simpleMessage("Final Amount"),
-    "forgot_password": MessageLookupByLibrary.simpleMessage("Forgot Password"),
+    "forgot_password": MessageLookupByLibrary.simpleMessage("Forgot Password?"),
     "gallery_image": MessageLookupByLibrary.simpleMessage("Gallery Image"),
     "goToHome": MessageLookupByLibrary.simpleMessage("Go to Home"),
     "home": MessageLookupByLibrary.simpleMessage("Home"),

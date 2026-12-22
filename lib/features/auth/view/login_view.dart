@@ -122,7 +122,7 @@ class LoginView extends HookConsumerWidget {
                                 onTap: () =>
                                     RouteNames.passwordReset.pushNamed(context),
                                 child: Text(
-                                    '${TR.of(context).forgot_password}?',
+                                    TR.of(context).forgot_password,
                                     style:
                                         context.textTheme.bodyLarge!.copyWith(
                                       color: context.colors.primary,

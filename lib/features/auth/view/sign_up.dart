@@ -170,7 +170,7 @@ class SignUpView extends HookConsumerWidget {
                             children: [
                               TextSpan(
                                 text:
-                                    '${TR.of(context).already_have_account}? ',
+                                    '${TR.of(context).already_have_account} ',
                               ),
                               TextSpan(
                                 recognizer: TapGestureRecognizer()
