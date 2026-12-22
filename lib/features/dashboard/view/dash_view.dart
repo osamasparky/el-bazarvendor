@@ -1,6 +1,6 @@
 import 'package:carousel_slider/carousel_slider.dart';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:lottie/lottie.dart';
 import 'package:zeina_seller/main.export.dart';
 import 'package:zeina_seller/routes/go_route_config.dart';

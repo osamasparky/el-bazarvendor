@@ -13,7 +13,7 @@ class LNService {
     );
 
     _notificationsPlugin.initialize(
-      androidSettings,
+      settings: androidSettings,
       onDidReceiveNotificationResponse: (details) {
         if (details.payload == null) return;
         final data = json.decode(details.payload!);
@@ -38,10 +38,10 @@ class LNService {
       );
 
       await _notificationsPlugin.show(
-        id,
-        message.notification?.title,
-        message.notification?.body,
-        details,
+        id: id,
+        title: message.notification?.title,
+        body: message.notification?.body,
+        notificationDetails: details,
         payload: json.encode(message.data),
       );
     } catch (e, s) {

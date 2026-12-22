@@ -1,5 +1,5 @@
 import 'package:buttons_tabbar/buttons_tabbar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zeina_seller/features/product/view/local/digital_product_card.dart';
 import 'package:zeina_seller/features/product/view/local/product_grid_view.dart';
 import 'package:zeina_seller/main.export.dart';

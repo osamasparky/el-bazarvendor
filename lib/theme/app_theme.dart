@@ -1,5 +1,5 @@
 import 'package:flex_color_scheme/flex_color_scheme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:zeina_seller/main.export.dart';
 
@@ -18,7 +18,7 @@ class AppTheme {
               isLight ? const Color(0xfff6f8ff) : const Color(0xff080e2e),
         ),
         popupMenuTheme: PopupMenuThemeData(iconColor: _color(isLight).onError),
-        tabBarTheme: TabBarTheme(
+        tabBarTheme: TabBarThemeData(
           unselectedLabelColor: _color(isLight).outline,
           labelColor: _color(isLight).surfaceTint,
           indicatorColor: _color(isLight).surfaceTint,
@@ -134,7 +134,7 @@ class _ThemeFlex {
     return FlexSubThemesData(
       blendOnLevel: isLight ? 10 : 20,
       blendOnColors: isLight ? false : true,
-      useTextTheme: true,
+      useMaterial3Typography: true,
       useM2StyleDividerInM3: true,
       thinBorderWidth: 0.5,
       splashType: FlexSplashType.inkSparkle,

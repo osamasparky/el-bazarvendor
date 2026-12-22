@@ -1,5 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 
@@ -57,7 +57,17 @@ class FormBuilderDropField<T> extends StatelessWidget {
   }
 }
 
-class DropDownField<T> extends StatelessWidget {
+/// dropdown_button2 4 takes [DropdownItem]s; callers keep building the
+/// familiar [DropdownMenuItem] and it is converted here.
+DropdownItem<T> toDropdownItem<T>(DropdownMenuItem<T> m) => DropdownItem<T>(
+      value: m.value,
+      enabled: m.enabled,
+      onTap: m.onTap,
+      alignment: m.alignment,
+      child: m.child,
+    );
+
+class DropDownField<T> extends HookWidget {
   const DropDownField({
     super.key,
     required this.hintText,
@@ -85,6 +95,9 @@ class DropDownField<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bottomWidget = bottom?.call();
+    // dropdown_button2 4 reads the selection from a ValueListenable.
+    final selected = useValueNotifier<T?>(value);
+    if (selected.value != value) selected.value = value;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -100,7 +113,7 @@ class DropDownField<T> extends StatelessWidget {
         ],
         DropdownButtonFormField2<T>(
           isExpanded: true,
-          value: value,
+          valueListenable: selected,
           decoration: InputDecoration(
             errorText: errorText,
             hintText: hintText,
@@ -127,7 +140,8 @@ class DropDownField<T> extends StatelessWidget {
           hint: hintText != null ? Text(hintText!) : null,
           onChanged: onChanged,
           items: [
-            for (int i = 0; i < (itemCount ?? 0); i++) itemBuilder(context, i),
+            for (int i = 0; i < (itemCount ?? 0); i++)
+              toDropdownItem(itemBuilder(context, i)),
           ],
         ),
         if (bottomWidget != null) ...[

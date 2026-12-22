@@ -1,5 +1,5 @@
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:zeina_seller/features/product/controller/product_ctrl.dart';
 import 'package:zeina_seller/features/product/view/local/digital_attribute_list.dart';

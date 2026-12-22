@@ -1,5 +1,5 @@
 import 'package:animated_segmented_tab_control/animated_segmented_tab_control.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zeina_seller/features/support_ticket/view/ticket_list.dart';
 import 'package:zeina_seller/main.export.dart';
 

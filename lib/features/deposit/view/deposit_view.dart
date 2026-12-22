@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:zeina_seller/features/dashboard/controller/dash_ctrl.dart';
 import 'package:zeina_seller/features/deposit/controller/deposit_ctrl.dart';

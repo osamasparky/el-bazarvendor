@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:dropdown_button2/dropdown_button2.dart';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:fpdart/fpdart.dart';
@@ -150,8 +150,11 @@ class StoreInfoUpdateView extends HookConsumerWidget {
                             FormBuilderField<int>(
                               name: 'whatsapp_order',
                               initialValue: store.shop.whatsAppActive.code,
-                              builder: (state) => DropdownButtonFormField2<int>(
-                                value: state.value,
+                              builder: (state) => HookBuilder(builder: (context) {
+                                final selected = useValueNotifier<int?>(state.value);
+                                if (selected.value != state.value) selected.value = state.value;
+                                return DropdownButtonFormField2<int>(
+                                valueListenable: selected,
                                 decoration: InputDecoration(
                                   contentPadding:
                                       const EdgeInsets.symmetric(vertical: 16),
@@ -162,13 +165,14 @@ class StoreInfoUpdateView extends HookConsumerWidget {
                                 onChanged: (value) => state.didChange(value),
                                 items: [
                                   ...ActivationEnum.values.map(
-                                    (e) => DropdownMenuItem(
+                                    (e) => DropdownItem(
                                       value: e.code,
                                       child: Text(e.name.toTitleCase),
                                     ),
                                   )
                                 ],
-                              ),
+                              );
+                              }),
                             ),
                             const Gap(Insets.med),
                             const Divider(),

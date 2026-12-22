@@ -13,70 +13,67 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   # UI
-  cupertino_icons: ^1.0.8
-  cached_network_image: ^3.3.1
-  extended_image: ^8.2.1
+  cupertino_icons: ^2.0.0
+  cached_network_image: ^4.1.2
+  extended_image: ^10.1.0
   flutter_animate: ^4.5.0
-  google_fonts: ^6.2.1
-  flex_color_scheme: ^7.3.1
+  google_fonts: ^9.0.0
+  flex_color_scheme: ^9.0.0
   gap: ^3.0.1
-  material_design_icons_flutter: ^7.0.7296
-  badges: ^3.1.2
+  badges: ^4.0.1
   grouped_list: ^6.0.0
-  flutter_form_builder: ^9.3.0
+  flutter_form_builder: ^11.0.0
   flutter_svg: ^2.0.10
-  flutter_staggered_grid_view: ^0.7.0
+  flutter_staggered_grid_view: ^0.8.0
   lottie: ^3.1.2
   carousel_slider: ^5.0.0
-  smooth_page_indicator: ^1.1.0
-  buttons_tabbar: ^1.3.12
+  smooth_page_indicator: ^3.0.0
+  buttons_tabbar: ^2.0.0
   shimmer_animation: ^2.1.0
-  dropdown_button2: ^2.3.9
+  dropdown_button2: ^4.0.0
   flutter_html: ^3.0.0-beta.2
-  html_editor_enhanced_plus: ^2.6.0
-  toastification: ^2.0.0
+  # Local copy of html_editor_enhanced_plus 2.6.0 (MIT), patched for Flutter 3.50.
+  html_editor_enhanced_plus:
+    path: package/html_editor_enhanced_plus
+  toastification: ^3.2.2
   pull_to_refresh: ^2.0.0
   animated_segmented_tab_control: ^2.0.0
-  flutter_inappwebview: ^6.0.0
-  syncfusion_flutter_charts:
-    git:
-      url: https://github.com/Luvti/flutter-widgets
-      path: packages/syncfusion_flutter_charts
-      ref: 15e3c4a95e3cf2e2393755bf5aa11c0206ed6dea
+  flutter_inappwebview: ^6.2.0-beta.3
+  syncfusion_flutter_charts: ^36.1.28
   flutter_parsed_text: ^2.2.1
   intl_utils: ^2.8.7
 
   # State and Management
   hooks_riverpod: ^2.5.1
-  flutter_hooks: ^0.20.5
+  flutter_hooks: ^0.21.4
   riverpod_annotation: ^2.3.5
-  go_router: ^14.2.1
+  go_router: ^18.2.1
   shared_preferences: ^2.2.3
-  get_it: ^7.7.0
+  get_it: ^9.3.0
 
   # Util
-  intl: ^0.19.0
+  intl: ^0.20.3
   dio: ^5.5.0
   pretty_dio_logger: ^1.3.1
   fpdart: ^1.1.0
   path_provider: ^2.1.3
-  file_picker: ^8.0.5
+  file_picker: 13.6.3
   url_launcher: ^6.3.0
-  share_plus: ^10.0.0
+  share_plus: 13.3.1
   image_picker: ^1.1.2
-  open_filex: ^4.4.0
+  open_filex: ^5.0.0
   collection: ^1.18.0
   # easy_localization: ^3.0.7
   form_builder_validators: ^11.0.0
   pdf: ^3.10.8
-  printing: ^5.12.0
-  permission_handler: ^11.3.1
+  printing: ^6.0.0
+  permission_handler: ^13.1.1
   timeago: ^3.6.1
-  firebase_messaging: ^15.0.3
-  firebase_core: ^3.2.0
-  flutter_local_notifications: ^17.2.1
-  background_downloader: ^8.5.3
-  device_info_plus: ^10.1.2
+  firebase_messaging: ^17.2.0
+  firebase_core: ^5.3.0
+  flutter_local_notifications: ^23.2.0
+  background_downloader: ^9.8.1
+  device_info_plus: 13.3.0
 
   #payment
   payment_module:
@@ -87,18 +84,27 @@ dependencies:
   pointycastle: ^3.9.1
   encrypt: ^5.0.3
 
+  # 1.14 adds LoadingIndicator, which clashes with syncfusion_flutter_charts 36.
+  material_ui: ">=1.10.0 <1.14.0"
+  cupertino_ui: 1.1.8
+  material_hooks: 0.1.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^4.0.0
-  custom_lint: ^0.6.4
+  flutter_lints: ^6.0.0
+  custom_lint: ^0.7.6
   riverpod_lint: ^2.3.10
   build_runner: ^2.4.11
   riverpod_generator: ^2.4.0
-  flutter_launcher_icons: ^0.13.1
+  flutter_launcher_icons: ^0.14.4
 
+# html_editor_enhanced_plus still pins flex_color_picker 3.x (flutter/material);
+# 4.x is the material_ui build that flex_color_scheme 9 needs. The editor's
+# use of ColorPicker compiles against 4.x.
 dependency_overrides:
-  webview_flutter_android: 3.16.1
+  # flutter_html 3.0.0 calls html's top-level matches(), removed in html 0.15.7.
+  html: 0.15.6
+  flex_color_picker: ^4.0.0
 
 flutter:
   uses-material-design: true

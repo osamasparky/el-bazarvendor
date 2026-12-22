@@ -2,8 +2,7 @@ import 'dart:io';
 
 import 'package:background_downloader/background_downloader.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:form_builder_validators/localization/l10n.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:zeina_seller/features/payment/view/web_view_page.dart';

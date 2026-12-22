@@ -1,30 +1,38 @@
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:zeina_seller/main.export.dart';
 
 class FilePickerRepo {
-  final _picker = FilePicker.platform;
+  /// file_picker 13 can return a content:// file without a local path
+  /// (Android Storage Access Framework). Copy those to a temp file so callers
+  /// always get a real [File].
+  Future<File> _toFile(PlatformFile picked) async {
+    final path = picked.path;
+    if (path != null) return File(path);
+    final dir = await Directory.systemTemp.createTemp('picked_');
+    final file = File('${dir.path}/${picked.name}');
+    return file.writeAsBytes(await picked.readAsBytes());
+  }
 
   FutureReport<File> pickImage([ImageSource? source]) async {
     return captureImage(source ?? ImageSource.gallery);
   }
 
   FutureReport<File> pickImageFromGallery() async {
-    FilePickerResult? result = await _picker.pickFiles(
-      type: FileType.custom,
-      allowedExtensions: ['jpg', 'jpeg', 'png', 'jfif', 'webp', 'heif'],
-    );
-
     try {
+      final result = await FilePicker.pickFile(
+        type: FileType.custom,
+        allowedExtensions: ['jpg', 'jpeg', 'png', 'jfif', 'webp', 'heif'],
+      );
       if (result == null) {
         return left(const Failure('No img selected'));
       }
-      final file = File(result.files.single.path!);
+      final file = await _toFile(result);
 
       Logger(file.path);
       return right(file);
@@ -53,18 +61,16 @@ class FilePickerRepo {
     FileType type = FileType.any,
   }) async {
     try {
-      FilePickerResult? result = await _picker.pickFiles(
+      final result = await FilePicker.pickFiles(
         type: allowedExtensions == null ? type : FileType.custom,
-        allowMultiple: true,
         allowedExtensions: allowedExtensions,
       );
 
-      if (result == null) {
+      if (result.isEmpty) {
         return left(const Failure('No file selected'));
       }
 
-      final file = result.files.map((e) => File(e.path!)).toList();
-      return right(file);
+      return right(await Future.wait(result.map(_toFile)));
     } on PlatformException catch (e) {
       return left(Failure(e.message.toString()));
     } on Exception catch (e) {
@@ -80,19 +86,13 @@ class FilePickerRepo {
       final t =
           (allowedEx == null || allowedEx.isEmpty) ? type : FileType.custom;
 
-      FilePickerResult? result = await _picker.pickFiles(
+      final file = await FilePicker.pickFile(
         type: t,
         allowedExtensions: allowedEx,
       );
-
-      if (result == null) {
-        return left(const Failure('No file selected'));
-      }
-
-      final file = result.files.firstOrNull;
       if (file == null) return left(const Failure('No file selected'));
 
-      return right(File(file.path!));
+      return right(await _toFile(file));
     } on PlatformException catch (e) {
       return left(Failure(e.message.toString()));
     } on Exception catch (e) {

@@ -1,4 +1,5 @@
-export 'package:flutter_hooks/flutter_hooks.dart';
+export 'package:flutter_hooks/flutter_hooks.dart' hide useTabController, useCarouselController, useSearchController;
+export 'package:material_hooks/material_hooks.dart';
 export 'package:gap/gap.dart';
 export 'package:hooks_riverpod/hooks_riverpod.dart';
 export 'package:zeina_seller/_core/_core.dart';
