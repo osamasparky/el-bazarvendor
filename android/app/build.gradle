@@ -32,7 +32,7 @@ if (flutterVersionName == null) {
    }
 
 android {
-    namespace "com.meemdtt.zeinaSeller"
+    namespace "com.elbazar.net.vendor"
     // flutter_local_notifications 23 needs compileSdk 37 (targetSdk stays at Flutter's default)
     compileSdk 37
     ndkVersion flutter.ndkVersion
@@ -52,7 +52,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.meemdtt.zeinaSeller"
+        applicationId "com.elbazar.net.vendor"
         minSdkVersion flutter.minSdkVersion
         targetSdkVersion flutter.targetSdkVersion
         versionCode flutterVersionCode.toInteger()

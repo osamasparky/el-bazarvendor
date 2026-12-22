@@ -1,4 +1,4 @@
-package com.meemdtt.zeinaSeller
+package com.elbazar.net.vendor
 
 import io.flutter.embedding.android.FlutterActivity
 

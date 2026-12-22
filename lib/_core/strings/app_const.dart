@@ -8,7 +8,7 @@ const AlwaysScrollableScrollPhysics kDefaultScrollPhysics =
 /// Default app constants string
 class AppDefaults {
   const AppDefaults._();
-  static const appName = 'Cart User Seller';
+  static const appName = 'ElBazar Seller';
 }
 
 String kErrorMessage([String errorOn = '']) =>
