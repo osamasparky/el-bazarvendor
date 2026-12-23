@@ -31,7 +31,9 @@ class Logger {
     }
   }
 
-  static PrettyDioLogger dioLogger() => PrettyDioLogger(
+  // Debug builds only: in the store build it formatted every request body,
+  // passwords included. Interceptor() lets requests pass unchanged.
+  static Interceptor dioLogger() => !kDebugMode ? Interceptor() : PrettyDioLogger(
         logPrint: (o) => log(o.toString(), name: 'DIO'),
         request: true,
         requestBody: true,

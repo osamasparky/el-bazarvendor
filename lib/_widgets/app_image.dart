@@ -54,6 +54,14 @@ class HostedImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Decode at the size on screen, not the photo's full size: less memory, smooth lists.
+    // Only the width is set (shape kept); 1.5x room for BoxFit.cover cutting the sides.
+    final dpr = MediaQuery.devicePixelRatioOf(context);
+    bool ok(double? v) => v != null && v.isFinite && v > 0;
+    final side = ok(width) && ok(height) ? (width! > height! ? width! : height!) : (ok(width) ? width : null);
+    final cacheW = side == null ? null : (side * dpr * (fit == BoxFit.cover ? 1.5 : 1)).round();
+    final cacheH = cacheW == null && ok(height) ? (height! * dpr).round() : null;
+
     return InkWell(
       borderRadius: BorderRadius.circular(100),
       hoverColor: Colors.transparent,
@@ -69,6 +77,8 @@ class HostedImage extends StatelessWidget {
         height: height,
         width: width,
         fit: fit,
+        memCacheWidth: cacheW,
+        memCacheHeight: cacheH,
         progressIndicatorBuilder: (context, url, _) =>
             KShimmer.card(height: height ?? 50, width: width ?? 50),
         errorWidget: (context, url, e) {
