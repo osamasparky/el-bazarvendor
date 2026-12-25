@@ -33,6 +33,11 @@ if (flutterVersionName == null) {
 
 android {
     namespace "com.elbazar.net.vendor"
+    // lintVitalAnalyzeRelease crashes inside firebase_core ("Unexpected failure
+    // during lint analysis ... a bug in lint"), which fails release builds.
+    lint {
+        checkReleaseBuilds false
+    }
     // flutter_local_notifications 23 needs compileSdk 37 (targetSdk stays at Flutter's default)
     compileSdk 37
     ndkVersion flutter.ndkVersion
@@ -72,6 +77,10 @@ android {
     buildTypes {
         release {
             signingConfig signingConfigs.release
+            // R8 fails on the eSewa SDK and flutter_inappwebview, which both
+            // ship an obfuscated class a.a. Keep shrinking off.
+            shrinkResources false
+            minifyEnabled false
         }
     }
 }
