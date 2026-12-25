@@ -142,6 +142,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "customer_name": MessageLookupByLibrary.simpleMessage("Customer Name"),
     "date": MessageLookupByLibrary.simpleMessage("Date"),
     "delete": MessageLookupByLibrary.simpleMessage("Delete"),
+    "delete_account": MessageLookupByLibrary.simpleMessage("Delete my account"),
+    "delete_account_body": MessageLookupByLibrary.simpleMessage(
+      "Your seller account and your contact details will be deleted, your store and products will be taken off El Bazar and you will not be able to sign in again. Past orders and payments stay in the records. This cannot be undone.",
+    ),
+    "delete_account_confirm": MessageLookupByLibrary.simpleMessage(
+      "Delete permanently",
+    ),
+    "delete_account_title": MessageLookupByLibrary.simpleMessage(
+      "Delete your account?",
+    ),
     "delivered": MessageLookupByLibrary.simpleMessage("Delivered"),
     "delivered_order": MessageLookupByLibrary.simpleMessage("Delivered Order"),
     "delivery_note": MessageLookupByLibrary.simpleMessage("Delivery Note"),
@@ -337,6 +347,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "previous": MessageLookupByLibrary.simpleMessage("Previous"),
     "price": MessageLookupByLibrary.simpleMessage("Price"),
     "priority": MessageLookupByLibrary.simpleMessage("Priority"),
+    "privacy_policy": MessageLookupByLibrary.simpleMessage("Privacy policy"),
     "processing": MessageLookupByLibrary.simpleMessage("Processing"),
     "processing_time": MessageLookupByLibrary.simpleMessage("Processing Time"),
     "product": MessageLookupByLibrary.simpleMessage("Product"),

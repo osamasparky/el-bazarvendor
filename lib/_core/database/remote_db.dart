@@ -640,6 +640,15 @@ class RemoteDB extends Database with ApiHandler {
     return data;
   }
 
+  /// Deletes the seller account on the server (App Store 5.1.1(v)).
+  FutureResponse<String> deleteAccount() async {
+    final data = await apiCallHandlerBase(
+      call: () => _dio.post(Endpoints.deleteAccount),
+      mapper: (map) => map['message']?.toString() ?? 'Account deleted',
+    );
+    return data;
+  }
+
   @override
   FutureReport<BaseResponse<String>> renewSubscription(String id) async {
     final data = await apiCallHandlerBase(

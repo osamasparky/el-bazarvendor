@@ -210,6 +210,17 @@ class ProfileView extends ConsumerWidget {
                                 ref.read(authCtrlProvider.notifier).logout();
                               },
                             ),
+                            Gap(context.onMobile ? Insets.lg : Insets.xl),
+                            ProfileButton(
+                              title: TR.of(context).privacy_policy,
+                              // The site page "سياسة الخصوصية" (page 16).
+                              onTap: () => URLHelper.url('${Endpoints.baseUrl}/pages/privacy-policy/16'),
+                            ),
+                            Gap(context.onMobile ? Insets.lg : Insets.xl),
+                            ProfileButton(
+                              title: TR.of(context).delete_account,
+                              onTap: () => _confirmDeleteAccount(context, ref),
+                            ),
                           ],
                         ),
                       ),
@@ -223,5 +234,29 @@ class ProfileView extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  Future<void> _confirmDeleteAccount(BuildContext context, WidgetRef ref) async {
+    final tr = TR.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(tr.delete_account_title),
+        content: Text(tr.delete_account_body),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(tr.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            style: TextButton.styleFrom(foregroundColor: Theme.of(ctx).colorScheme.error),
+            child: Text(tr.delete_account_confirm),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    await ref.read(authCtrlProvider.notifier).deleteAccount();
   }
 }

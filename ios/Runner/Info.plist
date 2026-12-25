@@ -45,7 +45,21 @@
 		<true/>
 		<key>UIApplicationSupportsIndirectInputEvents</key>
 		<true/>
-		<key>UIStatusBarHidden</key>
+		<key>NSCameraUsageDescription</key>
+	<string>ElBazar Seller uses the camera so you can take photos of your products and your store. البازار للبائعين بيستخدم الكاميرا علشان تصوّر منتجاتك ومتجرك.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>ElBazar Seller opens your photos so you can add pictures of your products and your store. البازار للبائعين بيفتح صورك علشان تضيف صور منتجاتك ومتجرك.</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>UIFileSharingEnabled</key>
+	<true/>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
+	<key>UIStatusBarHidden</key>
 		<false/>
 	</dict>
 </plist>

@@ -97,6 +97,26 @@ class AuthCtrlNotifier extends Notifier<bool> {
     ref.invalidateSelf();
   }
 
+  /// Deletes the account on the server, then signs out on this device.
+  Future<bool> deleteAccount() async {
+    final data = await _repo.deleteAccount();
+    final ok = data.fold(
+      (l) {
+        Toaster.showError(l);
+        return false;
+      },
+      (r) {
+        Toaster.showSuccess(r.data);
+        return true;
+      },
+    );
+    if (ok) {
+      await _repo.deleteToken();
+      ref.invalidateSelf();
+    }
+    return ok;
+  }
+
   Future<void> _setupFireMsg(bool isLoggedIn) async {
     final fcm = FireMessage.instance;
     await fcm?.updateServerToken(isLoggedIn);

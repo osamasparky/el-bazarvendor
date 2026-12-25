@@ -319,5 +319,10 @@
   "createTicket": "Create Ticket",
   "yourShopIsNotActive": "Your shop is not active",
   "contactAdmin": "Please contact your admin",
-  "yourShopIsBanned": "Your shop is banned"
+  "yourShopIsBanned": "Your shop is banned",
+  "delete_account": "Delete my account",
+  "delete_account_title": "Delete your account?",
+  "delete_account_body": "Your seller account and your contact details will be deleted, your store and products will be taken off El Bazar and you will not be able to sign in again. Past orders and payments stay in the records. This cannot be undone.",
+  "delete_account_confirm": "Delete permanently",
+  "privacy_policy": "Privacy policy"
 }

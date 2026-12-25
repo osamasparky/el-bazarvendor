@@ -126,6 +126,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "customer_name": MessageLookupByLibrary.simpleMessage("اسم العميل"),
     "date": MessageLookupByLibrary.simpleMessage("التاريخ"),
     "delete": MessageLookupByLibrary.simpleMessage("امسح"),
+    "delete_account": MessageLookupByLibrary.simpleMessage("امسح حسابي"),
+    "delete_account_body": MessageLookupByLibrary.simpleMessage(
+      "حساب البائع وبيانات التواصل بتاعتك هيتمسحوا، ومتجرك ومنتجاتك هيتشالوا من البازار، ومش هتقدر تدخل تاني. الطلبات والمدفوعات القديمة بتفضل في السجلات. الخطوة دي مالهاش رجوع.",
+    ),
+    "delete_account_confirm": MessageLookupByLibrary.simpleMessage(
+      "امسح نهائي",
+    ),
+    "delete_account_title": MessageLookupByLibrary.simpleMessage(
+      "عايز تمسح حسابك؟",
+    ),
     "delivered": MessageLookupByLibrary.simpleMessage("اتسلّم"),
     "delivered_order": MessageLookupByLibrary.simpleMessage("طلبات اتسلّمت"),
     "delivery_note": MessageLookupByLibrary.simpleMessage("ملحوظة التوصيل"),
@@ -307,6 +317,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "previous": MessageLookupByLibrary.simpleMessage("السابق"),
     "price": MessageLookupByLibrary.simpleMessage("السعر"),
     "priority": MessageLookupByLibrary.simpleMessage("الأهمية"),
+    "privacy_policy": MessageLookupByLibrary.simpleMessage("سياسة الخصوصية"),
     "processing": MessageLookupByLibrary.simpleMessage("بيتجهّز"),
     "processing_time": MessageLookupByLibrary.simpleMessage("مدة التنفيذ"),
     "product": MessageLookupByLibrary.simpleMessage("المنتجات"),

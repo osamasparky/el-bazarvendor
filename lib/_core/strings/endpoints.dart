@@ -35,6 +35,7 @@ class Endpoints {
   static const String verifyOTP = '/verify/otp/code';
   static const String resetPassword = '/password/reset';
   static const String logout = '/logout';
+  static const String deleteAccount = '/account/delete';
   static const String config = '/config';
   static const String authConfig = '/auth/config';
   static const String fileDownload = '/ticket/file/download';

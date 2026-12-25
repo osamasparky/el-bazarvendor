@@ -25,16 +25,20 @@ class PDFCtrl {
 
   FutureReport<String> saveOrderPdf(OrderModel order) async {
     try {
-      final info = await DeviceInfoPlugin().androidInfo;
-      final android = info.version.release.asInt;
+      // Storage permission is an Android thing: on iOS the PDF goes to the
+      // app's Documents folder (shown in the Files app), no permission needed.
+      if (Platform.isAndroid) {
+        final info = await DeviceInfoPlugin().androidInfo;
+        final android = info.version.release.asInt;
 
-      final permission =
-          android < 13 ? Permission.storage : Permission.manageExternalStorage;
+        final permission =
+            android < 13 ? Permission.storage : Permission.manageExternalStorage;
 
-      final isGranted = await permission.request().isGranted;
-      if (!isGranted) {
-        openAppSettings();
-        return left(const Failure('Permission denied'));
+        final isGranted = await permission.request().isGranted;
+        if (!isGranted) {
+          openAppSettings();
+          return left(const Failure('Permission denied'));
+        }
       }
 
       final pdf = await generateOrderPDF(order);

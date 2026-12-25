@@ -2693,6 +2693,56 @@ class TR {
       args: [],
     );
   }
+
+  /// `Delete my account`
+  String get delete_account {
+    return Intl.message(
+      'Delete my account',
+      name: 'delete_account',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete your account?`
+  String get delete_account_title {
+    return Intl.message(
+      'Delete your account?',
+      name: 'delete_account_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your seller account and your contact details will be deleted, your store and products will be taken off El Bazar and you will not be able to sign in again. Past orders and payments stay in the records. This cannot be undone.`
+  String get delete_account_body {
+    return Intl.message(
+      'Your seller account and your contact details will be deleted, your store and products will be taken off El Bazar and you will not be able to sign in again. Past orders and payments stay in the records. This cannot be undone.',
+      name: 'delete_account_body',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete permanently`
+  String get delete_account_confirm {
+    return Intl.message(
+      'Delete permanently',
+      name: 'delete_account_confirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Privacy policy`
+  String get privacy_policy {
+    return Intl.message(
+      'Privacy policy',
+      name: 'privacy_policy',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<TR> {

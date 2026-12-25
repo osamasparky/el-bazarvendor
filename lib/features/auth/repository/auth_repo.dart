@@ -37,6 +37,11 @@ class AuthRepo extends Repo {
     return data;
   }
 
+  FutureResponse<String> deleteAccount() async {
+    final data = await rdb.deleteAccount();
+    return data;
+  }
+
   String? getToken() {
     final token = ldb.getToken();
     Logger('$token', 'Got TOKEN');

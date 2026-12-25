@@ -319,5 +319,10 @@
   "createTicket": "طلب دعم جديد",
   "yourShopIsNotActive": "متجرك لسه مش متفعّل",
   "contactAdmin": "كلّم إدارة البازار",
-  "yourShopIsBanned": "متجرك اتوقف"
+  "yourShopIsBanned": "متجرك اتوقف",
+  "delete_account": "امسح حسابي",
+  "delete_account_title": "عايز تمسح حسابك؟",
+  "delete_account_body": "حساب البائع وبيانات التواصل بتاعتك هيتمسحوا، ومتجرك ومنتجاتك هيتشالوا من البازار، ومش هتقدر تدخل تاني. الطلبات والمدفوعات القديمة بتفضل في السجلات. الخطوة دي مالهاش رجوع.",
+  "delete_account_confirm": "امسح نهائي",
+  "privacy_policy": "سياسة الخصوصية"
 }
