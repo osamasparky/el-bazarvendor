@@ -3,21 +3,18 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:device_info_plus/device_info_plus.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
-import 'package:permission_handler/permission_handler.dart';
 import 'package:printing/printing.dart';
 import 'package:zeina_seller/main.export.dart';
 
 class PDFCtrl {
+  // The invoice is saved in the app's own folder (no storage permission, which
+  // Google Play restricts) and opened right away, so it can be shared or printed.
   Future<String> androidDownloadDir(String fileName) async {
-    final isAndroid = Platform.isAndroid;
-    final path = isAndroid
-        ? Directory('/storage/emulated/0/Download')
-        : await getApplicationDocumentsDirectory();
+    final path = await getApplicationDocumentsDirectory();
 
     final fullPath = '${path.path}${Platform.pathSeparator}$fileName';
     return fullPath;
@@ -25,22 +22,6 @@ class PDFCtrl {
 
   FutureReport<String> saveOrderPdf(OrderModel order) async {
     try {
-      // Storage permission is an Android thing: on iOS the PDF goes to the
-      // app's Documents folder (shown in the Files app), no permission needed.
-      if (Platform.isAndroid) {
-        final info = await DeviceInfoPlugin().androidInfo;
-        final android = info.version.release.asInt;
-
-        final permission =
-            android < 13 ? Permission.storage : Permission.manageExternalStorage;
-
-        final isGranted = await permission.request().isGranted;
-        if (!isGranted) {
-          openAppSettings();
-          return left(const Failure('Permission denied'));
-        }
-      }
-
       final pdf = await generateOrderPDF(order);
 
       final filePath = await saveAndroid(pdf, order.orderId);
