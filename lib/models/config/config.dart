@@ -14,6 +14,7 @@ class Config {
     required this.deliveryPermission,
     required this.minDepositAmount,
     required this.maxDepositAmount,
+    this.sellerChatMode = 'app',
   });
 
   factory Config.fromMap(Map<String, dynamic> map) {
@@ -32,6 +33,11 @@ class Config {
       ),
       minDepositAmount: map.parseNum('seller_min_deposit_amount'),
       maxDepositAmount: map.parseNum('seller_max_deposit_amount'),
+      sellerChatMode: switch (map['seller_chat_mode']) {
+        'whatsapp' => 'whatsapp',
+        'off' => 'off',
+        _ => 'app',
+      },
     );
   }
 
@@ -45,6 +51,11 @@ class Config {
   final bool deliveryPermission;
   final num minDepositAmount;
   final num maxDepositAmount;
+
+  /// How customers reach sellers, set in the admin panel: app | whatsapp | off.
+  /// The in-app customer chat is only shown in 'app' mode.
+  final String sellerChatMode;
+  bool get customerChatInApp => sellerChatMode == 'app';
 
   List<MapEntry<String, int>> get validStatus {
     final vList = [2, 3];
@@ -67,6 +78,7 @@ class Config {
       'order_delivery_permission': deliveryPermission,
       'seller_min_deposit_amount': minDepositAmount,
       'seller_max_deposit_amount': maxDepositAmount,
+      'seller_chat_mode': sellerChatMode,
     };
     return data;
   }

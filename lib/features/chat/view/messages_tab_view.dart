@@ -1,5 +1,6 @@
 import 'package:animated_segmented_tab_control/animated_segmented_tab_control.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:zeina_seller/features/settings/controller/settings_ctrl.dart';
 import 'package:zeina_seller/features/support_ticket/view/ticket_list.dart';
 import 'package:zeina_seller/main.export.dart';
 
@@ -12,6 +13,19 @@ class MessagesTabView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final tab = context.queryParams.parseInt('tab');
+    final chatInApp = ref.watch(localSettingsProvider.select((v) => v?.config.customerChatInApp)) ?? true;
+
+    // Customer chat is turned off or moved to WhatsApp in the admin panel: only admin support is left.
+    if (!chatInApp) {
+      return const Scaffold(
+        appBar: PreferredSize(
+          preferredSize: Size(double.infinity, 60),
+          child: ChatViewAppbar(),
+        ),
+        body: SafeArea(child: TicketListView()),
+      );
+    }
+
     return DefaultTabController(
       length: 2,
       initialIndex: tab,

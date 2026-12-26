@@ -22,6 +22,9 @@ class OrderDetailsView extends HookConsumerWidget {
 
     final statusList =
         ref.watch(localSettingsProvider.select((v) => v?.config.validStatus));
+    final chatInApp = ref.watch(
+            localSettingsProvider.select((v) => v?.config.customerChatInApp)) ??
+        true;
 
     final noteCtrl = useTextEditingController();
 
@@ -270,28 +273,29 @@ class OrderDetailsView extends HookConsumerWidget {
                                   )
                                 ],
                               ),
-                            FilledButton.icon(
-                              onPressed: () {
-                                RouteNames.customerChat.pushNamed(
-                                  context,
-                                  pathParams: {'id': '${order.customer!.id}'},
-                                );
-                              },
-                              style: FilledButton.styleFrom(
-                                backgroundColor:
-                                    context.colors.primary.withOpacity(.1),
-                                foregroundColor: context.colors.primary,
-                              ),
-                              icon: Text(tr.chat),
-                              label: SvgPicture.asset(
-                                AssetsConst.sms,
-                                height: 25,
-                                colorFilter: ColorFilter.mode(
-                                  context.colors.primary,
-                                  BlendMode.srcIn,
+                            if (chatInApp)
+                              FilledButton.icon(
+                                onPressed: () {
+                                  RouteNames.customerChat.pushNamed(
+                                    context,
+                                    pathParams: {'id': '${order.customer!.id}'},
+                                  );
+                                },
+                                style: FilledButton.styleFrom(
+                                  backgroundColor:
+                                      context.colors.primary.withOpacity(.1),
+                                  foregroundColor: context.colors.primary,
+                                ),
+                                icon: Text(tr.chat),
+                                label: SvgPicture.asset(
+                                  AssetsConst.sms,
+                                  height: 25,
+                                  colorFilter: ColorFilter.mode(
+                                    context.colors.primary,
+                                    BlendMode.srcIn,
+                                  ),
                                 ),
                               ),
-                            ),
                           ],
                         ),
                       ),
