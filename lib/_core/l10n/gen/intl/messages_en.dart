@@ -373,6 +373,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "No image selected",
     ),
     "no_item_found": MessageLookupByLibrary.simpleMessage("No item found"),
+    "no_more_messages": MessageLookupByLibrary.simpleMessage(
+      "No more messages",
+    ),
     "no_shipping_delivery_provider_found": MessageLookupByLibrary.simpleMessage(
       "No Shipping Delivery Provider Found",
     ),
@@ -644,7 +647,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "update_digital_product": MessageLookupByLibrary.simpleMessage(
       "Update Digital Product",
     ),
+    "update_now": MessageLookupByLibrary.simpleMessage("Update now"),
     "update_product": MessageLookupByLibrary.simpleMessage("Update Product"),
+    "update_required_message": MessageLookupByLibrary.simpleMessage(
+      "A new version of the app is available. Please update to keep using it.",
+    ),
+    "update_required_title": MessageLookupByLibrary.simpleMessage(
+      "Update required",
+    ),
     "update_status": MessageLookupByLibrary.simpleMessage("Update status"),
     "upgrade": MessageLookupByLibrary.simpleMessage("Upgrade"),
     "upload_product": MessageLookupByLibrary.simpleMessage("Upload Product"),

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:form_builder_validators/localization/l10n.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:zeina_seller/features/payment/view/web_view_page.dart';
+import 'package:zeina_seller/_core/common/force_update.dart';
 import 'package:zeina_seller/main.export.dart';
 import 'package:zeina_seller/routes/go_route_config.dart';
 import 'package:zeina_seller/routes/go_route_name.dart';
@@ -64,10 +65,10 @@ class MyApp extends HookConsumerWidget {
         headerBuilder: () => WaterDropHeader(
           waterDropColor: context.colors.primary,
         ),
-        footerBuilder: () => const ClassicFooter(
+        footerBuilder: () => ClassicFooter(
           loadStyle: LoadStyle.ShowWhenLoading,
           loadingText: '',
-          noDataText: 'No more messages',
+          noDataText: TR.current.no_more_messages,
         ),
         child: MaterialApp.router(
           debugShowCheckedModeBanner: false,
@@ -76,6 +77,7 @@ class MyApp extends HookConsumerWidget {
           theme: AppTheme.theme(true),
           darkTheme: AppTheme.theme(false),
           routerConfig: routes,
+          builder: (context, child) => ForceUpdateGate(child: child ?? const SizedBox.shrink()),
           locale: locale,
           supportedLocales: TR.delegate.supportedLocales,
           localizationsDelegates: const [

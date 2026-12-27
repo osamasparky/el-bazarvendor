@@ -3418,6 +3418,41 @@ class TR {
   String get point_hint {
     return Intl.message('Points', name: 'point_hint', desc: '', args: []);
   }
+
+  /// `Update required`
+  String get update_required_title {
+    return Intl.message(
+      'Update required',
+      name: 'update_required_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `A new version of the app is available. Please update to keep using it.`
+  String get update_required_message {
+    return Intl.message(
+      'A new version of the app is available. Please update to keep using it.',
+      name: 'update_required_message',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Update now`
+  String get update_now {
+    return Intl.message('Update now', name: 'update_now', desc: '', args: []);
+  }
+
+  /// `No more messages`
+  String get no_more_messages {
+    return Intl.message(
+      'No more messages',
+      name: 'no_more_messages',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<TR> {

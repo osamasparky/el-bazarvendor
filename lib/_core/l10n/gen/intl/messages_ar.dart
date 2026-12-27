@@ -335,6 +335,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "no_file_selected": MessageLookupByLibrary.simpleMessage("ما اخترتش ملف"),
     "no_image_selected": MessageLookupByLibrary.simpleMessage("ما اخترتش صورة"),
     "no_item_found": MessageLookupByLibrary.simpleMessage("مفيش حاجة هنا"),
+    "no_more_messages": MessageLookupByLibrary.simpleMessage(
+      "مفيش رسايل تانية",
+    ),
     "no_shipping_delivery_provider_found": MessageLookupByLibrary.simpleMessage(
       "مفيش شركات شحن",
     ),
@@ -574,7 +577,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "update_digital_product": MessageLookupByLibrary.simpleMessage(
       "احفظ المنتج الرقمي",
     ),
+    "update_now": MessageLookupByLibrary.simpleMessage("حدّث دلوقتي"),
     "update_product": MessageLookupByLibrary.simpleMessage("احفظ المنتج"),
+    "update_required_message": MessageLookupByLibrary.simpleMessage(
+      "فيه نسخة جديدة من التطبيق. لازم تحدّث عشان تكمل استخدامه.",
+    ),
+    "update_required_title": MessageLookupByLibrary.simpleMessage(
+      "تحديث مطلوب",
+    ),
     "update_status": MessageLookupByLibrary.simpleMessage("تحديث الحالة"),
     "upgrade": MessageLookupByLibrary.simpleMessage("رقّي الباقة"),
     "upload_product": MessageLookupByLibrary.simpleMessage("ارفع المنتج"),

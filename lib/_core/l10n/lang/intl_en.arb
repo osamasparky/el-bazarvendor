@@ -410,5 +410,9 @@
   "no_item_found": "No item found",
   "me_label": "Me",
   "server_error": "Server problem, please try again later",
-  "point_hint": "Points"
+  "point_hint": "Points",
+  "update_required_title": "Update required",
+  "update_required_message": "A new version of the app is available. Please update to keep using it.",
+  "update_now": "Update now",
+  "no_more_messages": "No more messages"
 }

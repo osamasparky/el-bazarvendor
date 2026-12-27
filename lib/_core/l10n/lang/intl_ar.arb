@@ -410,5 +410,9 @@
   "no_item_found": "مفيش حاجة هنا",
   "me_label": "حسابي",
   "server_error": "في مشكلة في السيرفر، جرّب تاني بعد شوية",
-  "point_hint": "النقط"
+  "point_hint": "النقط",
+  "update_required_title": "تحديث مطلوب",
+  "update_required_message": "فيه نسخة جديدة من التطبيق. لازم تحدّث عشان تكمل استخدامه.",
+  "update_now": "حدّث دلوقتي",
+  "no_more_messages": "مفيش رسايل تانية"
 }
