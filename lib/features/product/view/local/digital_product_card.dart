@@ -86,7 +86,7 @@ class DigitalProductCard extends HookConsumerWidget {
                                 );
                               },
                               child: Text(
-                                'Edit Status',
+                                TR.current.edit_status,
                                 style: TextStyle(
                                   color: context.colors.primary,
                                 ),
@@ -98,7 +98,7 @@ class DigitalProductCard extends HookConsumerWidget {
                               showDialog(
                                 context: context,
                                 builder: (context) => DeleteAlert(
-                                  title: 'Really want to delete this product?',
+                                  title: TR.current.really_want_to_delete_this_product,
                                   onDelete: () async {
                                     await productCtrl().delete();
                                     if (context.mounted) context.nPop();

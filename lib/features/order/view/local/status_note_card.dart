@@ -52,7 +52,7 @@ class StatusNoteCard extends StatelessWidget {
                     ),
                     const Gap(Insets.med),
                     Text(
-                      'Payment Note: ${orderStatus.paymentNote.ifEmpty('N/A')}',
+                      '${TR.current.payment_note}: ${orderStatus.paymentNote.ifEmpty('N/A')}',
                       style: context.textTheme.bodyMedium,
                     ),
                     const Gap(Insets.sm),
@@ -98,7 +98,7 @@ class StatusNoteCard extends StatelessWidget {
                     ),
                     const Gap(Insets.med),
                     Text(
-                      'Delivery Note: ${orderStatus.deliveryNote.ifEmpty('N/A')}',
+                      '${TR.current.delivery_note}: ${orderStatus.deliveryNote.ifEmpty('N/A')}',
                       style: context.textTheme.bodyMedium,
                     ),
                     const Gap(Insets.sm),

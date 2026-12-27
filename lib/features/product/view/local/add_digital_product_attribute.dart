@@ -85,7 +85,7 @@ class AddDigitalProductAttribute extends HookConsumerWidget {
                         const Gap(Insets.med),
                       ],
                       Text(
-                        'Sort Description',
+                        TR.current.sort_description,
                         style: context.textTheme.bodyLarge,
                       ),
                       const Gap(Insets.sm),
@@ -96,8 +96,8 @@ class AddDigitalProductAttribute extends HookConsumerWidget {
                           initialValue: attribute?.shortDetails,
                           maxLines: 3,
                           keyboardType: TextInputType.multiline,
-                          decoration: const InputDecoration(
-                            hintText: 'Enter Sort Description',
+                          decoration: InputDecoration(
+                            hintText: TR.current.enter_short_description,
                             alignLabelWithHint: true,
                           ),
                         ),

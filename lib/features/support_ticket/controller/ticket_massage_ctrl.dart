@@ -31,7 +31,7 @@ class TicketMassageCtrlNotifier
 
   Future<void> ticketReply(String message, List<File> file) async {
     if (message.isEmpty) {
-      Toaster.showError('Message field is required');
+      Toaster.showError(TR.current.message_required);
       return;
     }
     final res = await _repo.ticketReply(message, arg, file);

@@ -49,7 +49,7 @@ class BasicInformation extends HookConsumerWidget {
 
                 const Gap(Insets.med),
                 Text(
-                  'Slug',
+                  TR.current.slug_label,
                   style: context.textTheme.bodyLarge!.bold,
                 ).markAsRequired(),
                 const Gap(Insets.sm),
@@ -58,15 +58,15 @@ class BasicInformation extends HookConsumerWidget {
                 FormBuilderTextField(
                   name: 'slug',
                   initialValue: productState.slug,
-                  decoration: const InputDecoration(
-                    hintText: 'Slug',
+                  decoration: InputDecoration(
+                    hintText: TR.current.slug_label,
                   ),
                   validator: FormBuilderValidators.required(),
                 ),
                 const Gap(Insets.med),
 
                 Text(
-                  'Point',
+                  TR.current.point_label,
                   style: context.textTheme.bodyLarge!.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -79,8 +79,8 @@ class BasicInformation extends HookConsumerWidget {
                   inputFormatters: [
                     FilteringTextInputFormatter.digitsOnly,
                   ],
-                  decoration: const InputDecoration(
-                    hintText: 'Point',
+                  decoration: InputDecoration(
+                    hintText: TR.current.point_label,
                   ),
                 ),
                 const Gap(Insets.med),

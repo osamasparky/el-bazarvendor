@@ -14,7 +14,7 @@ class AuthCtrlNotifier extends Notifier<bool> {
       (l) => Toaster.showError(l),
       (r) {
         _repo.saveToken(r.data);
-        Toaster.showSuccess('Login Successful');
+        Toaster.showSuccess(TR.current.login_success);
       },
     );
     ref.invalidateSelf();
@@ -26,7 +26,7 @@ class AuthCtrlNotifier extends Notifier<bool> {
       (l) => Toaster.showError(l),
       (r) {
         _repo.saveToken(r.data);
-        Toaster.showSuccess('Register Successful');
+        Toaster.showSuccess(TR.current.register_success);
       },
     );
     ref.invalidateSelf();

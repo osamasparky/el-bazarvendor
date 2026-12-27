@@ -58,7 +58,7 @@
 //                           child: FormBuilderTextField(
 //                             name: 'email',
 //                             decoration: const InputDecoration(
-//                               hintText: 'Enter Code',
+//                               hintText: TR.current.enter_code,
 //                             ),
 //                           ),
 //                         ),
@@ -67,7 +67,7 @@
 //                           height: 47,
 //                           child: FilledButton(
 //                             onPressed: () {},
-//                             child: Text('Send'),
+//                             child: Text(TR.current.send_label),
 //                           ),
 //                         ),
 //                       ],
@@ -82,7 +82,7 @@
 //               width: double.infinity,
 //               child: FilledButton(
 //                 onPressed: () {},
-//                 child: Text('Next'),
+//                 child: Text(TR.current.next),
 //               ),
 //             ),
 //             Center(
@@ -91,7 +91,7 @@
 //                   hintText.value = '+8801700000000';
 //                 },
 //                 icon: const Icon(Icons.phone),
-//                 label: Text('Verify Via log-in phone number'),
+//                 label: Text(TR.current.verify_via_phone),
 //               ),
 //             ),
 //           ],

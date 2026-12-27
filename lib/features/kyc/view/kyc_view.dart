@@ -23,7 +23,7 @@ class KYCView extends ConsumerWidget {
                 separatorBuilder: () => const Divider(height: 25),
                 children: [
                   SpacedText(
-                    left: 'Date',
+                    left: TR.current.date,
                     styleBuilder: (left, right) => (
                       context.textTheme.titleMedium,
                       context.textTheme.titleMedium!.bold,
@@ -31,7 +31,7 @@ class KYCView extends ConsumerWidget {
                     right: kyc.readableTime,
                   ),
                   SpacedText(
-                    left: 'Status',
+                    left: TR.current.status,
                     right: kyc.statusConfig.$1,
                     styleBuilder: (left, right) => (
                       context.textTheme.titleMedium,
@@ -40,7 +40,7 @@ class KYCView extends ConsumerWidget {
                     ),
                   ),
                   SpacedText(
-                    left: 'FeedBack',
+                    left: TR.current.feedback_label,
                     right: kyc.feedback ?? 'N/A',
                     styleBuilder: (left, right) => (
                       context.textTheme.titleMedium,

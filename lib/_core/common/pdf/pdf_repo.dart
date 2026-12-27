@@ -7,6 +7,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
+import 'package:intl/intl.dart';
 import 'package:printing/printing.dart';
 import 'package:zeina_seller/main.export.dart';
 
@@ -58,14 +59,19 @@ class PDFCtrl {
 
   Future<pw.Document> generateOrderPDF(OrderModel order) async {
     final stamp = await loadImage(order.invoiceLogo);
-    final font = await PdfGoogleFonts.robotoBlack();
+    // Cairo has Arabic and Latin letters; the old Roboto font printed Arabic
+    // names and addresses as empty boxes.
+    final font = await PdfGoogleFonts.cairoRegular();
+    final bold = await PdfGoogleFonts.cairoBold();
+    final isRtl = Intl.getCurrentLocale().startsWith('ar');
     final pdf = pw.Document(
       author: AppDefaults.appName,
-      title: 'Invoice',
-      theme: pw.ThemeData(
+      title: TR.current.invoice_title,
+      theme: pw.ThemeData.withFont(base: font, bold: bold).copyWith(
         defaultTextStyle: pw.TextStyle(
           fontSize: 10,
           font: font,
+          fontBold: bold,
           renderingMode: PdfTextRenderingMode.fill,
         ),
       ),
@@ -74,6 +80,7 @@ class PDFCtrl {
     pdf.addPage(
       pw.MultiPage(
         pageFormat: PdfPageFormat.a5,
+        textDirection: isRtl ? pw.TextDirection.rtl : pw.TextDirection.ltr,
         margin: const pw.EdgeInsets.symmetric(horizontal: 20, vertical: 50),
         build: (pw.Context context) {
           return [

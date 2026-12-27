@@ -204,7 +204,7 @@ class CustomerChatView extends HookConsumerWidget {
                         constraints: BoxConstraints(
                           maxHeight: context.height * 0.2,
                         ),
-                        hintText: 'Write something...',
+                        hintText: TR.current.write_something,
                       ),
                     ),
                   ),

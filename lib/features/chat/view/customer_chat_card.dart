@@ -72,7 +72,7 @@ class CustomerChatCard extends HookConsumerWidget {
                     padding: Insets.padSym(5, 8),
                     borderRadius: Corners.med,
                     child: Text(
-                      'NEW',
+                      TR.current.new_label,
                       style: context.textTheme.bodyMedium?.copyWith(
                         color: context.colors.primary,
                         fontWeight: FontWeight.bold,

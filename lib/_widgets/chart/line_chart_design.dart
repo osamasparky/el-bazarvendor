@@ -39,7 +39,7 @@ class LineChartDesign extends HookConsumerWidget {
         children: [
           Expanded(
             child: SfCartesianChart(
-              title: const ChartTitle(text: 'Order Overview'),
+              title: ChartTitle(text: TR.current.order_overview),
               legend: const Legend(isVisible: true),
               plotAreaBorderWidth: 0,
               primaryXAxis: const CategoryAxis(
@@ -55,7 +55,7 @@ class LineChartDesign extends HookConsumerWidget {
                   dataSource: chartData,
                   xValueMapper: (ChartSampleData data, _) => data.x,
                   yValueMapper: (ChartSampleData data, _) => data.y,
-                  name: 'Physical',
+                  name: TR.current.physical_label,
                   markerSettings: const MarkerSettings(isVisible: true),
                 ),
                 LineSeries<ChartSampleData, String>(
@@ -63,7 +63,7 @@ class LineChartDesign extends HookConsumerWidget {
                   xValueMapper: (ChartSampleData data, _) => data.x,
                   yValueMapper: (ChartSampleData data, _) =>
                       data.secondSeriesYValue,
-                  name: 'Digital',
+                  name: TR.current.digital_label,
                   markerSettings: const MarkerSettings(isVisible: true),
                 ),
               ],

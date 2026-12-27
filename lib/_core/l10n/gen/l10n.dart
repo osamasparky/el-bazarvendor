@@ -2743,6 +2743,681 @@ class TR {
       args: [],
     );
   }
+
+  /// `Please fill the tax information properly`
+  String get fill_tax_properly {
+    return Intl.message(
+      'Please fill the tax information properly',
+      name: 'fill_tax_properly',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Category is required`
+  String get category_required {
+    return Intl.message(
+      'Category is required',
+      name: 'category_required',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Attributes are required`
+  String get attributes_required {
+    return Intl.message(
+      'Attributes are required',
+      name: 'attributes_required',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Point`
+  String get point_label {
+    return Intl.message('Point', name: 'point_label', desc: '', args: []);
+  }
+
+  /// `Weight`
+  String get weight_label {
+    return Intl.message('Weight', name: 'weight_label', desc: '', args: []);
+  }
+
+  /// `Weight in kg`
+  String get weight_in_kg {
+    return Intl.message(
+      'Weight in kg',
+      name: 'weight_in_kg',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Shipping fee`
+  String get shipping_fee {
+    return Intl.message(
+      'Shipping fee',
+      name: 'shipping_fee',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Flat shipping fee`
+  String get flat_shipping_fee {
+    return Intl.message(
+      'Flat shipping fee',
+      name: 'flat_shipping_fee',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Multiply shipping fee`
+  String get multiply_shipping_fee {
+    return Intl.message(
+      'Multiply shipping fee',
+      name: 'multiply_shipping_fee',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Shipping fee multiplier`
+  String get shipping_fee_multiplier {
+    return Intl.message(
+      'Shipping fee multiplier',
+      name: 'shipping_fee_multiplier',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Multiply shipping fee by quantity`
+  String get multiply_by_quantity {
+    return Intl.message(
+      'Multiply shipping fee by quantity',
+      name: 'multiply_by_quantity',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Do not multiply`
+  String get do_not_multiply {
+    return Intl.message(
+      'Do not multiply',
+      name: 'do_not_multiply',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Slug`
+  String get slug_label {
+    return Intl.message('Slug', name: 'slug_label', desc: '', args: []);
+  }
+
+  /// `Tax configuration`
+  String get tax_configuration {
+    return Intl.message(
+      'Tax configuration',
+      name: 'tax_configuration',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Custom data`
+  String get custom_data {
+    return Intl.message('Custom data', name: 'custom_data', desc: '', args: []);
+  }
+
+  /// `Field name`
+  String get field_name {
+    return Intl.message('Field name', name: 'field_name', desc: '', args: []);
+  }
+
+  /// `Field label`
+  String get field_label {
+    return Intl.message('Field label', name: 'field_label', desc: '', args: []);
+  }
+
+  /// `Field type`
+  String get field_type {
+    return Intl.message('Field type', name: 'field_type', desc: '', args: []);
+  }
+
+  /// `Required field`
+  String get is_required_field {
+    return Intl.message(
+      'Required field',
+      name: 'is_required_field',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Selectable options`
+  String get selectable_options {
+    return Intl.message(
+      'Selectable options',
+      name: 'selectable_options',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Comma separated options`
+  String get comma_separated_options {
+    return Intl.message(
+      'Comma separated options',
+      name: 'comma_separated_options',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select`
+  String get select_prefix {
+    return Intl.message('Select', name: 'select_prefix', desc: '', args: []);
+  }
+
+  /// `Type`
+  String get type_label {
+    return Intl.message('Type', name: 'type_label', desc: '', args: []);
+  }
+
+  /// `Flat`
+  String get flat_label {
+    return Intl.message('Flat', name: 'flat_label', desc: '', args: []);
+  }
+
+  /// `Percentage`
+  String get percentage_label {
+    return Intl.message(
+      'Percentage',
+      name: 'percentage_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Login successful`
+  String get login_success {
+    return Intl.message(
+      'Login successful',
+      name: 'login_success',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Registration successful`
+  String get register_success {
+    return Intl.message(
+      'Registration successful',
+      name: 'register_success',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `OFF`
+  String get off_label {
+    return Intl.message('OFF', name: 'off_label', desc: '', args: []);
+  }
+
+  /// `Write a message first`
+  String get message_required {
+    return Intl.message(
+      'Write a message first',
+      name: 'message_required',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `NEW`
+  String get new_label {
+    return Intl.message('NEW', name: 'new_label', desc: '', args: []);
+  }
+
+  /// `Write something...`
+  String get write_something {
+    return Intl.message(
+      'Write something...',
+      name: 'write_something',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Customer`
+  String get customer_label {
+    return Intl.message('Customer', name: 'customer_label', desc: '', args: []);
+  }
+
+  /// `Admin`
+  String get admin_label {
+    return Intl.message('Admin', name: 'admin_label', desc: '', args: []);
+  }
+
+  /// `Order overview`
+  String get order_overview {
+    return Intl.message(
+      'Order overview',
+      name: 'order_overview',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Physical`
+  String get physical_label {
+    return Intl.message('Physical', name: 'physical_label', desc: '', args: []);
+  }
+
+  /// `Digital`
+  String get digital_label {
+    return Intl.message('Digital', name: 'digital_label', desc: '', args: []);
+  }
+
+  /// `Please select a payment method`
+  String get select_payment_first {
+    return Intl.message(
+      'Please select a payment method',
+      name: 'select_payment_first',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select payment method`
+  String get select_payment_method_hint {
+    return Intl.message(
+      'Select payment method',
+      name: 'select_payment_method_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Rate`
+  String get rate_label {
+    return Intl.message('Rate', name: 'rate_label', desc: '', args: []);
+  }
+
+  /// `Deposit amount`
+  String get deposit_amount {
+    return Intl.message(
+      'Deposit amount',
+      name: 'deposit_amount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Payment methods`
+  String get payment_methods {
+    return Intl.message(
+      'Payment methods',
+      name: 'payment_methods',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Deposit history`
+  String get deposit_history {
+    return Intl.message(
+      'Deposit history',
+      name: 'deposit_history',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Balance`
+  String get balance_label {
+    return Intl.message('Balance', name: 'balance_label', desc: '', args: []);
+  }
+
+  /// `Payable`
+  String get payable_label {
+    return Intl.message('Payable', name: 'payable_label', desc: '', args: []);
+  }
+
+  /// `Min`
+  String get min_label {
+    return Intl.message('Min', name: 'min_label', desc: '', args: []);
+  }
+
+  /// `Max`
+  String get max_label {
+    return Intl.message('Max', name: 'max_label', desc: '', args: []);
+  }
+
+  /// `Feedback`
+  String get feedback_label {
+    return Intl.message('Feedback', name: 'feedback_label', desc: '', args: []);
+  }
+
+  /// `Invoice saved in`
+  String get invoice_saved_in {
+    return Intl.message(
+      'Invoice saved in',
+      name: 'invoice_saved_in',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delivery information`
+  String get delivery_information {
+    return Intl.message(
+      'Delivery information',
+      name: 'delivery_information',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delivery man`
+  String get delivery_man {
+    return Intl.message(
+      'Delivery man',
+      name: 'delivery_man',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pickup location`
+  String get pickup_location {
+    return Intl.message(
+      'Pickup location',
+      name: 'pickup_location',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Timeline`
+  String get timeline {
+    return Intl.message('Timeline', name: 'timeline', desc: '', args: []);
+  }
+
+  /// `Custom information`
+  String get custom_information {
+    return Intl.message(
+      'Custom information',
+      name: 'custom_information',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Discount price`
+  String get discount_price {
+    return Intl.message(
+      'Discount price',
+      name: 'discount_price',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tax info`
+  String get tax_info {
+    return Intl.message('Tax info', name: 'tax_info', desc: '', args: []);
+  }
+
+  /// `Product options`
+  String get product_options {
+    return Intl.message(
+      'Product options',
+      name: 'product_options',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter value name`
+  String get enter_value_name {
+    return Intl.message(
+      'Enter value name',
+      name: 'enter_value_name',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Value`
+  String get value_label {
+    return Intl.message('Value', name: 'value_label', desc: '', args: []);
+  }
+
+  /// `Enter value`
+  String get enter_value {
+    return Intl.message('Enter value', name: 'enter_value', desc: '', args: []);
+  }
+
+  /// `File`
+  String get file_label {
+    return Intl.message('File', name: 'file_label', desc: '', args: []);
+  }
+
+  /// `Short description`
+  String get sort_description {
+    return Intl.message(
+      'Short description',
+      name: 'sort_description',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter price`
+  String get enter_price {
+    return Intl.message('Enter price', name: 'enter_price', desc: '', args: []);
+  }
+
+  /// `Enter stock`
+  String get enter_stock {
+    return Intl.message('Enter stock', name: 'enter_stock', desc: '', args: []);
+  }
+
+  /// `Edit status`
+  String get edit_status {
+    return Intl.message('Edit status', name: 'edit_status', desc: '', args: []);
+  }
+
+  /// `No changes made`
+  String get no_changes_made {
+    return Intl.message(
+      'No changes made',
+      name: 'no_changes_made',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Update status`
+  String get update_status {
+    return Intl.message(
+      'Update status',
+      name: 'update_status',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter code`
+  String get enter_code {
+    return Intl.message('Enter code', name: 'enter_code', desc: '', args: []);
+  }
+
+  /// `Send`
+  String get send_label {
+    return Intl.message('Send', name: 'send_label', desc: '', args: []);
+  }
+
+  /// `Verify via login phone number`
+  String get verify_via_phone {
+    return Intl.message(
+      'Verify via login phone number',
+      name: 'verify_via_phone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Something went wrong`
+  String get something_went_wrong_msg {
+    return Intl.message(
+      'Something went wrong',
+      name: 'something_went_wrong_msg',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your software is not installed yet`
+  String get software_not_installed {
+    return Intl.message(
+      'Your software is not installed yet',
+      name: 'software_not_installed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Server maintenance`
+  String get server_maintenance {
+    return Intl.message(
+      'Server maintenance',
+      name: 'server_maintenance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The server is under maintenance. Please try again later.`
+  String get server_maintenance_msg {
+    return Intl.message(
+      'The server is under maintenance. Please try again later.',
+      name: 'server_maintenance_msg',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `KYC verification needed`
+  String get kyc_needed {
+    return Intl.message(
+      'KYC verification needed',
+      name: 'kyc_needed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your shop has no active subscription`
+  String get no_active_subscription {
+    return Intl.message(
+      'Your shop has no active subscription',
+      name: 'no_active_subscription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Seller panel is currently inactive`
+  String get panel_inactive {
+    return Intl.message(
+      'Seller panel is currently inactive',
+      name: 'panel_inactive',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No image selected`
+  String get no_image_selected {
+    return Intl.message(
+      'No image selected',
+      name: 'no_image_selected',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No file selected`
+  String get no_file_selected {
+    return Intl.message(
+      'No file selected',
+      name: 'no_file_selected',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `INVOICE`
+  String get invoice_title {
+    return Intl.message('INVOICE', name: 'invoice_title', desc: '', args: []);
+  }
+
+  /// `Rate`
+  String get rate_col {
+    return Intl.message('Rate', name: 'rate_col', desc: '', args: []);
+  }
+
+  /// `Shipping`
+  String get shipping_label {
+    return Intl.message('Shipping', name: 'shipping_label', desc: '', args: []);
+  }
+
+  /// `Name & contact`
+  String get name_contact {
+    return Intl.message(
+      'Name & contact',
+      name: 'name_contact',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No item found`
+  String get no_item_found {
+    return Intl.message(
+      'No item found',
+      name: 'no_item_found',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Me`
+  String get me_label {
+    return Intl.message('Me', name: 'me_label', desc: '', args: []);
+  }
+
+  /// `Server problem, please try again later`
+  String get server_error {
+    return Intl.message(
+      'Server problem, please try again later',
+      name: 'server_error',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Points`
+  String get point_hint {
+    return Intl.message('Points', name: 'point_hint', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<TR> {

@@ -18,7 +18,7 @@ class NoItemWidget extends StatelessWidget {
         ),
         const Gap(Insets.med),
         Text(
-          'No Item Found',
+          TR.current.no_item_found,
           style: context.textTheme.titleLarge,
         ),
         const Gap(Insets.lg),

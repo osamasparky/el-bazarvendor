@@ -22,11 +22,11 @@ class InvalidPurchasePage extends HookConsumerWidget {
               ),
               const SizedBox(height: 20),
               Text(
-                'Your software is not installed yet',
+                TR.current.software_not_installed,
                 style: context.textTheme.titleLarge,
               ),
               Text(
-                'Please contact your admin',
+                TR.current.contactAdmin,
                 style: context.textTheme.titleMedium,
               ),
               const SizedBox(height: 20),

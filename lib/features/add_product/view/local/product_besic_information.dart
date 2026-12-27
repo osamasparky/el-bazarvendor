@@ -49,7 +49,7 @@ class ProductBasicInformation extends HookConsumerWidget {
 
           //!!
           Text(
-            'Slug',
+            TR.current.slug_label,
             style: context.textTheme.bodyLarge!.bold,
           ).markAsRequired(),
           const Gap(Insets.sm),
@@ -57,8 +57,8 @@ class ProductBasicInformation extends HookConsumerWidget {
           FormBuilderTextField(
             name: 'slug',
             initialValue: productState.slug,
-            decoration: const InputDecoration(
-              hintText: 'Slug',
+            decoration: InputDecoration(
+              hintText: TR.current.slug_label,
             ),
             validator: FormBuilderValidators.required(),
           ),

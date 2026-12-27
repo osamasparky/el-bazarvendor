@@ -19,7 +19,7 @@ class ErrorRoutePage extends StatelessWidget {
             ),
             const SizedBox(height: 5),
             Text(
-              'Something went wrong',
+              TR.current.something_went_wrong_msg,
               style: context.textTheme.titleLarge,
             ),
             const SizedBox(height: 20),

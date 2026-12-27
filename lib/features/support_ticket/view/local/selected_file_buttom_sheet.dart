@@ -34,7 +34,7 @@ class SelectedFilesSheet extends ConsumerWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              'File',
+                              TR.current.file_label,
                               style: context.textTheme.titleLarge,
                             ),
                             IconButton.filled(

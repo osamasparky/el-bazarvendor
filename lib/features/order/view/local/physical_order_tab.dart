@@ -17,7 +17,7 @@ class PhysicalOrderTab extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(localSettingsProvider);
 
-    if (settings == null) return const ErrorView('Settings not found', null);
+    if (settings == null) return ErrorView(TR.current.something_went_wrong_msg, null);
 
     final tabs =
         settings.config.deliveryStatus.enumData.keys.map((e) => e).toList();

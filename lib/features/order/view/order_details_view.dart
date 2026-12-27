@@ -110,7 +110,7 @@ class OrderDetailsView extends HookConsumerWidget {
                               const Divider(),
                               if (!order.billing!.isNamesEmpty)
                                 Text(
-                                  'Name: ${order.billing!.fullName}',
+                                  '${TR.current.name}: ${order.billing!.fullName}',
                                   style: context.textTheme.titleMedium,
                                 ),
                               if (order.billing?.phone != null)
@@ -317,7 +317,7 @@ class OrderDetailsView extends HookConsumerWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Delivery Information',
+                              TR.current.delivery_information,
                               style: context.textTheme.bodyLarge!.copyWith(
                                 color:
                                     context.colors.onSurface.withOpacity(0.8),
@@ -325,21 +325,21 @@ class OrderDetailsView extends HookConsumerWidget {
                             ),
                             const Gap(Insets.sm),
                             SpacedText(
-                              left: 'Delivery Man',
+                              left: TR.current.delivery_man,
                               right: delivery.assignTo?.fullName ?? 'n/a',
                             ),
                             SpacedText(
-                              left: 'Pickup location',
+                              left: TR.current.pickup_location,
                               right: delivery.pickupLocation ?? 'n/a',
                             ),
                             SpacedText(
-                              left: 'Note',
+                              left: TR.current.note,
                               right: delivery.note ?? 'n/a',
                             ),
                             const Gap(Insets.med),
                             const DashedDivider(),
                             ExpansionTile(
-                              title: const Text('Timeline'),
+                              title: Text(TR.current.timeline),
                               tilePadding: EdgeInsets.zero,
                               children: [
                                 for (int i = 0;
@@ -427,7 +427,7 @@ class OrderDetailsView extends HookConsumerWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Custom Information',
+                                TR.current.custom_information,
                                 style: context.textTheme.bodyLarge!.copyWith(
                                   color:
                                       context.colors.onSurface.withOpacity(0.8),

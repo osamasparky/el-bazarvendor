@@ -52,7 +52,7 @@ class ChatMessageCtrl extends _$ChatMessageCtrl {
 
   Future<bool> reply(String msg, List<File> files) async {
     if (msg.isEmpty) {
-      Toaster.showError('Please enter message');
+      Toaster.showError(TR.current.message_required);
       return false;
     }
     final data = await _repo.sendReply(id: id, msg: msg, files: files);

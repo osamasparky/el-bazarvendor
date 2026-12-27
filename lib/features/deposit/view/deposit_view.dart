@@ -37,7 +37,7 @@ class DepositView extends HookConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Deposit history',
+                  TR.current.deposit_history,
                   style: context.textTheme.titleLarge,
                 ),
                 const Gap(Insets.med),

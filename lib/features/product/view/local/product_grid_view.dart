@@ -44,7 +44,7 @@ class ProductGridView extends HookConsumerWidget {
                 },
                 icon: const Icon(Icons.clear_rounded),
               ),
-              hintText: 'Search via name',
+              hintText: TR.current.search_via_name,
             ),
             onChanged: (value) {
               if (isDigital) {

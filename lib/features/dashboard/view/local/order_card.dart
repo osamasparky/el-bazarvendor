@@ -16,7 +16,7 @@ class OrderCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Order',
+              TR.current.order,
               style: context.textTheme.bodyLarge!.copyWith(
                 fontWeight: FontWeight.bold,
               ),

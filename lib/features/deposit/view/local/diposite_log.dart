@@ -86,7 +86,7 @@ class DiopsideLog extends HookConsumerWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'Payable: ${item.payable}',
+                          '${TR.current.payable_label}: ${item.payable}',
                           style: context.textTheme.bodyLarge,
                         ),
                         Container(

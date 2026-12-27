@@ -200,7 +200,7 @@ class ProductAttributeSheet extends HookConsumerWidget {
                             child: DropDownField<AttributeData>(
                               itemCount: mainAtt.values.length,
                               headerText: mainAtt.displayName,
-                              hintText: 'Select ${mainAtt.displayName}',
+                              hintText: '${TR.current.select_prefix} ${mainAtt.displayName}',
                               onChanged: (v) {
                                 if (v != null) {
                                   final values = [

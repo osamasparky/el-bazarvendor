@@ -29,7 +29,7 @@ class CampaignView extends ConsumerWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'All Product',
+                      TR.current.all_product,
                       style: context.textTheme.titleLarge,
                     ),
                     TimerCountdown(
@@ -99,7 +99,7 @@ class CampaignProductCard extends StatelessWidget {
                       const Gap(Insets.sm),
                       if (product.totalOrderCount != 0)
                         Text(
-                          'Total Order: ${product.totalOrderCount.toString()}',
+                          '${TR.current.total_order}: ${product.totalOrderCount.toString()}',
                           style: context.textTheme.bodyLarge,
                         ),
                       const Gap(Insets.sm),
@@ -144,7 +144,7 @@ class CampaignProductCard extends StatelessWidget {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                 child: Text(
-                  '${product.discountPercentage.toString()}% OFF',
+                  '${product.discountPercentage.toString()}% ${TR.current.off_label}',
                   style: TextStyle(
                     color: context.colors.onPrimary,
                   ),

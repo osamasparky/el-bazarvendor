@@ -114,7 +114,7 @@ class ProfileView extends ConsumerWidget {
                             ),
                             Gap(gap),
                             ProfileButton(
-                              title: 'Deposit',
+                              title: TR.current.deposit,
                               onTap: () =>
                                   RouteNames.deposit.pushNamed(context),
                             ),
@@ -184,7 +184,7 @@ class ProfileView extends ConsumerWidget {
                             ),
                             Gap(gap),
                             ProfileButton(
-                              title: 'KYC Logs',
+                              title: TR.current.kycLogs,
                               onTap: () =>
                                   RouteNames.kycLogs.pushNamed(context),
                             ),

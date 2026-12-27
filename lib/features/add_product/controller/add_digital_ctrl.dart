@@ -59,7 +59,7 @@ class ProductStoreNotifier
     }
 
     if (amounts.length != types.length) {
-      Toaster.showError('Please fill the TAX information properly');
+      Toaster.showError(TR.current.fill_tax_properly);
       return false;
     }
     state = state.copyWith(

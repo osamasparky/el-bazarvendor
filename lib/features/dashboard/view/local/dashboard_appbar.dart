@@ -124,7 +124,7 @@ class DashboardPreferredSize extends StatelessWidget {
                     ),
                     onPressed: () => RouteNames.withdraw.pushNamed(context),
                     child: Text(
-                      'Withdraw',
+                      TR.current.withdraw,
                       style: TextStyle(
                         color: context.colors.primary,
                       ),
@@ -139,7 +139,7 @@ class DashboardPreferredSize extends StatelessWidget {
                     ),
                     onPressed: () => RouteNames.messages.pushNamed(context),
                     child: Text(
-                      'Ticket',
+                      TR.current.ticket,
                       style: TextStyle(
                         color: context.colors.primary,
                       ),

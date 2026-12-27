@@ -30,7 +30,7 @@ class FilePickerRepo {
         allowedExtensions: ['jpg', 'jpeg', 'png', 'jfif', 'webp', 'heif'],
       );
       if (result == null) {
-        return left(const Failure('No img selected'));
+        return left(Failure(TR.current.no_image_selected));
       }
       final file = await _toFile(result);
 
@@ -47,7 +47,7 @@ class FilePickerRepo {
     final result = await imgPicker.pickImage(source: source);
 
     try {
-      if (result == null) return left(const Failure('No img selected'));
+      if (result == null) return left(Failure(TR.current.no_image_selected));
       final file = File(result.path);
 
       return right(file);
@@ -67,7 +67,7 @@ class FilePickerRepo {
       );
 
       if (result.isEmpty) {
-        return left(const Failure('No file selected'));
+        return left(Failure(TR.current.no_file_selected));
       }
 
       return right(await Future.wait(result.map(_toFile)));
@@ -90,7 +90,7 @@ class FilePickerRepo {
         type: t,
         allowedExtensions: allowedEx,
       );
-      if (file == null) return left(const Failure('No file selected'));
+      if (file == null) return left(Failure(TR.current.no_file_selected));
 
       return right(await _toFile(file));
     } on PlatformException catch (e) {

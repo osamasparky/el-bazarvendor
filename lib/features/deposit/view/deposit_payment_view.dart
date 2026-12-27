@@ -26,7 +26,7 @@ class DepositPaymentView extends HookConsumerWidget {
 
     if (settings == null) {
       return ErrorView(
-        'Settings not found',
+        TR.current.something_went_wrong_msg,
         null,
         invalidate: settingsCtrlProvider,
       );
@@ -114,14 +114,14 @@ class DepositPaymentView extends HookConsumerWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      'Total Balance: ${dash.seller.balance.formate()}',
+                                      '${TR.current.total_balance}: ${dash.seller.balance.formate()}',
                                       style: context.textTheme.bodyLarge,
                                     ),
                                     const Gap(Insets.sm),
                                     SizedBox(
                                       width: context.width / 1.5,
                                       child: Text(
-                                        'Withdraw Limit: Min ${min.formate(rateCheck: true)} - Max ${max.formate(rateCheck: true)}',
+                                        '${TR.current.withdraw_limit}: ${TR.current.min_label} ${min.formate(rateCheck: true)} - ${TR.current.max_label} ${max.formate(rateCheck: true)}',
                                         style: context.textTheme.bodyMedium,
                                       ),
                                     ),
@@ -145,7 +145,7 @@ class DepositPaymentView extends HookConsumerWidget {
                     Row(
                       children: [
                         Text(
-                          'Payment Method : ',
+                          '${TR.current.payment_method}: ',
                           style: context.textTheme.titleLarge,
                         ),
                         const Spacer(),
@@ -173,7 +173,7 @@ class DepositPaymentView extends HookConsumerWidget {
                     const Gap(Insets.sm),
                     if (depositMethod == null)
                       Text(
-                        'Select payment method',
+                        TR.current.select_payment_method_hint,
                         style: context.textTheme.bodyLarge?.bold,
                       )
                     else ...[
@@ -194,13 +194,13 @@ class DepositPaymentView extends HookConsumerWidget {
                                   style: context.textTheme.bodyLarge,
                                 ),
                                 Text(
-                                  'Charge : ${depositMethod.percentCharge.formate()}%',
+                                  '${TR.current.charge}: ${depositMethod.percentCharge.formate()}%',
                                 ),
                                 Text(
-                                  'Currency : ${depositMethod.currency.name}',
+                                  '${TR.current.currency}: ${depositMethod.currency.name}',
                                 ),
                                 Text(
-                                  'Rate :  ${1.formate(useSymbol: false, useBase: true)} = ${depositMethod.currencyRate}',
+                                  '${TR.current.rate_label}: ${1.formate(useSymbol: false, useBase: true)} = ${depositMethod.currencyRate}',
                                 ),
                               ],
                             ),
@@ -220,7 +220,7 @@ class DepositPaymentView extends HookConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Deposit amount',
+                        TR.current.deposit_amount,
                         style: context.textTheme.bodyMedium,
                       ).markAsRequired(),
                       const Gap(Insets.sm),
@@ -232,7 +232,7 @@ class DepositPaymentView extends HookConsumerWidget {
                         textInputAction: TextInputAction.next,
                         keyboardType: TextInputType.number,
                         decoration: InputDecoration(
-                          hintText: 'Enter amount',
+                          hintText: TR.current.enter_amount,
                           prefixIcon: ConstrainedBox(
                             constraints: const BoxConstraints(
                               maxHeight: 20,
@@ -354,7 +354,7 @@ class MethodsSheet extends HookConsumerWidget {
         padding: Insets.padAll,
         child: Column(
           children: [
-            Text('Payment Methods', style: context.textTheme.titleLarge),
+            Text(TR.current.payment_methods, style: context.textTheme.titleLarge),
             const Gap(Insets.def),
             Expanded(
               child: MasonryGridView.builder(

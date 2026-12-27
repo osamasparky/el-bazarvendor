@@ -67,6 +67,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "added": MessageLookupByLibrary.simpleMessage("Added"),
     "address": MessageLookupByLibrary.simpleMessage("Address"),
+    "admin_label": MessageLookupByLibrary.simpleMessage("Admin"),
     "all": MessageLookupByLibrary.simpleMessage("All"),
     "all_currency": MessageLookupByLibrary.simpleMessage("All Currency"),
     "all_language": MessageLookupByLibrary.simpleMessage("ALl Language"),
@@ -105,18 +106,28 @@ class MessageLookup extends MessageLookupByLibrary {
     "attributeValues": MessageLookupByLibrary.simpleMessage("Attribute Values"),
     "attribute_name": MessageLookupByLibrary.simpleMessage("Attribute Name"),
     "attribute_price": MessageLookupByLibrary.simpleMessage("Attribute Price"),
+    "attributes_required": MessageLookupByLibrary.simpleMessage(
+      "Attributes are required",
+    ),
+    "balance_label": MessageLookupByLibrary.simpleMessage("Balance"),
     "brand": MessageLookupByLibrary.simpleMessage("Brand"),
     "campaign": MessageLookupByLibrary.simpleMessage("Campaign"),
     "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
     "cancel_rate": MessageLookupByLibrary.simpleMessage("Cancel Rate"),
     "canceled_order": MessageLookupByLibrary.simpleMessage("Canceled Orders"),
     "categories": MessageLookupByLibrary.simpleMessage("Categories"),
+    "category_required": MessageLookupByLibrary.simpleMessage(
+      "Category is required",
+    ),
     "changePassword": MessageLookupByLibrary.simpleMessage("Change Password"),
     "change_password": MessageLookupByLibrary.simpleMessage("Change Password"),
     "charge": MessageLookupByLibrary.simpleMessage("Charge"),
     "chat": MessageLookupByLibrary.simpleMessage("Chat"),
     "city": MessageLookupByLibrary.simpleMessage("City"),
     "clear": MessageLookupByLibrary.simpleMessage("Clear"),
+    "comma_separated_options": MessageLookupByLibrary.simpleMessage(
+      "Comma separated options",
+    ),
     "confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
     "confirmPassword": MessageLookupByLibrary.simpleMessage("Confirm Password"),
     "confirm_password": MessageLookupByLibrary.simpleMessage(
@@ -136,9 +147,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "create_ticket": MessageLookupByLibrary.simpleMessage("Create Ticket"),
     "currency": MessageLookupByLibrary.simpleMessage("Currency"),
     "currentPassword": MessageLookupByLibrary.simpleMessage("Current Password"),
+    "custom_data": MessageLookupByLibrary.simpleMessage("Custom data"),
+    "custom_information": MessageLookupByLibrary.simpleMessage(
+      "Custom information",
+    ),
     "customer_info": MessageLookupByLibrary.simpleMessage(
       "Customer Information",
     ),
+    "customer_label": MessageLookupByLibrary.simpleMessage("Customer"),
     "customer_name": MessageLookupByLibrary.simpleMessage("Customer Name"),
     "date": MessageLookupByLibrary.simpleMessage("Date"),
     "delete": MessageLookupByLibrary.simpleMessage("Delete"),
@@ -154,13 +170,20 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "delivered": MessageLookupByLibrary.simpleMessage("Delivered"),
     "delivered_order": MessageLookupByLibrary.simpleMessage("Delivered Order"),
+    "delivery_information": MessageLookupByLibrary.simpleMessage(
+      "Delivery information",
+    ),
+    "delivery_man": MessageLookupByLibrary.simpleMessage("Delivery man"),
     "delivery_note": MessageLookupByLibrary.simpleMessage("Delivery Note"),
     "delivery_rate": MessageLookupByLibrary.simpleMessage("Delivery Rate"),
     "delivery_status": MessageLookupByLibrary.simpleMessage("Delivery Status"),
     "deposit": MessageLookupByLibrary.simpleMessage("Deposit"),
     "depositMethod": MessageLookupByLibrary.simpleMessage("Deposit Method"),
+    "deposit_amount": MessageLookupByLibrary.simpleMessage("Deposit amount"),
+    "deposit_history": MessageLookupByLibrary.simpleMessage("Deposit history"),
     "description": MessageLookupByLibrary.simpleMessage("Description"),
     "details": MessageLookupByLibrary.simpleMessage("Details"),
+    "digital_label": MessageLookupByLibrary.simpleMessage("Digital"),
     "digital_order": MessageLookupByLibrary.simpleMessage("Digital Order"),
     "digital_order_rate": MessageLookupByLibrary.simpleMessage(
       "Digital Order Rate",
@@ -172,17 +195,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "discount_percentage": MessageLookupByLibrary.simpleMessage(
       "Discount Percentage(%)",
     ),
+    "discount_price": MessageLookupByLibrary.simpleMessage("Discount price"),
     "do_not_have_account": MessageLookupByLibrary.simpleMessage(
       "Do not have account",
     ),
     "do_not_have_any_subscription": MessageLookupByLibrary.simpleMessage(
       "You do not have any product subscription. Subscribe to add product.",
     ),
+    "do_not_multiply": MessageLookupByLibrary.simpleMessage("Do not multiply"),
     "download_invoice": MessageLookupByLibrary.simpleMessage(
       "Download Invoice",
     ),
     "duration": MessageLookupByLibrary.simpleMessage("Duration"),
     "edit": MessageLookupByLibrary.simpleMessage("Edit"),
+    "edit_status": MessageLookupByLibrary.simpleMessage("Edit status"),
     "edit_stock": MessageLookupByLibrary.simpleMessage("Edit Stock"),
     "email": MessageLookupByLibrary.simpleMessage("Email"),
     "enterAttributeName": MessageLookupByLibrary.simpleMessage(
@@ -200,6 +226,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Enter Attribute Price",
     ),
     "enter_city": MessageLookupByLibrary.simpleMessage("Enter City"),
+    "enter_code": MessageLookupByLibrary.simpleMessage("Enter code"),
     "enter_confirm_password": MessageLookupByLibrary.simpleMessage(
       "Enter Confirm Password",
     ),
@@ -219,6 +246,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "enter_phone_number": MessageLookupByLibrary.simpleMessage(
       "Enter your phone number",
     ),
+    "enter_price": MessageLookupByLibrary.simpleMessage("Enter price"),
     "enter_product_description": MessageLookupByLibrary.simpleMessage(
       "Enter Product Description",
     ),
@@ -229,8 +257,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Enter Short Description",
     ),
     "enter_state": MessageLookupByLibrary.simpleMessage("Enter State"),
+    "enter_stock": MessageLookupByLibrary.simpleMessage("Enter stock"),
     "enter_subject": MessageLookupByLibrary.simpleMessage("Enter Subject"),
     "enter_user_name": MessageLookupByLibrary.simpleMessage("Enter Username"),
+    "enter_value": MessageLookupByLibrary.simpleMessage("Enter value"),
+    "enter_value_name": MessageLookupByLibrary.simpleMessage(
+      "Enter value name",
+    ),
     "enter_warranty_policy": MessageLookupByLibrary.simpleMessage(
       "Enter Warranty Policy",
     ),
@@ -239,11 +272,23 @@ class MessageLookup extends MessageLookupByLibrary {
     "exit": MessageLookupByLibrary.simpleMessage("Exit"),
     "expire_date": MessageLookupByLibrary.simpleMessage("Expire Date"),
     "feature_image": MessageLookupByLibrary.simpleMessage("Feature Image"),
+    "feedback_label": MessageLookupByLibrary.simpleMessage("Feedback"),
     "fieldLabel": m0,
     "fieldName": m1,
     "fieldType": m2,
+    "field_label": MessageLookupByLibrary.simpleMessage("Field label"),
+    "field_name": MessageLookupByLibrary.simpleMessage("Field name"),
     "field_options": m3,
+    "field_type": MessageLookupByLibrary.simpleMessage("Field type"),
+    "file_label": MessageLookupByLibrary.simpleMessage("File"),
+    "fill_tax_properly": MessageLookupByLibrary.simpleMessage(
+      "Please fill the tax information properly",
+    ),
     "finalAmount": MessageLookupByLibrary.simpleMessage("Final Amount"),
+    "flat_label": MessageLookupByLibrary.simpleMessage("Flat"),
+    "flat_shipping_fee": MessageLookupByLibrary.simpleMessage(
+      "Flat shipping fee",
+    ),
     "forgot_password": MessageLookupByLibrary.simpleMessage("Forgot Password?"),
     "gallery_image": MessageLookupByLibrary.simpleMessage("Gallery Image"),
     "goToHome": MessageLookupByLibrary.simpleMessage("Go to Home"),
@@ -255,6 +300,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "In-house Product",
     ),
     "inactive": MessageLookupByLibrary.simpleMessage("Inactive"),
+    "invoice_saved_in": MessageLookupByLibrary.simpleMessage(
+      "Invoice saved in",
+    ),
+    "invoice_title": MessageLookupByLibrary.simpleMessage("INVOICE"),
+    "is_required_field": MessageLookupByLibrary.simpleMessage("Required field"),
     "item": MessageLookupByLibrary.simpleMessage("Item"),
     "kycDetails": MessageLookupByLibrary.simpleMessage("KYC Details"),
     "kycLogs": MessageLookupByLibrary.simpleMessage("KYC Logs"),
@@ -262,14 +312,23 @@ class MessageLookup extends MessageLookupByLibrary {
     "kycVerificationMsg": MessageLookupByLibrary.simpleMessage(
       "Please apply for KYC verification",
     ),
+    "kyc_needed": MessageLookupByLibrary.simpleMessage(
+      "KYC verification needed",
+    ),
     "language": MessageLookupByLibrary.simpleMessage("Language"),
     "login": MessageLookupByLibrary.simpleMessage("Login"),
+    "login_success": MessageLookupByLibrary.simpleMessage("Login successful"),
     "logout": MessageLookupByLibrary.simpleMessage("Logout"),
     "manage_order": MessageLookupByLibrary.simpleMessage("Manage Order"),
     "manage_product": MessageLookupByLibrary.simpleMessage("Manage Product"),
     "massage": MessageLookupByLibrary.simpleMessage("Massage"),
+    "max_label": MessageLookupByLibrary.simpleMessage("Max"),
     "max_qty_unlimited": MessageLookupByLibrary.simpleMessage(
       "Max Qty unlimited number",
+    ),
+    "me_label": MessageLookupByLibrary.simpleMessage("Me"),
+    "message_required": MessageLookupByLibrary.simpleMessage(
+      "Write a message first",
     ),
     "meta_data": MessageLookupByLibrary.simpleMessage("Meta Data"),
     "meta_description": MessageLookupByLibrary.simpleMessage(
@@ -279,21 +338,41 @@ class MessageLookup extends MessageLookupByLibrary {
     "meta_title": MessageLookupByLibrary.simpleMessage("Meta Title"),
     "method": MessageLookupByLibrary.simpleMessage("Method"),
     "method_details": MessageLookupByLibrary.simpleMessage("Method Details"),
+    "min_label": MessageLookupByLibrary.simpleMessage("Min"),
     "min_qty_should_be": MessageLookupByLibrary.simpleMessage(
       "Min Qty should be more then 0",
     ),
     "monthly_order_overview": MessageLookupByLibrary.simpleMessage(
       "Monthly Order Overview",
     ),
+    "multiply_by_quantity": MessageLookupByLibrary.simpleMessage(
+      "Multiply shipping fee by quantity",
+    ),
+    "multiply_shipping_fee": MessageLookupByLibrary.simpleMessage(
+      "Multiply shipping fee",
+    ),
     "name": MessageLookupByLibrary.simpleMessage("Name"),
+    "name_contact": MessageLookupByLibrary.simpleMessage("Name & contact"),
     "newPassword": MessageLookupByLibrary.simpleMessage("New Password"),
+    "new_label": MessageLookupByLibrary.simpleMessage("NEW"),
     "new_password": MessageLookupByLibrary.simpleMessage("New Password"),
     "new_product": MessageLookupByLibrary.simpleMessage("New Product"),
     "next": MessageLookupByLibrary.simpleMessage("Next"),
+    "no_active_subscription": MessageLookupByLibrary.simpleMessage(
+      "Your shop has no active subscription",
+    ),
     "no_brand_found": MessageLookupByLibrary.simpleMessage("No Brand Found"),
     "no_categories_found": MessageLookupByLibrary.simpleMessage(
       "No Categories Found",
     ),
+    "no_changes_made": MessageLookupByLibrary.simpleMessage("No changes made"),
+    "no_file_selected": MessageLookupByLibrary.simpleMessage(
+      "No file selected",
+    ),
+    "no_image_selected": MessageLookupByLibrary.simpleMessage(
+      "No image selected",
+    ),
+    "no_item_found": MessageLookupByLibrary.simpleMessage("No item found"),
     "no_shipping_delivery_provider_found": MessageLookupByLibrary.simpleMessage(
       "No Shipping Delivery Provider Found",
     ),
@@ -302,6 +381,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "notRequired": MessageLookupByLibrary.simpleMessage("Not Required"),
     "note": MessageLookupByLibrary.simpleMessage("Note"),
+    "off_label": MessageLookupByLibrary.simpleMessage("OFF"),
     "ok": MessageLookupByLibrary.simpleMessage("OK"),
     "ongoing_campaign": MessageLookupByLibrary.simpleMessage(
       "Ongoing Campaign",
@@ -310,19 +390,27 @@ class MessageLookup extends MessageLookupByLibrary {
     "order": MessageLookupByLibrary.simpleMessage("Order"),
     "order_details": MessageLookupByLibrary.simpleMessage("Order Details"),
     "order_id_copied": MessageLookupByLibrary.simpleMessage("Order ID Copied"),
+    "order_overview": MessageLookupByLibrary.simpleMessage("Order overview"),
     "order_placement": MessageLookupByLibrary.simpleMessage("Order Placement"),
     "out_of_stock": MessageLookupByLibrary.simpleMessage("Out Of Stock"),
+    "panel_inactive": MessageLookupByLibrary.simpleMessage(
+      "Seller panel is currently inactive",
+    ),
     "password": MessageLookupByLibrary.simpleMessage("Password"),
     "passwordNotMatch": MessageLookupByLibrary.simpleMessage(
       "Passwords do not match",
     ),
+    "payable_label": MessageLookupByLibrary.simpleMessage("Payable"),
     "payment_method": MessageLookupByLibrary.simpleMessage("Payment Method"),
+    "payment_methods": MessageLookupByLibrary.simpleMessage("Payment methods"),
     "payment_note": MessageLookupByLibrary.simpleMessage("Payment Note"),
     "payment_status": MessageLookupByLibrary.simpleMessage("Payment Status"),
+    "percentage_label": MessageLookupByLibrary.simpleMessage("Percentage"),
     "phone": MessageLookupByLibrary.simpleMessage("Phone"),
     "phone_number_copied": MessageLookupByLibrary.simpleMessage(
       "Phone Number Copied",
     ),
+    "physical_label": MessageLookupByLibrary.simpleMessage("Physical"),
     "physical_order": MessageLookupByLibrary.simpleMessage("Physical Order"),
     "physical_order_rate": MessageLookupByLibrary.simpleMessage(
       "Physical Order Rate",
@@ -330,6 +418,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "physical_product": MessageLookupByLibrary.simpleMessage(
       "Physical Product",
     ),
+    "pickup_location": MessageLookupByLibrary.simpleMessage("Pickup location"),
     "placed": MessageLookupByLibrary.simpleMessage("Placed"),
     "placed_order": MessageLookupByLibrary.simpleMessage("Placed order"),
     "plan": MessageLookupByLibrary.simpleMessage("Plan"),
@@ -343,6 +432,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "please_sign_in": MessageLookupByLibrary.simpleMessage(
       "Please Sign in to continue",
     ),
+    "point_hint": MessageLookupByLibrary.simpleMessage("Points"),
+    "point_label": MessageLookupByLibrary.simpleMessage("Point"),
     "post_balance": MessageLookupByLibrary.simpleMessage("Post Balance"),
     "previous": MessageLookupByLibrary.simpleMessage("Previous"),
     "price": MessageLookupByLibrary.simpleMessage("Price"),
@@ -366,6 +457,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "product_details": MessageLookupByLibrary.simpleMessage("Product Details"),
     "product_gallery": MessageLookupByLibrary.simpleMessage("Product Gallery"),
+    "product_options": MessageLookupByLibrary.simpleMessage("Product options"),
     "product_price": MessageLookupByLibrary.simpleMessage("Product Price"),
     "product_shipping": MessageLookupByLibrary.simpleMessage(
       "Product Shipping",
@@ -383,6 +475,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "Purchase Quantity (Min)",
     ),
     "quantity": MessageLookupByLibrary.simpleMessage("Quantity"),
+    "rate_col": MessageLookupByLibrary.simpleMessage("Rate"),
+    "rate_label": MessageLookupByLibrary.simpleMessage("Rate"),
     "really_want_to_delete_this_attribute":
         MessageLookupByLibrary.simpleMessage(
           "Really want to delete this Attribute?",
@@ -394,6 +488,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "refuse_product": MessageLookupByLibrary.simpleMessage("Refuse Product"),
     "regain_access": MessageLookupByLibrary.simpleMessage(
       "Regain Access, Reset Your Password Now",
+    ),
+    "register_success": MessageLookupByLibrary.simpleMessage(
+      "Registration successful",
     ),
     "regular_price": MessageLookupByLibrary.simpleMessage("Regular Price"),
     "renew": MessageLookupByLibrary.simpleMessage("Renew"),
@@ -419,7 +516,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "select": MessageLookupByLibrary.simpleMessage("Select"),
     "select_file": MessageLookupByLibrary.simpleMessage("Select File"),
     "select_item": MessageLookupByLibrary.simpleMessage("Select Item"),
+    "select_payment_first": MessageLookupByLibrary.simpleMessage(
+      "Please select a payment method",
+    ),
+    "select_payment_method_hint": MessageLookupByLibrary.simpleMessage(
+      "Select payment method",
+    ),
+    "select_prefix": MessageLookupByLibrary.simpleMessage("Select"),
     "select_priority": MessageLookupByLibrary.simpleMessage("Select Priority"),
+    "selectable_options": MessageLookupByLibrary.simpleMessage(
+      "Selectable options",
+    ),
     "selected_currency": MessageLookupByLibrary.simpleMessage(
       "Selected Currency",
     ),
@@ -428,6 +535,16 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "seller_center": MessageLookupByLibrary.simpleMessage("Seller Center"),
     "seller_profile": MessageLookupByLibrary.simpleMessage("Seller Profile"),
+    "send_label": MessageLookupByLibrary.simpleMessage("Send"),
+    "server_error": MessageLookupByLibrary.simpleMessage(
+      "Server problem, please try again later",
+    ),
+    "server_maintenance": MessageLookupByLibrary.simpleMessage(
+      "Server maintenance",
+    ),
+    "server_maintenance_msg": MessageLookupByLibrary.simpleMessage(
+      "The server is under maintenance. Please try again later.",
+    ),
     "share": MessageLookupByLibrary.simpleMessage("Share"),
     "ship_and_bill_to": MessageLookupByLibrary.simpleMessage(
       "Ship and Bill to",
@@ -437,6 +554,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "Shipping Area/Zone/Country",
     ),
     "shipping_charge": MessageLookupByLibrary.simpleMessage("Shipping Charge"),
+    "shipping_fee": MessageLookupByLibrary.simpleMessage("Shipping fee"),
+    "shipping_fee_multiplier": MessageLookupByLibrary.simpleMessage(
+      "Shipping fee multiplier",
+    ),
+    "shipping_label": MessageLookupByLibrary.simpleMessage("Shipping"),
     "shop_address": MessageLookupByLibrary.simpleMessage("Shop Address"),
     "shop_email": MessageLookupByLibrary.simpleMessage("Shop Email"),
     "shop_logo": MessageLookupByLibrary.simpleMessage("Shop Logo"),
@@ -452,6 +574,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "sign_up": MessageLookupByLibrary.simpleMessage("Sign Up"),
     "site_logo": MessageLookupByLibrary.simpleMessage("Site Logo"),
     "site_logo_icon": MessageLookupByLibrary.simpleMessage("Site Logo Icon"),
+    "slug_label": MessageLookupByLibrary.simpleMessage("Slug"),
+    "software_not_installed": MessageLookupByLibrary.simpleMessage(
+      "Your software is not installed yet",
+    ),
+    "something_went_wrong_msg": MessageLookupByLibrary.simpleMessage(
+      "Something went wrong",
+    ),
+    "sort_description": MessageLookupByLibrary.simpleMessage(
+      "Short description",
+    ),
     "state": MessageLookupByLibrary.simpleMessage("State"),
     "status": MessageLookupByLibrary.simpleMessage("Status"),
     "stock": MessageLookupByLibrary.simpleMessage("Stock"),
@@ -483,6 +615,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "SUPPORT TICKET CREATE",
     ),
     "taxInformation": MessageLookupByLibrary.simpleMessage("Tax information"),
+    "tax_configuration": MessageLookupByLibrary.simpleMessage(
+      "Tax configuration",
+    ),
+    "tax_info": MessageLookupByLibrary.simpleMessage("Tax info"),
     "this_product_out_of_stock": MessageLookupByLibrary.simpleMessage(
       "This product is currently out of stock",
     ),
@@ -491,6 +627,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "thumbnail_image": MessageLookupByLibrary.simpleMessage("Thumbnail Image"),
     "ticket": MessageLookupByLibrary.simpleMessage("Ticket"),
+    "timeline": MessageLookupByLibrary.simpleMessage("Timeline"),
     "title": MessageLookupByLibrary.simpleMessage("Title"),
     "total": MessageLookupByLibrary.simpleMessage("Total"),
     "total_balance": MessageLookupByLibrary.simpleMessage("Total Balance"),
@@ -501,23 +638,31 @@ class MessageLookup extends MessageLookupByLibrary {
     "transId": MessageLookupByLibrary.simpleMessage("Transaction id"),
     "trashed_product": MessageLookupByLibrary.simpleMessage("Trashed Product"),
     "type_keywords": MessageLookupByLibrary.simpleMessage("Type Keywords"),
+    "type_label": MessageLookupByLibrary.simpleMessage("Type"),
     "update": MessageLookupByLibrary.simpleMessage("Update"),
     "updateAttribute": MessageLookupByLibrary.simpleMessage("Update Attribute"),
     "update_digital_product": MessageLookupByLibrary.simpleMessage(
       "Update Digital Product",
     ),
     "update_product": MessageLookupByLibrary.simpleMessage("Update Product"),
+    "update_status": MessageLookupByLibrary.simpleMessage("Update status"),
     "upgrade": MessageLookupByLibrary.simpleMessage("Upgrade"),
     "upload_product": MessageLookupByLibrary.simpleMessage("Upload Product"),
     "upload_your_file": MessageLookupByLibrary.simpleMessage(
       "Upload Your File",
     ),
     "user_name": MessageLookupByLibrary.simpleMessage("Username"),
+    "value_label": MessageLookupByLibrary.simpleMessage("Value"),
     "verify": MessageLookupByLibrary.simpleMessage("Verify"),
     "verifyKyc": MessageLookupByLibrary.simpleMessage("Verify KYC"),
     "verify_mail": MessageLookupByLibrary.simpleMessage("Verify Mail"),
+    "verify_via_phone": MessageLookupByLibrary.simpleMessage(
+      "Verify via login phone number",
+    ),
     "viewKycLogs": MessageLookupByLibrary.simpleMessage("View KYC Logs"),
     "view_all": MessageLookupByLibrary.simpleMessage("View All"),
+    "weight_in_kg": MessageLookupByLibrary.simpleMessage("Weight in kg"),
+    "weight_label": MessageLookupByLibrary.simpleMessage("Weight"),
     "whatsapp_number": MessageLookupByLibrary.simpleMessage("Whatsapp Number"),
     "whatsapp_order": MessageLookupByLibrary.simpleMessage("Whatsapp Order"),
     "whatsapp_tooltip": MessageLookupByLibrary.simpleMessage(
@@ -543,6 +688,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "write_massage": MessageLookupByLibrary.simpleMessage("Write Massage"),
     "write_short_note": MessageLookupByLibrary.simpleMessage(
       "Write Short Note",
+    ),
+    "write_something": MessageLookupByLibrary.simpleMessage(
+      "Write something...",
     ),
     "you_are_permanently_deleting_product":
         MessageLookupByLibrary.simpleMessage(

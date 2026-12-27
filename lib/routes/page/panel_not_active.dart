@@ -19,12 +19,12 @@ class PanelInactive extends ConsumerWidget {
               height: 250,
             ),
             Text(
-              'Seller Panel Is Currently Inactive',
+              TR.current.panel_inactive,
               style: context.textTheme.headlineSmall,
             ),
             const SizedBox(height: 10),
             Text(
-              'Please contact your admin',
+              TR.current.contactAdmin,
               style: context.textTheme.titleLarge,
             ),
             const Gap(30),

@@ -171,7 +171,7 @@ class AddAttributeValueView extends HookConsumerWidget {
                                       builder: (context) {
                                         return DeleteAlert(
                                           title:
-                                              'Really want to delete this Attribute?',
+                                              TR.current.really_want_to_delete_this_attribute,
                                           onDelete: () async {
                                             await deleteValue(value.uid);
                                             if (context.mounted) context.nPop();
@@ -230,7 +230,7 @@ class AddAttrValue extends HookConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Name',
+                        TR.current.name,
                         style: context.textTheme.bodyLarge,
                       ).markAsRequired(),
                       const Gap(Insets.sm),
@@ -239,14 +239,14 @@ class AddAttrValue extends HookConsumerWidget {
                         initialValue: initial?.name,
                         keyboardType: TextInputType.text,
                         textInputAction: TextInputAction.next,
-                        decoration: const InputDecoration(
-                          hintText: 'Enter value name',
+                        decoration: InputDecoration(
+                          hintText: TR.current.enter_value_name,
                         ),
                         validator: FormBuilderValidators.required(),
                       ),
                       const Gap(Insets.def),
                       Text(
-                        'Value',
+                        TR.current.value_label,
                         style: context.textTheme.bodyLarge,
                       ).markAsRequired(),
                       const Gap(Insets.sm),
@@ -256,15 +256,15 @@ class AddAttrValue extends HookConsumerWidget {
                         maxLines: 3,
                         keyboardType: TextInputType.multiline,
                         textInputAction: TextInputAction.newline,
-                        decoration: const InputDecoration(
-                          hintText: 'Enter value',
+                        decoration: InputDecoration(
+                          hintText: TR.current.enter_value,
                         ),
                         validator: FormBuilderValidators.required(),
                       ),
                       const Gap(Insets.def),
                       if (initial != null) ...[
                         Text(
-                          'Status',
+                          TR.current.status,
                           style: context.textTheme.bodyLarge,
                         ).markAsRequired(),
                         const Gap(Insets.sm),
@@ -283,7 +283,7 @@ class AddAttrValue extends HookConsumerWidget {
                         const Gap(Insets.def),
                       ],
                       Text(
-                        'File',
+                        TR.current.file_label,
                         style: context.textTheme.bodyLarge,
                       ),
                       const Gap(Insets.sm),

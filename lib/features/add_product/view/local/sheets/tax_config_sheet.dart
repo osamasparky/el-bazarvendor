@@ -77,7 +77,7 @@ class TaxInfoCard extends HookConsumerWidget {
       tilePadding: const EdgeInsets.all(0),
       expandedCrossAxisAlignment: CrossAxisAlignment.start,
       title: Text(
-        'Tax Configuration',
+        TR.current.tax_configuration,
         style: context.textTheme.titleLarge,
       ),
       children: [
@@ -98,8 +98,8 @@ class TaxInfoCard extends HookConsumerWidget {
                     FilteringTextInputFormatter.digitsOnly,
                   ],
                   initialValue: amounts?.elementAtOrNull(i),
-                  decoration: const InputDecoration(
-                    labelText: 'Amount',
+                  decoration: InputDecoration(
+                    labelText: TR.current.amount,
                   ),
                 ),
               ),
@@ -112,14 +112,14 @@ class TaxInfoCard extends HookConsumerWidget {
                     '1' => true,
                     _ => null,
                   },
-                  hintText: 'Type',
+                  hintText: TR.current.type_label,
                   itemCount: 2,
                   itemBuilder: (context, index) {
                     final list = [true, false];
                     final isFlat = list[index];
                     return DropdownMenuItem(
                       value: isFlat,
-                      child: Text(isFlat ? 'Flat' : 'Percentage'),
+                      child: Text(isFlat ? TR.current.flat_label : TR.current.percentage_label),
                     );
                   },
                 ),

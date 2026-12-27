@@ -69,7 +69,7 @@ class AddDigitalProductView extends HookConsumerWidget {
                       ref.watch(digitalStoreCtrlProvider(editingProduct));
 
                   if (productState.categoryId.isNullOrEmpty()) {
-                    Toaster.showError('Category is required');
+                    Toaster.showError(TR.current.category_required);
                     return;
                   }
                   if (productState.featuredImage.isNullOrEmpty()) {
@@ -78,7 +78,7 @@ class AddDigitalProductView extends HookConsumerWidget {
                     return;
                   }
                   if (productState.attributeNames.isNullOrEmpty()) {
-                    Toaster.showError('Attributes is required');
+                    Toaster.showError(TR.current.attributes_required);
                     return;
                   }
 

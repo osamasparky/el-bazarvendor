@@ -18,11 +18,11 @@ class MaintenancePage extends HookConsumerWidget {
             children: [
               Lottie.asset(AssetsConst.underMaintenance, height: 250),
               Text(
-                'Server Maintenance',
+                TR.current.server_maintenance,
                 style: context.textTheme.titleLarge,
               ),
               Text(
-                'The server is currently under maintenance. Please try again later.',
+                TR.current.server_maintenance_msg,
                 style: context.textTheme.titleMedium,
                 textAlign: TextAlign.center,
               ),

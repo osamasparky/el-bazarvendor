@@ -99,7 +99,7 @@ class ProductDetailsView extends HookConsumerWidget {
                   if (product.isPhysical) ...[
                     const Gap(Insets.sm),
                     Text(
-                      'Price : ${product.price}',
+                      '${TR.current.price}: ${product.price}',
                       style: context.textTheme.titleMedium?.copyWith(
                         color: context.colors.primary,
                         fontWeight: FontWeight.bold,
@@ -107,7 +107,7 @@ class ProductDetailsView extends HookConsumerWidget {
                     ),
                     const Gap(Insets.sm),
                     Text(
-                      'Discount price : ${product.discount} (${product.discountPercentage}%)',
+                      '${TR.current.discount_price}: ${product.discount} (${product.discountPercentage}%)',
                       style: context.textTheme.bodyLarge,
                     ),
                   ],
@@ -124,7 +124,7 @@ class ProductDetailsView extends HookConsumerWidget {
                           vertical: 3,
                         ),
                         child: Text(
-                          'Tax info',
+                          TR.current.tax_info,
                           style: context.textTheme.titleMedium?.copyWith(
                             color: context.colors.primary,
                             fontWeight: FontWeight.bold,
@@ -134,12 +134,12 @@ class ProductDetailsView extends HookConsumerWidget {
                     ),
                   const Gap(Insets.sm),
                   Text(
-                    'Weight : ${product.weight}',
+                    '${TR.current.weight_label}: ${product.weight}',
                     style: context.textTheme.bodyLarge,
                   ),
                   const Gap(Insets.sm),
                   Text(
-                    'Shipping Fee : ${product.shippingFee}',
+                    '${TR.current.shipping_fee}: ${product.shippingFee}',
                     style: context.textTheme.bodyLarge,
                   ),
                   const Gap(Insets.sm),
@@ -287,7 +287,7 @@ class ProductDetailsView extends HookConsumerWidget {
                       tilePadding: const EdgeInsets.all(0),
                       expandedCrossAxisAlignment: CrossAxisAlignment.start,
                       title: Text(
-                        'Product options',
+                        TR.current.product_options,
                         style: context.textTheme.bodyLarge!.copyWith(
                           fontWeight: FontWeight.bold,
                         ),

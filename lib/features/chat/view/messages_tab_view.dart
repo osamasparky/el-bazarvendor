@@ -47,11 +47,11 @@ class MessagesTabView extends ConsumerWidget {
                   tabPadding: const EdgeInsets.symmetric(horizontal: 8),
                   tabs: [
                     SegmentTab(
-                      label: 'Customer',
+                      label: TR.current.customer_label,
                       color: context.colors.primary,
                     ),
                     SegmentTab(
-                      label: 'Admin',
+                      label: TR.current.admin_label,
                       color: context.colors.primary,
                     ),
                   ],

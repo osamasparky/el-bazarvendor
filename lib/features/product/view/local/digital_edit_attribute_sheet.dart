@@ -31,7 +31,7 @@ class DigitalAttributeBottomSheet extends HookConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Edit Stock',
+              TR.current.edit_stock,
               style: context.textTheme.titleLarge,
             ),
             const Gap(Insets.def),
@@ -99,8 +99,8 @@ class DigitalAttributeBottomSheet extends HookConsumerWidget {
                                       name: 'attr_name_${stock.id}',
                                       initialValue: stock.name,
                                       textInputAction: TextInputAction.next,
-                                      decoration: const InputDecoration(
-                                        hintText: 'Enter attribute name',
+                                      decoration: InputDecoration(
+                                        hintText: TR.current.enter_attribute_name,
                                       ),
                                       validator:
                                           FormBuilderValidators.required(),
@@ -116,8 +116,8 @@ class DigitalAttributeBottomSheet extends HookConsumerWidget {
                                       inputFormatters: [
                                         FilteringTextInputFormatter.digitsOnly,
                                       ],
-                                      decoration: const InputDecoration(
-                                        hintText: 'Enter Price',
+                                      decoration: InputDecoration(
+                                        hintText: TR.current.enter_price,
                                       ),
                                       validator:
                                           FormBuilderValidators.required(),

@@ -56,7 +56,7 @@ class HomeDrawer extends ConsumerWidget {
               tileColor: context.colors.onPrimaryContainer,
               onTap: () => RouteNames.deposit.pushNamed(context),
               title: Text(
-                'Deposit',
+                TR.current.deposit,
                 style: context.textTheme.bodyLarge!.copyWith(
                   color: context.colors.primary,
                 ),

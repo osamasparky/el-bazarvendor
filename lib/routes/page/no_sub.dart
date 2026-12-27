@@ -13,7 +13,7 @@ class NoSubPage extends ConsumerWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              'Your shop does not have any active subscription',
+              TR.current.no_active_subscription,
               style: context.textTheme.headlineSmall,
               textAlign: TextAlign.center,
             ),

@@ -22,11 +22,11 @@ class NoKYCPage extends HookConsumerWidget {
                 height: 100,
               ),
               Text(
-                'KYC verification needed',
+                TR.current.kyc_needed,
                 style: context.textTheme.titleLarge,
               ),
               Text(
-                'Please apply for KYC verification',
+                TR.current.kycVerificationMsg,
                 style: context.textTheme.titleMedium,
               ),
               const SizedBox(height: 20),

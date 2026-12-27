@@ -149,7 +149,7 @@ class BasicProductInfoSheet extends HookConsumerWidget {
 
                       //!
                       Text(
-                        'Point',
+                        TR.current.point_label,
                         style: context.textTheme.bodyLarge!.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
@@ -162,14 +162,14 @@ class BasicProductInfoSheet extends HookConsumerWidget {
                         inputFormatters: [
                           FilteringTextInputFormatter.digitsOnly,
                         ],
-                        decoration: const InputDecoration(
-                          hintText: 'Point',
+                        decoration: InputDecoration(
+                          hintText: TR.current.point_label,
                         ),
                       ),
                       //!
                       const Gap(Insets.lg),
                       Text(
-                        'Weight',
+                        TR.current.weight_label,
                         style: context.textTheme.bodyLarge!.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
@@ -182,14 +182,14 @@ class BasicProductInfoSheet extends HookConsumerWidget {
                         inputFormatters: [
                           FilteringTextInputFormatter.digitsOnly,
                         ],
-                        decoration: const InputDecoration(
-                          hintText: 'Weight in kg',
+                        decoration: InputDecoration(
+                          hintText: TR.current.weight_in_kg,
                         ),
                       ),
                       //!
                       const Gap(Insets.lg),
                       Text(
-                        'Shipping Fee',
+                        TR.current.shipping_fee,
                         style: context.textTheme.bodyLarge!.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
@@ -202,21 +202,21 @@ class BasicProductInfoSheet extends HookConsumerWidget {
                         inputFormatters: [
                           FilteringTextInputFormatter.digitsOnly,
                         ],
-                        decoration: const InputDecoration(
-                          hintText: 'Flat Shipping Fee',
+                        decoration: InputDecoration(
+                          hintText: TR.current.flat_shipping_fee,
                         ),
                       ),
                       //!
                       const Gap(Insets.lg),
                       Text(
-                        'Multiply Shipping Fee',
+                        TR.current.multiply_shipping_fee,
                         style: context.textTheme.bodyLarge!.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       const Gap(Insets.sm),
                       DropDownField<bool>(
-                        hintText: 'Shipping Fee Multiplier',
+                        hintText: TR.current.shipping_fee_multiplier,
                         itemCount: 2,
                         value: productState.feeMultiplier,
                         onChanged: (v) =>
@@ -228,8 +228,8 @@ class BasicProductInfoSheet extends HookConsumerWidget {
                             value: it,
                             child: Text(
                               it
-                                  ? 'Multiply Shipping Fee by quantity'
-                                  : 'Do not multiply',
+                                  ? TR.current.multiply_by_quantity
+                                  : TR.current.do_not_multiply,
                             ),
                           );
                         },

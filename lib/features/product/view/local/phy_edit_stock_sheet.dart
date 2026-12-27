@@ -32,7 +32,7 @@ class PhysicalStockBottomSheet extends HookConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Edit Stock',
+              TR.current.edit_stock,
               style: context.textTheme.titleLarge,
             ),
             const Gap(Insets.def),
@@ -94,7 +94,7 @@ class PhysicalStockBottomSheet extends HookConsumerWidget {
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          'Price',
+                                          TR.current.price,
                                           style: context.textTheme.bodyLarge,
                                         ).markAsRequired(),
                                         FormBuilderTextField(
@@ -106,8 +106,8 @@ class PhysicalStockBottomSheet extends HookConsumerWidget {
                                             FilteringTextInputFormatter
                                                 .digitsOnly,
                                           ],
-                                          decoration: const InputDecoration(
-                                            hintText: 'Enter Price',
+                                          decoration: InputDecoration(
+                                            hintText: TR.current.enter_price,
                                           ),
                                           validator:
                                               FormBuilderValidators.required(),
@@ -122,7 +122,7 @@ class PhysicalStockBottomSheet extends HookConsumerWidget {
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          'Stock',
+                                          TR.current.stock,
                                           style: context.textTheme.bodyLarge,
                                         ).markAsRequired(),
                                         FormBuilderTextField(
@@ -134,8 +134,8 @@ class PhysicalStockBottomSheet extends HookConsumerWidget {
                                             FilteringTextInputFormatter
                                                 .digitsOnly,
                                           ],
-                                          decoration: const InputDecoration(
-                                            hintText: 'Enter Stock',
+                                          decoration: InputDecoration(
+                                            hintText: TR.current.enter_stock,
                                           ),
                                           validator:
                                               FormBuilderValidators.required(),
@@ -158,7 +158,7 @@ class PhysicalStockBottomSheet extends HookConsumerWidget {
                 final state = formKey.currentState!;
                 if (!state.saveAndValidate()) return;
                 if (mapEquals(state.value, productState.attributeData)) {
-                  Toaster.showError('No changes made');
+                  Toaster.showError(TR.current.no_changes_made);
                   return;
                 }
                 l.value = true;

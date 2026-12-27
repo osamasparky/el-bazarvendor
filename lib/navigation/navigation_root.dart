@@ -87,7 +87,7 @@ class NavigationRoot extends HookConsumerWidget {
         KNavDestination(
           icon: AssetsConst.profile,
           selectIcon: AssetsConst.profileFill,
-          title: 'Me',
+          title: TR.current.me_label,
         ),
       ];
 }

@@ -25,7 +25,7 @@ class PDFPages {
             pw.RichText(
               textAlign: pw.TextAlign.right,
               text: pw.TextSpan(
-                text: 'INVOICE',
+                text: TR.current.invoice_title,
                 style: context.pdfTheme.header2,
                 children: [
                   pw.TextSpan(
@@ -85,24 +85,24 @@ class PDFPages {
                     horizontal: 8,
                     vertical: 3,
                   ),
-                  child: pw.Text('Item'),
+                  child: pw.Text(TR.current.item),
                 ),
                 pw.Padding(
                   padding: const pw.EdgeInsets.all(3),
                   child: pw.Center(
-                    child: pw.Text('Quantity'),
+                    child: pw.Text(TR.current.quantity),
                   ),
                 ),
                 pw.Padding(
                   padding: const pw.EdgeInsets.all(3),
                   child: pw.Center(
-                    child: pw.Text('Rate'),
+                    child: pw.Text(TR.current.rate_col),
                   ),
                 ),
                 pw.Padding(
                   padding: const pw.EdgeInsets.all(3),
                   child: pw.Center(
-                    child: pw.Text('Amount'),
+                    child: pw.Text(TR.current.amount),
                   ),
                 ),
               ],
@@ -216,7 +216,7 @@ pw.Column _summery(String orderDate, String payStatus, String? ship) {
       pw.Row(
         mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
         children: [
-          pw.Text('Payment status:'),
+          pw.Text('${TR.current.payment_status}:'),
           pw.Text(payStatus),
         ],
       ),
@@ -224,7 +224,7 @@ pw.Column _summery(String orderDate, String payStatus, String? ship) {
       pw.Row(
         mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
         children: [
-          pw.Text('Shipping:'),
+          pw.Text('${TR.current.shipping_label}:'),
           if (ship != null) pw.Text(ship),
         ],
       ),
@@ -237,7 +237,7 @@ pw.Row _date(String orderDate) {
   return pw.Row(
     mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
     children: [
-      pw.Text('Date:', textAlign: pw.TextAlign.right),
+      pw.Text('${TR.current.date}:'),
       pw.Text(orderDate),
     ],
   );
@@ -249,7 +249,7 @@ pw.SizedBox _address(String address) {
     child: pw.Column(
       crossAxisAlignment: pw.CrossAxisAlignment.start,
       children: [
-        pw.Text('Address:'),
+        pw.Text('${TR.current.address}:'),
         pw.SizedBox(height: 5),
         pw.Text('$address,'),
       ],
@@ -265,7 +265,7 @@ pw.SizedBox _name(String name, String phone) {
       mainAxisAlignment: pw.MainAxisAlignment.center,
       children: [
         pw.Text(
-          'Name & Contact:',
+          '${TR.current.name_contact}:',
           style: pw.TextStyle(
             fontWeight: pw.FontWeight.bold,
           ),

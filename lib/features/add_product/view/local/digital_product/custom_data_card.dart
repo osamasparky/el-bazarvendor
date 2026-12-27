@@ -28,7 +28,7 @@ class CustomDataCard extends HookConsumerWidget {
         tilePadding: const EdgeInsets.all(0),
         expandedCrossAxisAlignment: CrossAxisAlignment.start,
         title: Text(
-          'Custom Data',
+          TR.current.custom_data,
           style: context.textTheme.titleLarge,
         ),
         children: [
@@ -39,7 +39,7 @@ class CustomDataCard extends HookConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Field name',
+                      TR.current.field_name,
                       style: context.textTheme.bodyMedium?.bold,
                     ),
                     FormBuilderTextField(
@@ -58,7 +58,7 @@ class CustomDataCard extends HookConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Field label',
+                      TR.current.field_label,
                       style: context.textTheme.bodyMedium?.bold,
                     ),
                     FormBuilderTextField(
@@ -81,7 +81,7 @@ class CustomDataCard extends HookConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Field type',
+                      TR.current.field_type,
                       style: context.textTheme.bodyMedium?.bold,
                     ),
                     FormBuilderDropField<String>(
@@ -108,7 +108,7 @@ class CustomDataCard extends HookConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'is required field',
+                      TR.current.is_required_field,
                       style: context.textTheme.bodyMedium?.bold,
                     ),
                     FormBuilderField<bool>(
@@ -145,7 +145,7 @@ class CustomDataCard extends HookConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Selectable options',
+                  TR.current.selectable_options,
                   style: context.textTheme.bodyMedium?.bold,
                 ),
                 FormBuilderTextField(
@@ -154,8 +154,8 @@ class CustomDataCard extends HookConsumerWidget {
                   validator: showOptionsField.value
                       ? FormBuilderValidators.required()
                       : null,
-                  decoration: const InputDecoration(
-                    hintText: 'comma separated options',
+                  decoration: InputDecoration(
+                    hintText: TR.current.comma_separated_options,
                   ),
                 ),
               ],

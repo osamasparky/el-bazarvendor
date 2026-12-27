@@ -89,7 +89,7 @@ class DashBoardView extends HookConsumerWidget {
                             DashTopAllCartTabView(dash: dash),
                           const Gap(Insets.xl),
                           Text(
-                            'Order Overview',
+                            TR.current.order_overview,
                             style: context.textTheme.titleLarge,
                           ),
                           const Gap(Insets.med),

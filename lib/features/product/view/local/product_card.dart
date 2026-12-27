@@ -138,7 +138,7 @@ class ProductCard extends HookConsumerWidget {
                                   );
                                 },
                                 child: Tooltip(
-                                  message: 'Edit Status',
+                                  message: TR.current.edit_status,
                                   child: CircleAvatar(
                                     backgroundColor:
                                         context.colors.primary.withOpacity(.1),
@@ -168,7 +168,7 @@ class ProductCard extends HookConsumerWidget {
                                 );
                               },
                               child: Tooltip(
-                                message: 'Restore',
+                                message: TR.current.restore,
                                 child: CircleAvatar(
                                   backgroundColor: context.colors.errorContainer
                                       .withOpacity(.1),

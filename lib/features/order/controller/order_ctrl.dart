@@ -111,7 +111,7 @@ class OrderDetailsCtrlNotifierNotifier
     data.fold(
       (l) => Toaster.showError(l),
       (r) => Toaster.showSuccess(
-        'Invoice saved in $r',
+        '${TR.current.invoice_saved_in} $r',
         () async {
           final res = await OpenFilex.open(r, type: 'application/pdf');
           Toaster.showInfo(res.message);

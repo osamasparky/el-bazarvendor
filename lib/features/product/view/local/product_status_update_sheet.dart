@@ -38,12 +38,12 @@ class ProductStatusUpdateSheet extends HookConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Update Status',
+            TR.current.update_status,
             style: context.textTheme.titleLarge,
           ),
           const Gap(Insets.med),
           DropDownField<bool>(
-            hintText: 'Select',
+            hintText: TR.current.select,
             itemCount: 2,
             value: selected.value,
             onChanged: (v) {

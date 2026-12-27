@@ -29,7 +29,7 @@ class DepositAppbar extends StatelessWidget {
                 icon: Icon(Icons.arrow_back, color: context.colors.onPrimary),
               ),
               Text(
-                'Deposit',
+                TR.current.deposit,
                 style: context.textTheme.titleLarge!.copyWith(
                   color: context.colors.onPrimary,
                 ),
@@ -37,7 +37,7 @@ class DepositAppbar extends StatelessWidget {
             ],
           ),
           Text(
-            'Balance',
+            TR.current.balance_label,
             style: TextStyle(
               color: context.colors.onPrimary,
             ),
@@ -70,7 +70,7 @@ class DepositAppbar extends StatelessWidget {
               color: context.colors.onSurface,
             ),
             label: Text(
-              'Deposit',
+              TR.current.deposit,
               style: TextStyle(
                 color: context.colors.onSurface,
               ),

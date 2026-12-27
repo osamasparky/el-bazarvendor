@@ -37,33 +37,33 @@ Failure _handleError(int? statusCode, dynamic error) {
   Failure failure = Failure(kErrorMessage('handleError'));
   switch (statusCode) {
     case 500:
-      failure = failure.copyWith(message: 'INTERNAL SERVER ERROR');
+      failure = failure.copyWith(message: TR.current.server_error);
     case 501:
-      failure = failure.copyWith(message: 'NOT IMPLEMENTED');
+      failure = failure.copyWith(message: TR.current.server_error);
     case 502:
-      failure = failure.copyWith(message: 'BAD GATEWAY');
+      failure = failure.copyWith(message: TR.current.server_error);
     case 503:
-      failure = failure.copyWith(message: 'SERVICE UNAVAILABLE');
+      failure = failure.copyWith(message: TR.current.server_error);
     case 504:
-      failure = failure.copyWith(message: 'GATEWAY TIMEOUT');
+      failure = failure.copyWith(message: TR.current.server_error);
     case 505:
-      failure = failure.copyWith(message: 'HTTP VERSION NOT SUPPORTED');
+      failure = failure.copyWith(message: TR.current.server_error);
     case 506:
-      failure = failure.copyWith(message: 'VARIANT ALSO NEGOTIATES');
+      failure = failure.copyWith(message: TR.current.server_error);
     case 507:
-      failure = failure.copyWith(message: 'INSUFFICIENT STORAGE');
+      failure = failure.copyWith(message: TR.current.server_error);
     case 508:
-      failure = failure.copyWith(message: 'LOOP DETECTED');
+      failure = failure.copyWith(message: TR.current.server_error);
     case 509:
-      failure = failure.copyWith(message: 'BANDWIDTH LIMIT EXCEEDED');
+      failure = failure.copyWith(message: TR.current.server_error);
     case 510:
-      failure = failure.copyWith(message: 'NOT EXTENDED');
+      failure = failure.copyWith(message: TR.current.server_error);
     case 511:
-      failure = failure.copyWith(message: 'NETWORK AUTHENTICATION REQUIRED');
+      failure = failure.copyWith(message: TR.current.server_error);
     case 598:
-      failure = failure.copyWith(message: 'NETWORK READ TIMEOUT ERROR');
+      failure = failure.copyWith(message: TR.current.server_error);
     case 599:
-      failure = failure.copyWith(message: 'NETWORK CONNECT TIMEOUT ERROR');
+      failure = failure.copyWith(message: TR.current.server_error);
 
     default:
       failure = _badResponseParser(error);

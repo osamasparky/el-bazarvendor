@@ -53,7 +53,7 @@ class ProductInfoList extends HookConsumerWidget {
         const Gap(Insets.lg),
         SectorButton(
           isComplete: productState.isTaxDataDone(),
-          title: 'Tax Configuration',
+          title: TR.current.tax_configuration,
           onEditSheetWidget: TaxConfigSheet(
             editingProduct: editingProduct,
           ),
