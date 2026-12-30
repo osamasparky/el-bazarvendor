@@ -2,11 +2,12 @@ import 'package:carousel_slider/carousel_slider.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:zeina_seller/features/settings/controller/settings_ctrl.dart';
 import 'package:zeina_seller/routes/go_route_name.dart';
 
 import '../../../../main.export.dart';
 
-class OrderOverviewSlider extends StatelessWidget {
+class OrderOverviewSlider extends ConsumerWidget {
   const OrderOverviewSlider({
     super.key,
     required this.overview,
@@ -14,7 +15,10 @@ class OrderOverviewSlider extends StatelessWidget {
 
   final Overview overview;
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final showDigital = ref.watch(
+            localSettingsProvider.select((s) => s?.config.digitalProducts)) ??
+        false;
     return CarouselSlider(
       items: [
         SliderButton(
@@ -24,13 +28,15 @@ class OrderOverviewSlider extends StatelessWidget {
           onTap: () => RouteNames.order.pushNamed(context),
           color: const Color(0xff6a5fff),
         ),
-        SliderButton(
-          title: TR.of(context).digital_order,
-          count: '${overview.digitalOrder}',
-          svgIcon: AssetsConst.digitalOrder,
-          onTap: () => RouteNames.order.pushNamed(context, query: {'tab': '1'}),
-          color: const Color(0xff08b4ef),
-        ),
+        if (showDigital)
+          SliderButton(
+            title: TR.of(context).digital_order,
+            count: '${overview.digitalOrder}',
+            svgIcon: AssetsConst.digitalOrder,
+            onTap: () =>
+                RouteNames.order.pushNamed(context, query: {'tab': '1'}),
+            color: const Color(0xff08b4ef),
+          ),
         SliderButton(
           title: TR.of(context).shipped_order,
           count: '${overview.shippedOrder}',

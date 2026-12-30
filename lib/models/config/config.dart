@@ -15,6 +15,7 @@ class Config {
     required this.minDepositAmount,
     required this.maxDepositAmount,
     this.sellerChatMode = 'app',
+    this.digitalProducts = false,
   });
 
   factory Config.fromMap(Map<String, dynamic> map) {
@@ -33,6 +34,7 @@ class Config {
       ),
       minDepositAmount: map.parseNum('seller_min_deposit_amount'),
       maxDepositAmount: map.parseNum('seller_max_deposit_amount'),
+      digitalProducts: map.parseBool('digital_products'),
       sellerChatMode: switch (map['seller_chat_mode']) {
         'whatsapp' => 'whatsapp',
         'off' => 'off',
@@ -57,6 +59,9 @@ class Config {
   final String sellerChatMode;
   bool get customerChatInApp => sellerChatMode == 'app';
 
+  /// Admin switch for digital products; off hides them everywhere in the app.
+  final bool digitalProducts;
+
   List<MapEntry<String, int>> get validStatus {
     final vList = [2, 3];
     if (deliveryPermission) vList.addAll([4, 5, 7]);
@@ -79,6 +84,7 @@ class Config {
       'seller_min_deposit_amount': minDepositAmount,
       'seller_max_deposit_amount': maxDepositAmount,
       'seller_chat_mode': sellerChatMode,
+      'digital_products': digitalProducts,
     };
     return data;
   }

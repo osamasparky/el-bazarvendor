@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lottie/lottie.dart';
 import 'package:zeina_seller/features/settings/controller/auth_config_ctrl.dart';
 import 'package:zeina_seller/features/seller_info/controller/seller_info_ctrl.dart';
+import 'package:zeina_seller/features/settings/controller/settings_ctrl.dart';
 import 'package:zeina_seller/main.export.dart';
 import 'package:zeina_seller/routes/go_route_config.dart';
 import 'package:zeina_seller/routes/go_route_name.dart';
@@ -88,6 +89,9 @@ class ProductAddSheet extends HookConsumerWidget {
     final config = ref.watch(authConfigCtrlProvider);
     final seller = ref.watch(sellerCtrlProvider);
     final tr = TR.of(context);
+    final showDigital = ref.watch(
+            localSettingsProvider.select((s) => s?.config.digitalProducts)) ??
+        false;
 
     // Ask the server each time: the copy saved on the phone can be older than
     // an approval or a new plan.
@@ -184,7 +188,9 @@ class ProductAddSheet extends HookConsumerWidget {
                               ),
                               const Gap(Insets.med),
                               Text(
-                                TR.of(context).add_physical_product,
+                                showDigital
+                                    ? tr.add_physical_product
+                                    : tr.add_product,
                                 style: context.textTheme.bodyLarge,
                                 textAlign: TextAlign.center,
                               ),
@@ -194,37 +200,39 @@ class ProductAddSheet extends HookConsumerWidget {
                       ),
                     ),
                   ),
-                  const Gap(Insets.med),
-                  Expanded(
-                    child: GestureDetector(
-                      onTap: () {
-                        context.nPop();
-                        RouteNames.addDigitalProduct.pushNamed(context);
-                      },
-                      child: ShadowContainer(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            vertical: 20.0,
-                            horizontal: 5,
-                          ),
-                          child: Column(
-                            children: [
-                              SvgPicture.asset(
-                                AssetsConst.digitalProduct,
-                                height: 40,
-                              ),
-                              const Gap(Insets.med),
-                              Text(
-                                TR.of(context).add_digital_product,
-                                style: context.textTheme.bodyLarge,
-                                textAlign: TextAlign.center,
-                              ),
-                            ],
+                  if (showDigital) ...[
+                    const Gap(Insets.med),
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () {
+                          context.nPop();
+                          RouteNames.addDigitalProduct.pushNamed(context);
+                        },
+                        child: ShadowContainer(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              vertical: 20.0,
+                              horizontal: 5,
+                            ),
+                            child: Column(
+                              children: [
+                                SvgPicture.asset(
+                                  AssetsConst.digitalProduct,
+                                  height: 40,
+                                ),
+                                const Gap(Insets.med),
+                                Text(
+                                  TR.of(context).add_digital_product,
+                                  style: context.textTheme.bodyLarge,
+                                  textAlign: TextAlign.center,
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
+                  ],
                 ],
               ),
             ),

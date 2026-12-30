@@ -2,6 +2,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:lottie/lottie.dart';
+import 'package:zeina_seller/features/settings/controller/settings_ctrl.dart';
 import 'package:zeina_seller/main.export.dart';
 import 'package:zeina_seller/routes/go_route_config.dart';
 import 'package:zeina_seller/routes/go_route_name.dart';
@@ -22,6 +23,9 @@ class DashBoardView extends HookConsumerWidget {
     final dashData = ref.watch(dashBoardCtrlProvider);
     final currentIndex = useState(0);
     final campaignList = ref.watch(campaignCtrlProvider);
+    final showDigital = ref.watch(
+            localSettingsProvider.select((s) => s?.config.digitalProducts)) ??
+        false;
     return dashData.when(
       loading: () => const Scaffold(body: DashLoader()),
       error: (e, s) => Scaffold(body: ErrorView(e, s)),
@@ -253,23 +257,26 @@ class DashBoardView extends HookConsumerWidget {
                                               '${dash.overview.deliveredOrderRate.toStringAsFixed(2)}%',
                                           status: TR.of(context).delivery_rate,
                                         ),
-                                        OrderStatusCard(
-                                          width: 120,
-                                          height: 90,
-                                          count:
-                                              '${dash.overview.physicalOrderRate.toStringAsFixed(2)}%',
-                                          status: TR
-                                              .of(context)
-                                              .physical_order_rate,
-                                        ),
-                                        OrderStatusCard(
-                                          width: 120,
-                                          height: 90,
-                                          count:
-                                              '${dash.overview.digitalOrderRate.toStringAsFixed(2)}%',
-                                          status:
-                                              TR.of(context).digital_order_rate,
-                                        ),
+                                        if (showDigital) ...[
+                                          OrderStatusCard(
+                                            width: 120,
+                                            height: 90,
+                                            count:
+                                                '${dash.overview.physicalOrderRate.toStringAsFixed(2)}%',
+                                            status: TR
+                                                .of(context)
+                                                .physical_order_rate,
+                                          ),
+                                          OrderStatusCard(
+                                            width: 120,
+                                            height: 90,
+                                            count:
+                                                '${dash.overview.digitalOrderRate.toStringAsFixed(2)}%',
+                                            status: TR
+                                                .of(context)
+                                                .digital_order_rate,
+                                          ),
+                                        ],
                                       ],
                                     ),
                                   )

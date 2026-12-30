@@ -4,6 +4,7 @@ import 'package:zeina_seller/features/product/view/digital_product_list.dart';
 import 'package:zeina_seller/features/product/view/in_house_product_list.dart';
 import 'package:zeina_seller/features/seller_info/controller/seller_info_ctrl.dart';
 import 'package:zeina_seller/features/settings/controller/auth_config_ctrl.dart';
+import 'package:zeina_seller/features/settings/controller/settings_ctrl.dart';
 import 'package:zeina_seller/main.export.dart';
 import 'package:zeina_seller/routes/page/no_sub.dart';
 import 'package:zeina_seller/routes/routes.dart';
@@ -33,10 +34,14 @@ class ProductView extends HookConsumerWidget {
 
     final tab = context.queryParams.parseInt('tab');
 
+    final showDigital = ref.watch(
+            localSettingsProvider.select((s) => s?.config.digitalProducts)) ??
+        false;
+
     final tabController = useTabController(
-      initialLength: 2,
-      initialIndex: tab,
-      keys: [tab],
+      initialLength: showDigital ? 2 : 1,
+      initialIndex: showDigital ? tab : 0,
+      keys: [tab, showDigital],
     );
 
     return sellerData.when(
@@ -81,23 +86,26 @@ class ProductView extends HookConsumerWidget {
             title: Text(
               TR.of(context).manage_product,
             ),
-            bottom: TabBar(
-              controller: tabController,
-              labelColor: context.colors.onSurface,
-              unselectedLabelColor: context.colors.onSurface.withOpacity(.6),
-              dividerColor: context.colors.onSecondaryContainer,
-              indicatorColor: context.colors.onSurface,
-              tabs: [
-                Tab(text: TR.of(context).in_house_product),
-                Tab(text: TR.of(context).digital_product),
-              ],
-            ),
+            bottom: !showDigital
+                ? null
+                : TabBar(
+                    controller: tabController,
+                    labelColor: context.colors.onSurface,
+                    unselectedLabelColor:
+                        context.colors.onSurface.withOpacity(.6),
+                    dividerColor: context.colors.onSecondaryContainer,
+                    indicatorColor: context.colors.onSurface,
+                    tabs: [
+                      Tab(text: TR.of(context).in_house_product),
+                      Tab(text: TR.of(context).digital_product),
+                    ],
+                  ),
           ),
           body: TabBarView(
             controller: tabController,
-            children: const [
-              InHouseProductList(),
-              DigitalProductList(),
+            children: [
+              const InHouseProductList(),
+              if (showDigital) const DigitalProductList(),
             ],
           ),
         );
