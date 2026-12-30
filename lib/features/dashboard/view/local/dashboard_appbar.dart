@@ -103,14 +103,14 @@ class DashboardPreferredSize extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      dash.seller.shop.name.ifEmpty('N/A'),
+                      dash.seller.shop.name.ifEmpty('—'),
                       style: context.textTheme.titleLarge,
                     ),
                     SizedBox(
                       width:
                           context.onTab ? context.width / 3 : context.width / 2,
                       child: Text(
-                        dash.seller.phone.ifEmpty('N/A'),
+                        dash.seller.phone.ifEmpty('—'),
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),

@@ -283,7 +283,7 @@ class ProductCard extends HookConsumerWidget {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10.0, vertical: 5),
                 child: Text(
-                  product.status,
+                  product.status.trWord,
                   style: TextStyle(
                     color: context.colors.surfaceTint,
                   ),

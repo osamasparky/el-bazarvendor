@@ -75,7 +75,7 @@ class ProductStocks extends StatelessWidget {
                                 child: Column(
                                   children: [
                                     Text(
-                                      stock.attribute,
+                                      stock.attribute.trWord,
                                       textAlign: TextAlign.center,
                                     ),
                                   ],

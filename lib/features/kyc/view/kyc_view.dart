@@ -32,7 +32,7 @@ class KYCView extends ConsumerWidget {
                   ),
                   SpacedText(
                     left: TR.current.status,
-                    right: kyc.statusConfig.$1,
+                    right: kyc.statusConfig.$1.trWord,
                     styleBuilder: (left, right) => (
                       context.textTheme.titleMedium,
                       context.textTheme.titleMedium!.bold
@@ -41,7 +41,7 @@ class KYCView extends ConsumerWidget {
                   ),
                   SpacedText(
                     left: TR.current.feedback_label,
-                    right: kyc.feedback ?? 'N/A',
+                    right: kyc.feedback ?? '—',
                     styleBuilder: (left, right) => (
                       context.textTheme.titleMedium,
                       context.textTheme.titleMedium!.bold,

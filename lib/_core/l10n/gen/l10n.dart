@@ -3453,6 +3453,901 @@ class TR {
       args: [],
     );
   }
+
+  /// `Pending`
+  String get server_word_pending {
+    return Intl.message(
+      'Pending',
+      name: 'server_word_pending',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Expired`
+  String get server_word_expired {
+    return Intl.message(
+      'Expired',
+      name: 'server_word_expired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Requested`
+  String get server_word_requested {
+    return Intl.message(
+      'Requested',
+      name: 'server_word_requested',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Published`
+  String get server_word_published {
+    return Intl.message(
+      'Published',
+      name: 'server_word_published',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cancelled`
+  String get server_word_cancelled {
+    return Intl.message(
+      'Cancelled',
+      name: 'server_word_cancelled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Shipped`
+  String get server_word_shipped {
+    return Intl.message(
+      'Shipped',
+      name: 'server_word_shipped',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Returned`
+  String get server_word_returned {
+    return Intl.message(
+      'Returned',
+      name: 'server_word_returned',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Paid`
+  String get server_word_paid {
+    return Intl.message('Paid', name: 'server_word_paid', desc: '', args: []);
+  }
+
+  /// `Unpaid`
+  String get server_word_unpaid {
+    return Intl.message(
+      'Unpaid',
+      name: 'server_word_unpaid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cash on delivery`
+  String get server_word_cod {
+    return Intl.message(
+      'Cash on delivery',
+      name: 'server_word_cod',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No withdraw methods yet. Contact El Bazar through a support ticket.`
+  String get no_withdraw_method {
+    return Intl.message(
+      'No withdraw methods yet. Contact El Bazar through a support ticket.',
+      name: 'no_withdraw_method',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `At least 8 characters with a capital letter, a small letter, a number and a symbol like @`
+  String get password_rule {
+    return Intl.message(
+      'At least 8 characters with a capital letter, a small letter, a number and a symbol like @',
+      name: 'password_rule',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No verification requests`
+  String get no_kyc_logs {
+    return Intl.message(
+      'No verification requests',
+      name: 'no_kyc_logs',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `When you send your verification details, their status shows here.`
+  String get no_kyc_logs_body {
+    return Intl.message(
+      'When you send your verification details, their status shows here.',
+      name: 'no_kyc_logs_body',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Standard`
+  String get standard_variant {
+    return Intl.message(
+      'Standard',
+      name: 'standard_variant',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Approved`
+  String get server_word_approved {
+    return Intl.message(
+      'Approved',
+      name: 'server_word_approved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Rejected`
+  String get server_word_rejected {
+    return Intl.message(
+      'Rejected',
+      name: 'server_word_rejected',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `On hold`
+  String get server_word_hold {
+    return Intl.message(
+      'On hold',
+      name: 'server_word_hold',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Accepted`
+  String get server_word_accepted {
+    return Intl.message(
+      'Accepted',
+      name: 'server_word_accepted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Success`
+  String get server_word_success {
+    return Intl.message(
+      'Success',
+      name: 'server_word_success',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Low`
+  String get server_word_low {
+    return Intl.message('Low', name: 'server_word_low', desc: '', args: []);
+  }
+
+  /// `Medium`
+  String get server_word_medium {
+    return Intl.message(
+      'Medium',
+      name: 'server_word_medium',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `High`
+  String get server_word_high {
+    return Intl.message('High', name: 'server_word_high', desc: '', args: []);
+  }
+
+  /// `Open`
+  String get server_word_open {
+    return Intl.message('Open', name: 'server_word_open', desc: '', args: []);
+  }
+
+  /// `Answered`
+  String get server_word_answered {
+    return Intl.message(
+      'Answered',
+      name: 'server_word_answered',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Closed`
+  String get server_word_closed {
+    return Intl.message(
+      'Closed',
+      name: 'server_word_closed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `days`
+  String get day_unit {
+    return Intl.message('days', name: 'day_unit', desc: '', args: []);
+  }
+
+  /// `hours`
+  String get hour_unit {
+    return Intl.message('hours', name: 'hour_unit', desc: '', args: []);
+  }
+
+  /// `Text`
+  String get field_text {
+    return Intl.message('Text', name: 'field_text', desc: '', args: []);
+  }
+
+  /// `Long text`
+  String get field_textarea {
+    return Intl.message(
+      'Long text',
+      name: 'field_textarea',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choices`
+  String get field_select {
+    return Intl.message('Choices', name: 'field_select', desc: '', args: []);
+  }
+
+  /// `Number`
+  String get field_number {
+    return Intl.message('Number', name: 'field_number', desc: '', args: []);
+  }
+
+  /// `Free plan`
+  String get free_plan {
+    return Intl.message('Free plan', name: 'free_plan', desc: '', args: []);
+  }
+
+  /// `Free`
+  String get free_label {
+    return Intl.message('Free', name: 'free_label', desc: '', args: []);
+  }
+
+  /// `Your plan`
+  String get current_plan {
+    return Intl.message('Your plan', name: 'current_plan', desc: '', args: []);
+  }
+
+  /// `Available plans`
+  String get available_plans {
+    return Intl.message(
+      'Available plans',
+      name: 'available_plans',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `products left to add`
+  String get products_left {
+    return Intl.message(
+      'products left to add',
+      name: 'products_left',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `days left`
+  String get days_left {
+    return Intl.message('days left', name: 'days_left', desc: '', args: []);
+  }
+
+  /// `Add up to {count} products`
+  String plan_products_count(Object count) {
+    return Intl.message(
+      'Add up to $count products',
+      name: 'plan_products_count',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Valid for {days} days`
+  String plan_valid_for(Object days) {
+    return Intl.message(
+      'Valid for $days days',
+      name: 'plan_valid_for',
+      desc: '',
+      args: [days],
+    );
+  }
+
+  /// `No other plans yet. New plans will show up here.`
+  String get no_other_plans {
+    return Intl.message(
+      'No other plans yet. New plans will show up here.',
+      name: 'no_other_plans',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your request for {plan} is waiting for approval.`
+  String plan_pending_note(Object plan) {
+    return Intl.message(
+      'Your request for $plan is waiting for approval.',
+      name: 'plan_pending_note',
+      desc: '',
+      args: [plan],
+    );
+  }
+
+  /// `Already used`
+  String get plan_used_before {
+    return Intl.message(
+      'Already used',
+      name: 'plan_used_before',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{amount} will be taken from your balance.`
+  String plan_cost_note(Object amount) {
+    return Intl.message(
+      '$amount will be taken from your balance.',
+      name: 'plan_cost_note',
+      desc: '',
+      args: [amount],
+    );
+  }
+
+  /// `Your balance is {balance}, not enough for this plan.`
+  String plan_low_balance(Object balance) {
+    return Intl.message(
+      'Your balance is $balance, not enough for this plan.',
+      name: 'plan_low_balance',
+      desc: '',
+      args: [balance],
+    );
+  }
+
+  /// `Subscribe to {plan}?`
+  String confirm_subscribe(Object plan) {
+    return Intl.message(
+      'Subscribe to $plan?',
+      name: 'confirm_subscribe',
+      desc: '',
+      args: [plan],
+    );
+  }
+
+  /// `Renew {plan}?`
+  String confirm_renew(Object plan) {
+    return Intl.message(
+      'Renew $plan?',
+      name: 'confirm_renew',
+      desc: '',
+      args: [plan],
+    );
+  }
+
+  /// `Change to {plan}?`
+  String confirm_upgrade(Object plan) {
+    return Intl.message(
+      'Change to $plan?',
+      name: 'confirm_upgrade',
+      desc: '',
+      args: [plan],
+    );
+  }
+
+  /// `The new plan starts once the admin approves it.`
+  String get upgrade_needs_approval {
+    return Intl.message(
+      'The new plan starts once the admin approves it.',
+      name: 'upgrade_needs_approval',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You have used every product in your plan. Change plan to add more.`
+  String get no_products_left {
+    return Intl.message(
+      'You have used every product in your plan. Change plan to add more.',
+      name: 'no_products_left',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your shop is waiting for approval. The free plan starts by itself once it is approved.`
+  String get shop_waiting_approval {
+    return Intl.message(
+      'Your shop is waiting for approval. The free plan starts by itself once it is approved.',
+      name: 'shop_waiting_approval',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your plan has ended. Choose one to keep selling.`
+  String get plan_expired_note {
+    return Intl.message(
+      'Your plan has ended. Choose one to keep selling.',
+      name: 'plan_expired_note',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No customer messages yet`
+  String get chat_empty_title {
+    return Intl.message(
+      'No customer messages yet',
+      name: 'chat_empty_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `When a customer writes to you, it shows up here.`
+  String get chat_empty_body {
+    return Intl.message(
+      'When a customer writes to you, it shows up here.',
+      name: 'chat_empty_body',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No support requests`
+  String get tickets_empty_title {
+    return Intl.message(
+      'No support requests',
+      name: 'tickets_empty_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Need help? Open a request and we will reply.`
+  String get tickets_empty_body {
+    return Intl.message(
+      'Need help? Open a request and we will reply.',
+      name: 'tickets_empty_body',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter the product name`
+  String get name_required {
+    return Intl.message(
+      'Enter the product name',
+      name: 'name_required',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter the price`
+  String get price_required {
+    return Intl.message(
+      'Enter the price',
+      name: 'price_required',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter the maximum quantity`
+  String get max_qty_required {
+    return Intl.message(
+      'Enter the maximum quantity',
+      name: 'max_qty_required',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter the minimum quantity`
+  String get min_qty_required {
+    return Intl.message(
+      'Enter the minimum quantity',
+      name: 'min_qty_required',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter the shipping fee`
+  String get shipping_fee_required {
+    return Intl.message(
+      'Enter the shipping fee',
+      name: 'shipping_fee_required',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter a short description`
+  String get short_description_required {
+    return Intl.message(
+      'Enter a short description',
+      name: 'short_description_required',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter the description`
+  String get description_required {
+    return Intl.message(
+      'Enter the description',
+      name: 'description_required',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add the main image`
+  String get featured_image_required {
+    return Intl.message(
+      'Add the main image',
+      name: 'featured_image_required',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add at least one image`
+  String get gallery_required {
+    return Intl.message(
+      'Add at least one image',
+      name: 'gallery_required',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose at least one attribute`
+  String get attribute_needed {
+    return Intl.message(
+      'Choose at least one attribute',
+      name: 'attribute_needed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter a valid number`
+  String get enter_valid_number {
+    return Intl.message(
+      'Enter a valid number',
+      name: 'enter_valid_number',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The discount must be under 100%`
+  String get discount_max {
+    return Intl.message(
+      'The discount must be under 100%',
+      name: 'discount_max',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The maximum must be at least the minimum`
+  String get max_below_min {
+    return Intl.message(
+      'The maximum must be at least the minimum',
+      name: 'max_below_min',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Loading...`
+  String get loading_label {
+    return Intl.message(
+      'Loading...',
+      name: 'loading_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Invalid data`
+  String get invalid_data {
+    return Intl.message(
+      'Invalid data',
+      name: 'invalid_data',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Page not found`
+  String get not_found_title {
+    return Intl.message(
+      'Page not found',
+      name: 'not_found_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Downloading`
+  String get downloading {
+    return Intl.message('Downloading', name: 'downloading', desc: '', args: []);
+  }
+
+  /// `Download finished`
+  String get download_finished {
+    return Intl.message(
+      'Download finished',
+      name: 'download_finished',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Download failed`
+  String get download_error {
+    return Intl.message(
+      'Download failed',
+      name: 'download_error',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open order`
+  String get open_order {
+    return Intl.message('Open order', name: 'open_order', desc: '', args: []);
+  }
+
+  /// `Reply`
+  String get reply_label {
+    return Intl.message('Reply', name: 'reply_label', desc: '', args: []);
+  }
+
+  /// `Show product`
+  String get show_product {
+    return Intl.message(
+      'Show product',
+      name: 'show_product',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Deposit done`
+  String get deposit_success {
+    return Intl.message(
+      'Deposit done',
+      name: 'deposit_success',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Deposit in progress`
+  String get deposit_processing {
+    return Intl.message(
+      'Deposit in progress',
+      name: 'deposit_processing',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Deposit failed`
+  String get deposit_failed {
+    return Intl.message(
+      'Deposit failed',
+      name: 'deposit_failed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your payment went through`
+  String get payment_success_body {
+    return Intl.message(
+      'Your payment went through',
+      name: 'payment_success_body',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please wait while we process your payment`
+  String get payment_processing_body {
+    return Intl.message(
+      'Please wait while we process your payment',
+      name: 'payment_processing_body',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Payment failed, please try again`
+  String get payment_failed_body {
+    return Intl.message(
+      'Payment failed, please try again',
+      name: 'payment_failed_body',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We sent you the code`
+  String get done_code_sent {
+    return Intl.message(
+      'We sent you the code',
+      name: 'done_code_sent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Password changed`
+  String get done_password_changed {
+    return Intl.message(
+      'Password changed',
+      name: 'done_password_changed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Image deleted`
+  String get done_image_deleted {
+    return Intl.message(
+      'Image deleted',
+      name: 'done_image_deleted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Product deleted`
+  String get done_product_deleted {
+    return Intl.message(
+      'Product deleted',
+      name: 'done_product_deleted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Product restored`
+  String get done_product_restored {
+    return Intl.message(
+      'Product restored',
+      name: 'done_product_restored',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Signed out`
+  String get done_logout {
+    return Intl.message('Signed out', name: 'done_logout', desc: '', args: []);
+  }
+
+  /// `Account deleted`
+  String get done_account_deleted {
+    return Intl.message(
+      'Account deleted',
+      name: 'done_account_deleted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Plan renewed`
+  String get done_plan_renewed {
+    return Intl.message(
+      'Plan renewed',
+      name: 'done_plan_renewed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Subscribed`
+  String get done_subscribed {
+    return Intl.message(
+      'Subscribed',
+      name: 'done_subscribed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Plan change requested`
+  String get done_plan_requested {
+    return Intl.message(
+      'Plan change requested',
+      name: 'done_plan_requested',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Up to {value}% off`
+  String campaign_upto(Object value) {
+    return Intl.message(
+      'Up to $value% off',
+      name: 'campaign_upto',
+      desc: '',
+      args: [value],
+    );
+  }
+
+  /// `{value} off`
+  String campaign_flat(Object value) {
+    return Intl.message(
+      '$value off',
+      name: 'campaign_flat',
+      desc: '',
+      args: [value],
+    );
+  }
+
+  /// `This payment method is not available`
+  String get payment_method_unsupported {
+    return Intl.message(
+      'This payment method is not available',
+      name: 'payment_method_unsupported',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Attributes`
+  String get attributes_label {
+    return Intl.message(
+      'Attributes',
+      name: 'attributes_label',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<TR> {

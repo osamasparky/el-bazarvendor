@@ -11,6 +11,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  # the app's widget set: the toolbar needs the app's Material and theme around it
+  material_ui: ">=1.10.0 <1.14.0"
   # webview plugin
   flutter_inappwebview: ^6.0.0
   # plugin to get webview's visible fraction for keyboard height adjustment

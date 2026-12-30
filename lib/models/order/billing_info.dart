@@ -65,7 +65,7 @@ class BillingInfo {
   final String? lat;
   final String? lng;
 
-  String get fullName => isNamesEmpty ? 'N/A' : '$firstName $lastName';
+  String get fullName => isNamesEmpty ? '—' : '$firstName $lastName';
 
   bool get isNamesEmpty => firstName.isEmpty && lastName.isEmpty;
 

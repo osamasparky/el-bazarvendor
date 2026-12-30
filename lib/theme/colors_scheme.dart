@@ -22,10 +22,10 @@ class IGenColorScheme {
           isLight ? const Color(0xff94b291) : const Color(0xff394337),
       onTertiaryContainer:
           isLight ? const Color(0xff0d0f0c) : const Color(0xffe8eae8),
-      error: const Color(0xffb00020),
+      error: isLight ? const Color(0xffb00020) : const Color(0xffff6b7d),
       onError:
           isLight ? const Color.fromARGB(255, 255, 255, 255) : Colors.black,
-      errorContainer: const Color.fromARGB(255, 0, 151, 33),
+      errorContainer: isLight ? const Color(0xff009721) : const Color(0xff3ccb63),
       onErrorContainer:
           isLight ? const Color(0xff141213) : const Color(0xfffbe8ec),
       surface: isLight ? const Color(0xFFF7F8FA) : const Color(0xff090808),

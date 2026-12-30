@@ -127,7 +127,7 @@ class DigitalAttributeList extends HookConsumerWidget {
                                       .withOpacity(.1)
                                   : context.colors.error.withOpacity(.1),
                               borderRadius: Corners.med,
-                              child: Text(attr.status),
+                              child: Text(attr.status.trWord),
                             ),
                             const Spacer(),
                             CircleIconButton(

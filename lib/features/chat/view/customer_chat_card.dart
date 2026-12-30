@@ -10,78 +10,51 @@ class CustomerChatCard extends HookConsumerWidget {
   final Customer customer;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return GestureDetector(
-      onTap: () => RouteNames.customerChat
-          .pushNamed(context, pathParams: {'id': '${customer.id}'}),
-      child: Container(
-        width: double.infinity,
-        decoration: BoxDecoration(
-          borderRadius: Corners.smBorder,
-          border: Border.all(
-            width: 0,
-            color: context.colors.primary,
-          ),
-          color: context.colors.primary.withOpacity(0.01),
+    final last = customer.lastMessage;
+    final unread = last != null && !last.isMine && !last.isSeen;
+
+    return ShadowContainer(
+      child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+        onTap: () => RouteNames.customerChat
+            .pushNamed(context, pathParams: {'id': '${customer.id}'}),
+        leading: CircleImage(customer.image, radius: 24, useBorder: false),
+        title: Text(
+          customer.name,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: context.textTheme.bodyLarge?.bold,
         ),
-        padding: Insets.padAll,
-        child: Stack(
-          children: [
-            Row(
-              children: [
-                CircleAvatar(
-                  radius: 25,
-                  backgroundImage: HostedImage.provider(customer.image),
-                ),
-                const Gap(Insets.med),
-                Flexible(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Gap(Insets.med),
-                      Text(
-                        customer.name,
-                        style: context.textTheme.bodyLarge!.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      Text(
-                        customer.lastMessage?.message ?? '',
-                        maxLines: 1,
-                        style: context.textTheme.bodyLarge,
-                      ),
-                      const Gap(Insets.med),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            if (customer.lastMessage != null)
-              Positioned(
-                bottom: 0,
-                right: 0,
-                child: Text(
-                  customer.lastMessage!.readableTime,
-                ),
+        subtitle: last == null
+            ? null
+            : Text(
+                last.message,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: unread ? context.textTheme.bodyMedium?.bold : null,
               ),
-            if (!customer.lastMessage!.isMine)
-              if (!customer.lastMessage!.isSeen)
-                Positioned(
-                  right: 0,
-                  child: DecoratedContainer(
-                    color: context.colors.primary.withOpacity(.1),
-                    padding: Insets.padSym(5, 8),
-                    borderRadius: Corners.med,
-                    child: Text(
-                      TR.current.new_label,
-                      style: context.textTheme.bodyMedium?.copyWith(
-                        color: context.colors.primary,
-                        fontWeight: FontWeight.bold,
+        trailing: last == null
+            ? null
+            : Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(last.readableTime, style: context.textTheme.bodySmall),
+                  if (unread) ...[
+                    const Gap(Insets.xs),
+                    DecoratedContainer(
+                      color: context.colors.primary.withValues(alpha: .1),
+                      padding: Insets.padSym(2, 8),
+                      borderRadius: Corners.med,
+                      child: Text(
+                        TR.current.new_label,
+                        style: context.textTheme.bodySmall?.bold
+                            .copyWith(color: context.colors.primary),
                       ),
                     ),
-                  ),
-                ),
-          ],
-        ),
+                  ],
+                ],
+              ),
       ),
     );
   }

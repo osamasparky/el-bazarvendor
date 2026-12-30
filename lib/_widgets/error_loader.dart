@@ -1,8 +1,7 @@
-import 'dart:io';
-
 import 'package:material_ui/material_ui.dart';
 import 'package:lottie/lottie.dart';
 import 'package:zeina_seller/main.export.dart';
+import 'package:zeina_seller/routes/go_route_name.dart';
 
 class ErrorView extends ConsumerWidget {
   const ErrorView(
@@ -56,11 +55,12 @@ class ErrorView extends ConsumerWidget {
                   style: FilledButton.styleFrom(
                     fixedSize: const Size(150, 50),
                   ),
-                  onPressed: () async {
-                    exit(0);
+                  onPressed: () {
+                    final nav = Navigator.of(context);
+                    nav.canPop() ? nav.pop() : RouteNames.home.go(context);
                   },
-                  icon: const Icon(Icons.exit_to_app),
-                  label: Text(TR.of(context).exit),
+                  icon: const Icon(Icons.home_rounded),
+                  label: Text(TR.of(context).goToHome),
                 ),
             ],
           ),

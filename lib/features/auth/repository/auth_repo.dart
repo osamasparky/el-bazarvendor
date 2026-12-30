@@ -56,6 +56,8 @@ class AuthRepo extends Repo {
 
   Future<bool> deleteToken() async {
     final data = await ldb.setToken(null);
+    // The next seller on this phone must not see this seller's plan.
+    await ldb.delete(DBKeys.authConfig);
     Logger('TOKEN DELETED : $data', 'TOKEN DELETED');
     return data;
   }

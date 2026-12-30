@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:zeina_seller/features/auth/controller/auth_ctrl.dart';
 import 'package:zeina_seller/features/dashboard/view/local/local.dart';
 import 'package:zeina_seller/features/seller_info/controller/seller_info_ctrl.dart';
+import 'package:zeina_seller/features/settings/controller/settings_ctrl.dart';
 import 'package:zeina_seller/main.export.dart';
 import 'package:zeina_seller/routes/routes.dart';
 
@@ -14,6 +15,9 @@ class ProfileView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final sellerData = ref.watch(sellerCtrlProvider);
+    final hasCurrencies = ref.watch(
+      localSettingsProvider.select((v) => (v?.currencies.length ?? 0) > 1),
+    );
     final gap = context.onMobile ? Insets.lg : Insets.xl;
     return Scaffold(
       // appBar: AppBar(
@@ -35,7 +39,7 @@ class ProfileView extends ConsumerWidget {
             children: [
               sellerData.when(
                 loading: () => Loader.shimmer(200, context.width),
-                error: ErrorView.new,
+                error: (e, s) => ErrorView(e, s, invalidate: sellerCtrlProvider),
                 data: (seller) => ShadowContainer(
                   child: Padding(
                     padding: Insets.padAll,
@@ -72,11 +76,11 @@ class ProfileView extends ConsumerWidget {
                         ),
                         const Gap(Insets.med),
                         Text(
-                          seller.name.ifEmpty('N/A'),
+                          seller.name.ifEmpty(seller.username),
                           style: context.textTheme.titleLarge,
                         ),
                         Text(
-                          seller.phone.ifEmpty('N/A'),
+                          seller.phone.ifEmpty('—'),
                           overflow: TextOverflow.ellipsis,
                         ),
                         const Gap(Insets.lg),
@@ -168,21 +172,19 @@ class ProfileView extends ConsumerWidget {
                             ProfileButton(
                               title: TR.of(context).ticket,
                               onTap: () =>
-                                  RouteNames.messages.pushNamed(context),
+                                  RouteNames.messages
+                    .pushNamed(context, query: {'tab': '1'}),
                             ),
                             Gap(gap),
-                            ProfileButton(
-                              title: TR.of(context).language,
-                              onTap: () =>
-                                  RouteNames.language.pushNamed(context),
-                            ),
-                            Gap(gap),
-                            ProfileButton(
-                              title: TR.of(context).currency,
-                              onTap: () =>
-                                  RouteNames.currency.pushNamed(context),
-                            ),
-                            Gap(gap),
+                            // Nothing to choose while the site has one currency.
+                            if (hasCurrencies) ...[
+                              ProfileButton(
+                                title: TR.of(context).currency,
+                                onTap: () =>
+                                    RouteNames.currency.pushNamed(context),
+                              ),
+                              Gap(gap),
+                            ],
                             ProfileButton(
                               title: TR.current.kycLogs,
                               onTap: () =>

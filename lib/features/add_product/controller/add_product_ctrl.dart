@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:fpdart/fpdart.dart';
 import 'package:zeina_seller/features/product/controller/list_ctrls.dart';
 import 'package:zeina_seller/features/product/controller/product_ctrl.dart';
+import 'package:zeina_seller/features/dashboard/controller/dash_ctrl.dart';
 import 'package:zeina_seller/main.export.dart';
 
 import '../repository/add_product_repo.dart';
@@ -17,7 +18,8 @@ class ProductStoreNotifier
     extends AutoDisposeFamilyNotifier<PhysicalStoreState, ProductModel?> {
   final _repo = locate<AddProductRepo>();
 
-  Future<void> storeProductData() async {
+  /// False when the server refused it, so the form can stay open.
+  Future<bool> storeProductData() async {
     final parts = await state.toMapMultiPart();
     final formData = {...state.toMap(), ...parts};
 
@@ -27,10 +29,14 @@ class ProductStoreNotifier
       (l) => Toaster.showError(l),
       (r) => Toaster.showSuccess(r.data),
     );
-    ref.invalidate(physicalProductCtrlProvider);
+    if (res.isRight()) {
+      ref.invalidate(physicalProductCtrlProvider);
+      ref.invalidate(dashBoardCtrlProvider);
+    }
+    return res.isRight();
   }
 
-  Future<void> updateProductData(String id) async {
+  Future<bool> updateProductData(String id) async {
     final parts = await state.toMapMultiPart();
     final formData = {...state.toMap(), ...parts};
     final res = await _repo.updatePhysicalProduct(id, formData);
@@ -39,7 +45,11 @@ class ProductStoreNotifier
       (l) => Toaster.showError(l),
       (r) => Toaster.showSuccess(r.data),
     );
-    ref.invalidate(physicalProductCtrlProvider);
+    if (res.isRight()) {
+      ref.invalidate(physicalProductCtrlProvider);
+      ref.invalidate(dashBoardCtrlProvider);
+    }
+    return res.isRight();
   }
 
   void addInfoFromMap(QMap map) {

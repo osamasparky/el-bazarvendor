@@ -47,8 +47,8 @@ class RegionRepo extends Repo {
   }
 
   String? getLanguage() {
-    final langCode = ldb.getLanguage();
-    return langCode;
+    // Arabic only: the server answers in Arabic whatever was saved before.
+    return AppLang.ar;
   }
 
   Region getRegion() {

@@ -63,7 +63,7 @@ class DashTopAllCartTabView extends StatelessWidget {
               child: TopInformationCard(
                 icon: AssetsConst.totalOrder,
                 onTap: () => RouteNames.order.pushNamed(context),
-                title: '${dash.overview.placedOrder}',
+                title: '${dash.overview.totalOrder}',
                 subTitle: TR.of(context).total_order,
               ),
             ),
@@ -119,7 +119,8 @@ class DashTopAllCartTabView extends StatelessWidget {
             Expanded(
               child: TopInformationCard(
                 icon: AssetsConst.totalTicket,
-                onTap: () => RouteNames.messages.pushNamed(context),
+                onTap: () => RouteNames.messages
+                    .pushNamed(context, query: {'tab': '1'}),
                 title: '${dash.overview.totalTicket}',
                 subTitle: TR.of(context).total_ticket,
               ),

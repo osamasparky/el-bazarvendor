@@ -1,24 +1,11 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:zeina_seller/features/seller_info/controller/seller_info_ctrl.dart';
 import 'package:zeina_seller/features/settings/controller/auth_config_ctrl.dart';
 import 'package:zeina_seller/main.export.dart';
 
 import '../repository/subscription_repo.dart';
-
-final isFirstSubscriptionProvider =
-    FutureProvider.autoDispose<bool>((ref) async {
-  final repo = locate<SubscriptionRepo>();
-  final data = await repo.subscriptionList();
-  return data.fold(
-    (l) => l.toFError(),
-    (r) {
-      return !r.data.listData
-          .map((e) => e.plan.name.toLowerCase())
-          .contains('free');
-    },
-  );
-});
 
 final subscriptionPlanProvider = AutoDisposeAsyncNotifierProvider<
     SubscriptionPlanCtrlNotifier,
@@ -39,9 +26,9 @@ class SubscriptionPlanCtrlNotifier
         await subscribePlan(id.toString());
       default:
     }
-    ref.invalidate(isFirstSubscriptionProvider);
     ref.invalidate(subscriptionListCtrlProvider);
     ref.invalidate(authConfigCtrlProvider);
+    ref.invalidate(sellerCtrlProvider);
     ref.invalidateSelf();
   }
 
@@ -77,7 +64,6 @@ class SubscriptionListCtrlNotifier
 
   Future<void> reload() async {
     state = const AsyncValue.loading();
-    ref.invalidate(isFirstSubscriptionProvider);
     ref.invalidateSelf();
   }
 

@@ -5,11 +5,13 @@ class SectorButton extends StatelessWidget {
   const SectorButton({
     super.key,
     required this.title,
+    this.isRequired = false,
     required this.onEditSheetWidget,
     required this.isComplete,
   });
 
   final String title;
+  final bool isRequired;
   final Widget onEditSheetWidget;
   final bool isComplete;
 
@@ -23,11 +25,13 @@ class SectorButton extends StatelessWidget {
           style: context.textTheme.bodyLarge!.copyWith(
             fontWeight: FontWeight.bold,
           ),
-        ),
+        ).markAsRequired(isRequired),
         const Spacer(),
         ...[
           ActionIconButton(
             onTap: () {
+              // Or the last text field gets the keyboard back when the sheet closes.
+              FocusManager.instance.primaryFocus?.unfocus();
               showModalBottomSheet<void>(
                 showDragHandle: true,
                 context: context,

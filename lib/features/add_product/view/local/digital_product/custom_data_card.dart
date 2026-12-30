@@ -45,8 +45,8 @@ class CustomDataCard extends HookConsumerWidget {
                     FormBuilderTextField(
                       name: 'data_name',
                       validator: FormBuilderValidators.required(),
-                      decoration: const InputDecoration(
-                        hintText: 'name',
+                      decoration: InputDecoration(
+                        hintText: TR.current.field_name,
                       ),
                     ),
                   ],
@@ -64,8 +64,8 @@ class CustomDataCard extends HookConsumerWidget {
                     FormBuilderTextField(
                       name: 'data_label',
                       validator: FormBuilderValidators.required(),
-                      decoration: const InputDecoration(
-                        hintText: 'label',
+                      decoration: InputDecoration(
+                        hintText: TR.current.field_label,
                       ),
                     ),
                   ],
@@ -86,7 +86,7 @@ class CustomDataCard extends HookConsumerWidget {
                     ),
                     FormBuilderDropField<String>(
                       name: 'type',
-                      hintText: 'type',
+                      hintText: TR.current.field_type,
                       onChanged: (v) => showOptionsField.value = v == 'select',
                       itemCount: KFieldType.values.length,
                       validators: [FormBuilderValidators.required()],
@@ -95,7 +95,7 @@ class CustomDataCard extends HookConsumerWidget {
                         final e = types[i];
                         return DropdownMenuItem(
                           value: e.name,
-                          child: Text(e.name.titleCaseSingle),
+                          child: Text(e.name.trWord),
                         );
                       },
                     ),
@@ -271,7 +271,7 @@ class ProductBrandSheet extends HookConsumerWidget {
                             ),
                             Text(
                               tr.fieldType(
-                                ': ${customerData[i].type.name.titleCaseSingle}',
+                                ': ${customerData[i].type.name.trWord}',
                               ),
                             ),
                             Text(

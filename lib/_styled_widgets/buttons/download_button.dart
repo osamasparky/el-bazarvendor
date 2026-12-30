@@ -53,7 +53,7 @@ class DownloadButton extends HookConsumerWidget {
         );
 
         if (res.exception != null) {
-          Toaster.showError(res.exception?.description ?? 'Error Downloading');
+          Toaster.showError(res.exception?.description ?? TR.current.download_error);
         }
       },
       child: CircleAvatar(

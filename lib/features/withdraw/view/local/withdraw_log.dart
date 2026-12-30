@@ -24,7 +24,7 @@ class WithdrawLog extends ConsumerWidget {
         Padding(
           padding: Insets.padH,
           child: Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: Text(
               TR.of(context).all_withdraw,
               style: context.textTheme.titleLarge,
@@ -109,7 +109,7 @@ class WithdrawLog extends ConsumerWidget {
                           TextSpan(
                             children: [
                               TextSpan(
-                                  text: 'Amount: ',
+                                  text: '${TR.current.amount}: ',
                                   style: context.textTheme.bodyLarge),
                               TextSpan(
                                 text: item.amount.formate(useBase: true),

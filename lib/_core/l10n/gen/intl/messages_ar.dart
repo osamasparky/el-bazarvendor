@@ -20,15 +20,35 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'ar';
 
-  static String m0(data) => "عنوان الخانة${data}";
+  static String m0(value) => "خصم ${value}";
 
-  static String m1(data) => "اسم الخانة${data}";
+  static String m1(value) => "خصم لحد ${value}%";
 
-  static String m2(data) => "نوع الخانة${data}";
+  static String m2(plan) => "تجدّد ${plan}؟";
 
-  static String m3(data) => "اختيارات الخانة${data}";
+  static String m3(plan) => "تشترك في ${plan}؟";
 
-  static String m4(data) => "خانة مطلوبة${data}";
+  static String m4(plan) => "تغيّر باقتك لـ ${plan}؟";
+
+  static String m5(data) => "عنوان الخانة${data}";
+
+  static String m6(data) => "اسم الخانة${data}";
+
+  static String m7(data) => "نوع الخانة${data}";
+
+  static String m8(data) => "اختيارات الخانة${data}";
+
+  static String m9(amount) => "هيتخصم ${amount} من رصيدك.";
+
+  static String m10(balance) => "رصيدك ${balance}، ومش كفاية للباقة دي.";
+
+  static String m11(plan) => "طلبك لباقة ${plan} وصل، ومستني موافقة الإدارة.";
+
+  static String m12(count) => "تقدر تضيف ${count} منتج";
+
+  static String m13(days) => "شغّالة لمدة ${days} يوم";
+
+  static String m14(data) => "خانة مطلوبة${data}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -91,13 +111,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "attributeValue": MessageLookupByLibrary.simpleMessage("قيمة المواصفة"),
     "attributeValues": MessageLookupByLibrary.simpleMessage("قيم المواصفة"),
     "attribute_name": MessageLookupByLibrary.simpleMessage("اسم المواصفة"),
+    "attribute_needed": MessageLookupByLibrary.simpleMessage(
+      "اختار صفة واحدة على الأقل",
+    ),
     "attribute_price": MessageLookupByLibrary.simpleMessage("سعر المواصفة"),
+    "attributes_label": MessageLookupByLibrary.simpleMessage("الصفات"),
     "attributes_required": MessageLookupByLibrary.simpleMessage(
       "الخصائص مطلوبة",
     ),
+    "available_plans": MessageLookupByLibrary.simpleMessage("الباقات المتاحة"),
     "balance_label": MessageLookupByLibrary.simpleMessage("الرصيد"),
     "brand": MessageLookupByLibrary.simpleMessage("الماركة"),
     "campaign": MessageLookupByLibrary.simpleMessage("العروض"),
+    "campaign_flat": m0,
+    "campaign_upto": m1,
     "cancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
     "cancel_rate": MessageLookupByLibrary.simpleMessage("نسبة الإلغاء"),
     "canceled_order": MessageLookupByLibrary.simpleMessage("طلبات اتلغت"),
@@ -107,6 +134,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "change_password": MessageLookupByLibrary.simpleMessage("غيّر كلمة السر"),
     "charge": MessageLookupByLibrary.simpleMessage("الرسوم"),
     "chat": MessageLookupByLibrary.simpleMessage("الرسايل"),
+    "chat_empty_body": MessageLookupByLibrary.simpleMessage(
+      "أول ما عميل يبعتلك هتلاقي رسالته هنا.",
+    ),
+    "chat_empty_title": MessageLookupByLibrary.simpleMessage(
+      "مفيش رسايل من العملاء لسه",
+    ),
     "city": MessageLookupByLibrary.simpleMessage("المدينة"),
     "clear": MessageLookupByLibrary.simpleMessage("امسح"),
     "comma_separated_options": MessageLookupByLibrary.simpleMessage(
@@ -119,6 +152,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "confirm_password": MessageLookupByLibrary.simpleMessage(
       "اكتب كلمة السر تاني",
     ),
+    "confirm_renew": m2,
+    "confirm_subscribe": m3,
+    "confirm_upgrade": m4,
     "confirmed": MessageLookupByLibrary.simpleMessage("اتأكد"),
     "contactAdmin": MessageLookupByLibrary.simpleMessage("كلّم إدارة البازار"),
     "conversionRate": MessageLookupByLibrary.simpleMessage("سعر التحويل"),
@@ -131,12 +167,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "currentPassword": MessageLookupByLibrary.simpleMessage(
       "كلمة السر الحالية",
     ),
+    "current_plan": MessageLookupByLibrary.simpleMessage("باقتك الحالية"),
     "custom_data": MessageLookupByLibrary.simpleMessage("بيانات إضافية"),
     "custom_information": MessageLookupByLibrary.simpleMessage("بيانات إضافية"),
     "customer_info": MessageLookupByLibrary.simpleMessage("بيانات العميل"),
     "customer_label": MessageLookupByLibrary.simpleMessage("العميل"),
     "customer_name": MessageLookupByLibrary.simpleMessage("اسم العميل"),
     "date": MessageLookupByLibrary.simpleMessage("التاريخ"),
+    "day_unit": MessageLookupByLibrary.simpleMessage("يوم"),
+    "days_left": MessageLookupByLibrary.simpleMessage("يوم فاضل"),
     "delete": MessageLookupByLibrary.simpleMessage("امسح"),
     "delete_account": MessageLookupByLibrary.simpleMessage("امسح حسابي"),
     "delete_account_body": MessageLookupByLibrary.simpleMessage(
@@ -160,8 +199,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "deposit": MessageLookupByLibrary.simpleMessage("إيداع"),
     "depositMethod": MessageLookupByLibrary.simpleMessage("طريقة الإيداع"),
     "deposit_amount": MessageLookupByLibrary.simpleMessage("مبلغ الإيداع"),
+    "deposit_failed": MessageLookupByLibrary.simpleMessage("الإيداع ما تمش"),
     "deposit_history": MessageLookupByLibrary.simpleMessage("سجل الإيداعات"),
+    "deposit_processing": MessageLookupByLibrary.simpleMessage(
+      "الإيداع بيتراجع",
+    ),
+    "deposit_success": MessageLookupByLibrary.simpleMessage("الإيداع تم"),
     "description": MessageLookupByLibrary.simpleMessage("الوصف"),
+    "description_required": MessageLookupByLibrary.simpleMessage(
+      "اكتب وصف المنتج",
+    ),
     "details": MessageLookupByLibrary.simpleMessage("التفاصيل"),
     "digital_label": MessageLookupByLibrary.simpleMessage("رقمي"),
     "digital_order": MessageLookupByLibrary.simpleMessage("طلبات رقمية"),
@@ -172,6 +219,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "digital_product_attribute_list": MessageLookupByLibrary.simpleMessage(
       "باقات المنتج الرقمي",
     ),
+    "discount_max": MessageLookupByLibrary.simpleMessage(
+      "الخصم لازم يكون أقل من 100%",
+    ),
     "discount_percentage": MessageLookupByLibrary.simpleMessage(
       "نسبة الخصم (%)",
     ),
@@ -181,7 +231,28 @@ class MessageLookup extends MessageLookupByLibrary {
       "معندكش اشتراك لسه. اشترك عشان تقدر تضيف منتجات.",
     ),
     "do_not_multiply": MessageLookupByLibrary.simpleMessage("من غير مضاعفة"),
+    "done_account_deleted": MessageLookupByLibrary.simpleMessage(
+      "الحساب اتمسح",
+    ),
+    "done_code_sent": MessageLookupByLibrary.simpleMessage("بعتنالك الكود"),
+    "done_image_deleted": MessageLookupByLibrary.simpleMessage("الصورة اتمسحت"),
+    "done_logout": MessageLookupByLibrary.simpleMessage("خرجت من حسابك"),
+    "done_password_changed": MessageLookupByLibrary.simpleMessage(
+      "كلمة السر اتغيرت",
+    ),
+    "done_plan_renewed": MessageLookupByLibrary.simpleMessage("الباقة اتجددت"),
+    "done_plan_requested": MessageLookupByLibrary.simpleMessage(
+      "طلب تغيير الباقة وصل",
+    ),
+    "done_product_deleted": MessageLookupByLibrary.simpleMessage(
+      "المنتج اتمسح",
+    ),
+    "done_product_restored": MessageLookupByLibrary.simpleMessage("المنتج رجع"),
+    "done_subscribed": MessageLookupByLibrary.simpleMessage("اشتركت خلاص"),
+    "download_error": MessageLookupByLibrary.simpleMessage("التنزيل ما كملش"),
+    "download_finished": MessageLookupByLibrary.simpleMessage("نزل خلاص"),
     "download_invoice": MessageLookupByLibrary.simpleMessage("نزّل الفاتورة"),
+    "downloading": MessageLookupByLibrary.simpleMessage("بينزّل"),
     "duration": MessageLookupByLibrary.simpleMessage("المدة"),
     "edit": MessageLookupByLibrary.simpleMessage("عدّل"),
     "edit_status": MessageLookupByLibrary.simpleMessage("تعديل الحالة"),
@@ -236,6 +307,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "enter_user_name": MessageLookupByLibrary.simpleMessage(
       "اكتب اسم المستخدم",
     ),
+    "enter_valid_number": MessageLookupByLibrary.simpleMessage("اكتب رقم صحيح"),
     "enter_value": MessageLookupByLibrary.simpleMessage("اكتب القيمة"),
     "enter_value_name": MessageLookupByLibrary.simpleMessage("اكتب اسم القيمة"),
     "enter_warranty_policy": MessageLookupByLibrary.simpleMessage(
@@ -248,13 +320,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "exit": MessageLookupByLibrary.simpleMessage("خروج"),
     "expire_date": MessageLookupByLibrary.simpleMessage("بتخلص يوم"),
     "feature_image": MessageLookupByLibrary.simpleMessage("الصورة الرئيسية"),
+    "featured_image_required": MessageLookupByLibrary.simpleMessage(
+      "حط الصورة الأساسية",
+    ),
     "feedback_label": MessageLookupByLibrary.simpleMessage("الملاحظات"),
-    "fieldLabel": m0,
-    "fieldName": m1,
-    "fieldType": m2,
+    "fieldLabel": m5,
+    "fieldName": m6,
+    "fieldType": m7,
     "field_label": MessageLookupByLibrary.simpleMessage("عنوان الخانة"),
     "field_name": MessageLookupByLibrary.simpleMessage("اسم الخانة"),
-    "field_options": m3,
+    "field_number": MessageLookupByLibrary.simpleMessage("رقم"),
+    "field_options": m8,
+    "field_select": MessageLookupByLibrary.simpleMessage("اختيارات"),
+    "field_text": MessageLookupByLibrary.simpleMessage("نص"),
+    "field_textarea": MessageLookupByLibrary.simpleMessage("نص طويل"),
     "field_type": MessageLookupByLibrary.simpleMessage("نوع الخانة"),
     "file_label": MessageLookupByLibrary.simpleMessage("ملف"),
     "fill_tax_properly": MessageLookupByLibrary.simpleMessage(
@@ -266,14 +345,23 @@ class MessageLookup extends MessageLookupByLibrary {
       "مصاريف شحن ثابتة",
     ),
     "forgot_password": MessageLookupByLibrary.simpleMessage("نسيت كلمة السر؟"),
+    "free_label": MessageLookupByLibrary.simpleMessage("مجانًا"),
+    "free_plan": MessageLookupByLibrary.simpleMessage("الباقة المجانية"),
     "gallery_image": MessageLookupByLibrary.simpleMessage("صور إضافية"),
+    "gallery_required": MessageLookupByLibrary.simpleMessage(
+      "حط صورة واحدة على الأقل",
+    ),
     "goToHome": MessageLookupByLibrary.simpleMessage("ارجع للرئيسية"),
     "home": MessageLookupByLibrary.simpleMessage("الرئيسية"),
+    "hour_unit": MessageLookupByLibrary.simpleMessage("ساعة"),
     "image_size_should_be": MessageLookupByLibrary.simpleMessage(
       "مقاس الصورة لازم يكون",
     ),
     "in_house_product": MessageLookupByLibrary.simpleMessage("منتجات المتجر"),
     "inactive": MessageLookupByLibrary.simpleMessage("متوقف"),
+    "invalid_data": MessageLookupByLibrary.simpleMessage(
+      "البيانات دي مش صحيحة",
+    ),
     "invoice_saved_in": MessageLookupByLibrary.simpleMessage(
       "الفاتورة اتحفظت في",
     ),
@@ -288,13 +376,20 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "kyc_needed": MessageLookupByLibrary.simpleMessage("محتاج توثيق الحساب"),
     "language": MessageLookupByLibrary.simpleMessage("اللغة"),
+    "loading_label": MessageLookupByLibrary.simpleMessage("ثانية واحدة..."),
     "login": MessageLookupByLibrary.simpleMessage("دخول"),
     "login_success": MessageLookupByLibrary.simpleMessage("اتسجل الدخول"),
     "logout": MessageLookupByLibrary.simpleMessage("خروج"),
     "manage_order": MessageLookupByLibrary.simpleMessage("الطلبات"),
     "manage_product": MessageLookupByLibrary.simpleMessage("المنتجات"),
     "massage": MessageLookupByLibrary.simpleMessage("الرسالة"),
+    "max_below_min": MessageLookupByLibrary.simpleMessage(
+      "أكبر كمية لازم تكون أكبر من أقل كمية أو قدها",
+    ),
     "max_label": MessageLookupByLibrary.simpleMessage("أقصى حاجة"),
+    "max_qty_required": MessageLookupByLibrary.simpleMessage(
+      "اكتب أكبر كمية للطلب",
+    ),
     "max_qty_unlimited": MessageLookupByLibrary.simpleMessage("من غير حد أقصى"),
     "me_label": MessageLookupByLibrary.simpleMessage("حسابي"),
     "message_required": MessageLookupByLibrary.simpleMessage(
@@ -307,6 +402,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "method": MessageLookupByLibrary.simpleMessage("الطريقة"),
     "method_details": MessageLookupByLibrary.simpleMessage("تفاصيل الطريقة"),
     "min_label": MessageLookupByLibrary.simpleMessage("أقل حاجة"),
+    "min_qty_required": MessageLookupByLibrary.simpleMessage(
+      "اكتب أقل كمية للطلب",
+    ),
     "min_qty_should_be": MessageLookupByLibrary.simpleMessage(
       "أقل كمية لازم تكون أكبر من 0",
     ),
@@ -321,6 +419,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "name": MessageLookupByLibrary.simpleMessage("الاسم"),
     "name_contact": MessageLookupByLibrary.simpleMessage("الاسم والتواصل"),
+    "name_required": MessageLookupByLibrary.simpleMessage("اكتب اسم المنتج"),
     "newPassword": MessageLookupByLibrary.simpleMessage("كلمة السر الجديدة"),
     "new_label": MessageLookupByLibrary.simpleMessage("جديد"),
     "new_password": MessageLookupByLibrary.simpleMessage("كلمة السر الجديدة"),
@@ -335,8 +434,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "no_file_selected": MessageLookupByLibrary.simpleMessage("ما اخترتش ملف"),
     "no_image_selected": MessageLookupByLibrary.simpleMessage("ما اخترتش صورة"),
     "no_item_found": MessageLookupByLibrary.simpleMessage("مفيش حاجة هنا"),
+    "no_kyc_logs": MessageLookupByLibrary.simpleMessage("مفيش طلبات توثيق"),
+    "no_kyc_logs_body": MessageLookupByLibrary.simpleMessage(
+      "لما تبعت بيانات التوثيق هتلاقي حالتها هنا.",
+    ),
     "no_more_messages": MessageLookupByLibrary.simpleMessage(
       "مفيش رسايل تانية",
+    ),
+    "no_other_plans": MessageLookupByLibrary.simpleMessage(
+      "مفيش باقات تانية متاحة دلوقتي. أول ما إدارة البازار تضيف باقة جديدة هتلاقيها هنا.",
+    ),
+    "no_products_left": MessageLookupByLibrary.simpleMessage(
+      "خلّصت عدد المنتجات في باقتك. غيّر الباقة عشان تضيف أكتر.",
     ),
     "no_shipping_delivery_provider_found": MessageLookupByLibrary.simpleMessage(
       "مفيش شركات شحن",
@@ -344,11 +453,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "no_sub_categories_found": MessageLookupByLibrary.simpleMessage(
       "مفيش أقسام فرعية",
     ),
+    "no_withdraw_method": MessageLookupByLibrary.simpleMessage(
+      "مفيش طرق سحب متاحة دلوقتي. كلّم إدارة البازار من طلبات الدعم.",
+    ),
     "notRequired": MessageLookupByLibrary.simpleMessage("مش مطلوب"),
+    "not_found_title": MessageLookupByLibrary.simpleMessage(
+      "الصفحة دي مش موجودة",
+    ),
     "note": MessageLookupByLibrary.simpleMessage("ملحوظة"),
     "off_label": MessageLookupByLibrary.simpleMessage("خصم"),
     "ok": MessageLookupByLibrary.simpleMessage("تمام"),
     "ongoing_campaign": MessageLookupByLibrary.simpleMessage("عروض شغّالة"),
+    "open_order": MessageLookupByLibrary.simpleMessage("افتح الطلب"),
     "or": MessageLookupByLibrary.simpleMessage("أو"),
     "order": MessageLookupByLibrary.simpleMessage("الطلب"),
     "order_details": MessageLookupByLibrary.simpleMessage("تفاصيل الطلب"),
@@ -363,11 +479,26 @@ class MessageLookup extends MessageLookupByLibrary {
     "passwordNotMatch": MessageLookupByLibrary.simpleMessage(
       "كلمتين السر مش زي بعض",
     ),
+    "password_rule": MessageLookupByLibrary.simpleMessage(
+      "8 حروف على الأقل، فيها حرف كبير وحرف صغير ورقم ورمز زي @",
+    ),
     "payable_label": MessageLookupByLibrary.simpleMessage("المطلوب دفعه"),
+    "payment_failed_body": MessageLookupByLibrary.simpleMessage(
+      "الدفع ما تمش، جرّب تاني",
+    ),
     "payment_method": MessageLookupByLibrary.simpleMessage("طريقة الدفع"),
+    "payment_method_unsupported": MessageLookupByLibrary.simpleMessage(
+      "طريقة الدفع دي مش متاحة",
+    ),
     "payment_methods": MessageLookupByLibrary.simpleMessage("طرق الدفع"),
     "payment_note": MessageLookupByLibrary.simpleMessage("ملحوظة الدفع"),
+    "payment_processing_body": MessageLookupByLibrary.simpleMessage(
+      "استنى شوية لحد ما نراجع الدفع",
+    ),
     "payment_status": MessageLookupByLibrary.simpleMessage("حالة الدفع"),
+    "payment_success_body": MessageLookupByLibrary.simpleMessage(
+      "الفلوس وصلت بنجاح",
+    ),
     "percentage_label": MessageLookupByLibrary.simpleMessage("نسبة"),
     "phone": MessageLookupByLibrary.simpleMessage("رقم الموبايل"),
     "phone_number_copied": MessageLookupByLibrary.simpleMessage(
@@ -383,9 +514,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "placed": MessageLookupByLibrary.simpleMessage("جديد"),
     "placed_order": MessageLookupByLibrary.simpleMessage("طلبات جديدة"),
     "plan": MessageLookupByLibrary.simpleMessage("الباقة"),
+    "plan_cost_note": m9,
+    "plan_expired_note": MessageLookupByLibrary.simpleMessage(
+      "باقتك خلصت. اختار باقة عشان تكمّل بيع.",
+    ),
+    "plan_low_balance": m10,
+    "plan_pending_note": m11,
+    "plan_products_count": m12,
     "plan_update": MessageLookupByLibrary.simpleMessage("غيّر الباقة"),
+    "plan_used_before": MessageLookupByLibrary.simpleMessage(
+      "استخدمتها قبل كده",
+    ),
+    "plan_valid_for": m13,
     "please_fill_the_input": MessageLookupByLibrary.simpleMessage(
-      "املا الخانة دي",
+      "اكتب بياناتك عشان تفتح متجرك",
     ),
     "please_select_status_first": MessageLookupByLibrary.simpleMessage(
       "اختار الحالة الأول",
@@ -398,6 +540,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "post_balance": MessageLookupByLibrary.simpleMessage("الرصيد بعدها"),
     "previous": MessageLookupByLibrary.simpleMessage("السابق"),
     "price": MessageLookupByLibrary.simpleMessage("السعر"),
+    "price_required": MessageLookupByLibrary.simpleMessage("اكتب السعر"),
     "priority": MessageLookupByLibrary.simpleMessage("الأهمية"),
     "privacy_policy": MessageLookupByLibrary.simpleMessage("سياسة الخصوصية"),
     "processing": MessageLookupByLibrary.simpleMessage("بيتجهّز"),
@@ -418,6 +561,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "product_warranty_policy": MessageLookupByLibrary.simpleMessage(
       "ضمان المنتج",
     ),
+    "products_left": MessageLookupByLibrary.simpleMessage("منتج تقدر تضيفه"),
     "profile": MessageLookupByLibrary.simpleMessage("حسابي"),
     "purchase_quantity_max": MessageLookupByLibrary.simpleMessage(
       "أكبر كمية للطلب",
@@ -441,11 +585,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "register_success": MessageLookupByLibrary.simpleMessage("اتسجلت بنجاح"),
     "regular_price": MessageLookupByLibrary.simpleMessage("السعر"),
     "renew": MessageLookupByLibrary.simpleMessage("جدّد"),
+    "reply_label": MessageLookupByLibrary.simpleMessage("رد"),
     "requestWithdrawErr": MessageLookupByLibrary.simpleMessage(
       "حصلت مشكلة في طلب السحب، جرّب تاني",
     ),
     "required": MessageLookupByLibrary.simpleMessage("مطلوب"),
-    "requiredField": m4,
+    "requiredField": m14,
     "reset_password": MessageLookupByLibrary.simpleMessage("رجّع كلمة السر"),
     "restore": MessageLookupByLibrary.simpleMessage("رجّعه"),
     "restore_this_product": MessageLookupByLibrary.simpleMessage(
@@ -478,7 +623,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "selected_language": MessageLookupByLibrary.simpleMessage("اللغة الحالية"),
     "seller_center": MessageLookupByLibrary.simpleMessage("مركز البائع"),
     "seller_profile": MessageLookupByLibrary.simpleMessage("بيانات البائع"),
-    "send_label": MessageLookupByLibrary.simpleMessage("ابعت"),
+    "send_label": MessageLookupByLibrary.simpleMessage("إرسال"),
     "server_error": MessageLookupByLibrary.simpleMessage(
       "في مشكلة في السيرفر، جرّب تاني بعد شوية",
     ),
@@ -488,6 +633,31 @@ class MessageLookup extends MessageLookupByLibrary {
     "server_maintenance_msg": MessageLookupByLibrary.simpleMessage(
       "السيرفر في صيانة دلوقتي، جرّب تاني بعد شوية.",
     ),
+    "server_word_accepted": MessageLookupByLibrary.simpleMessage("اتقبل"),
+    "server_word_answered": MessageLookupByLibrary.simpleMessage("اترد عليه"),
+    "server_word_approved": MessageLookupByLibrary.simpleMessage("اتوافق عليه"),
+    "server_word_cancelled": MessageLookupByLibrary.simpleMessage("اتلغى"),
+    "server_word_closed": MessageLookupByLibrary.simpleMessage("مقفول"),
+    "server_word_cod": MessageLookupByLibrary.simpleMessage(
+      "الدفع عند الاستلام",
+    ),
+    "server_word_expired": MessageLookupByLibrary.simpleMessage("خلص"),
+    "server_word_high": MessageLookupByLibrary.simpleMessage("مستعجل"),
+    "server_word_hold": MessageLookupByLibrary.simpleMessage("متوقف مؤقتًا"),
+    "server_word_low": MessageLookupByLibrary.simpleMessage("عادي"),
+    "server_word_medium": MessageLookupByLibrary.simpleMessage("متوسط"),
+    "server_word_open": MessageLookupByLibrary.simpleMessage("مفتوح"),
+    "server_word_paid": MessageLookupByLibrary.simpleMessage("مدفوع"),
+    "server_word_pending": MessageLookupByLibrary.simpleMessage("مستني"),
+    "server_word_published": MessageLookupByLibrary.simpleMessage("منشور"),
+    "server_word_rejected": MessageLookupByLibrary.simpleMessage("اترفض"),
+    "server_word_requested": MessageLookupByLibrary.simpleMessage(
+      "مستني الموافقة",
+    ),
+    "server_word_returned": MessageLookupByLibrary.simpleMessage("مرتجع"),
+    "server_word_shipped": MessageLookupByLibrary.simpleMessage("اتشحن"),
+    "server_word_success": MessageLookupByLibrary.simpleMessage("تمّ"),
+    "server_word_unpaid": MessageLookupByLibrary.simpleMessage("مش مدفوع"),
     "share": MessageLookupByLibrary.simpleMessage("شارك"),
     "ship_and_bill_to": MessageLookupByLibrary.simpleMessage(
       "الشحن والفاتورة باسم",
@@ -499,14 +669,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "shipping_fee_multiplier": MessageLookupByLibrary.simpleMessage(
       "معامل مصاريف الشحن",
     ),
+    "shipping_fee_required": MessageLookupByLibrary.simpleMessage(
+      "اكتب مصاريف الشحن",
+    ),
     "shipping_label": MessageLookupByLibrary.simpleMessage("الشحن"),
     "shop_address": MessageLookupByLibrary.simpleMessage("عنوان المتجر"),
     "shop_email": MessageLookupByLibrary.simpleMessage("إيميل المتجر"),
     "shop_logo": MessageLookupByLibrary.simpleMessage("لوجو المتجر"),
     "shop_phone": MessageLookupByLibrary.simpleMessage("موبايل المتجر"),
     "shop_short_des": MessageLookupByLibrary.simpleMessage("نبذة عن المتجر"),
+    "shop_waiting_approval": MessageLookupByLibrary.simpleMessage(
+      "متجرك لسه مستني موافقة الإدارة. أول ما يتوافق عليه، الباقة المجانية هتشتغل لوحدها.",
+    ),
     "short_description": MessageLookupByLibrary.simpleMessage("وصف قصير"),
+    "short_description_required": MessageLookupByLibrary.simpleMessage(
+      "اكتب وصف قصير",
+    ),
     "short_details": MessageLookupByLibrary.simpleMessage("نبذة قصيرة"),
+    "show_product": MessageLookupByLibrary.simpleMessage("شوف المنتج"),
     "sign_in": MessageLookupByLibrary.simpleMessage("دخول"),
     "sign_up": MessageLookupByLibrary.simpleMessage("اعمل حساب"),
     "site_logo": MessageLookupByLibrary.simpleMessage("لوجو الموقع"),
@@ -519,6 +699,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "حصلت مشكلة، جرّب تاني",
     ),
     "sort_description": MessageLookupByLibrary.simpleMessage("وصف قصير"),
+    "standard_variant": MessageLookupByLibrary.simpleMessage("أساسي"),
     "state": MessageLookupByLibrary.simpleMessage("المحافظة"),
     "status": MessageLookupByLibrary.simpleMessage("الحالة"),
     "stock": MessageLookupByLibrary.simpleMessage("المخزون"),
@@ -527,9 +708,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "store_performance": MessageLookupByLibrary.simpleMessage("أداء متجرك"),
     "street_name": MessageLookupByLibrary.simpleMessage("اسم الشارع"),
     "sub_categories": MessageLookupByLibrary.simpleMessage("أقسام فرعية"),
-    "sub_total": MessageLookupByLibrary.simpleMessage("المجموع:"),
+    "sub_total": MessageLookupByLibrary.simpleMessage("المجموع"),
     "subject": MessageLookupByLibrary.simpleMessage("الموضوع"),
-    "submit": MessageLookupByLibrary.simpleMessage("ابعت"),
+    "submit": MessageLookupByLibrary.simpleMessage("احفظ"),
     "subscribe": MessageLookupByLibrary.simpleMessage("اشترك"),
     "subscribeNow": MessageLookupByLibrary.simpleMessage("اشترك دلوقتي"),
     "subscribeToAddProduct": MessageLookupByLibrary.simpleMessage(
@@ -558,6 +739,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "thumbnail_image": MessageLookupByLibrary.simpleMessage("الصورة الرئيسية"),
     "ticket": MessageLookupByLibrary.simpleMessage("طلبات الدعم"),
+    "tickets_empty_body": MessageLookupByLibrary.simpleMessage(
+      "محتاج مساعدة؟ افتح طلب جديد وإدارة البازار هترد عليك.",
+    ),
+    "tickets_empty_title": MessageLookupByLibrary.simpleMessage(
+      "مفيش طلبات دعم",
+    ),
     "timeline": MessageLookupByLibrary.simpleMessage("مراحل الطلب"),
     "title": MessageLookupByLibrary.simpleMessage("العنوان"),
     "total": MessageLookupByLibrary.simpleMessage("الإجمالي"),
@@ -587,6 +774,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "update_status": MessageLookupByLibrary.simpleMessage("تحديث الحالة"),
     "upgrade": MessageLookupByLibrary.simpleMessage("رقّي الباقة"),
+    "upgrade_needs_approval": MessageLookupByLibrary.simpleMessage(
+      "الباقة الجديدة هتشتغل بعد موافقة الإدارة.",
+    ),
     "upload_product": MessageLookupByLibrary.simpleMessage("ارفع المنتج"),
     "upload_your_file": MessageLookupByLibrary.simpleMessage("ارفع الملف"),
     "user_name": MessageLookupByLibrary.simpleMessage("اسم المستخدم"),

@@ -51,14 +51,14 @@ class AfterPaymentView extends HookConsumerWidget {
       _ => Icons.close,
     };
     final title = switch (status.value) {
-      's' || '2' => 'Deposit Success',
-      'w' || '1' => 'Deposit Processing',
-      _ => 'Deposit Failed',
+      's' || '2' => TR.current.deposit_success,
+      'w' || '1' => TR.current.deposit_processing,
+      _ => TR.current.deposit_failed,
     };
     final text = switch (status.value) {
-      's' || '2' => 'Your payment has been successfully processed',
-      'w' || '1' => 'Please wait while we process your payment',
-      _ => 'Payment Failed, Please try again',
+      's' || '2' => TR.current.payment_success_body,
+      'w' || '1' => TR.current.payment_processing_body,
+      _ => TR.current.payment_failed_body,
     };
 
     return Scaffold(

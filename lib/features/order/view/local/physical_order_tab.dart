@@ -34,10 +34,10 @@ class PhysicalOrderTab extends HookConsumerWidget {
             unselectedLabelStyle: TextStyle(color: context.colors.onSurface),
             contentPadding: const EdgeInsets.symmetric(horizontal: 10),
             tabs: [
-              const Tab(
-                text: 'All Order',
+              Tab(
+                text: TR.current.all_order,
               ),
-              ...tabs.map((e) => Tab(text: e.toTitleCase)),
+              ...tabs.map((e) => Tab(text: e.trWord)),
             ],
           ),
           Expanded(

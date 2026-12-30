@@ -54,12 +54,12 @@ class AddProductView extends HookConsumerWidget {
 
                     if (productState.featuredImage.isNullOrEmpty()) {
                       state.fields['featured_image']
-                          ?.invalidate('Featured image is required');
+                          ?.invalidate(TR.current.featured_image_required);
                       return;
                     }
                     if (productState.gallery.isNullOrEmpty()) {
                       state.fields['gallery_image']
-                          ?.invalidate('At least one image is required');
+                          ?.invalidate(TR.current.gallery_required);
                       return;
                     }
                     var validate = productState.validateRequired();
@@ -69,18 +69,18 @@ class AddProductView extends HookConsumerWidget {
                     }
 
                     l.value = true;
-                    editingProduct != null
+                    final saved = editingProduct != null
                         ? await productCtrl()
                             .updateProductData(editingProduct!.uid)
                         : await productCtrl().storeProductData();
                     l.value = false;
 
-                    if (context.mounted && editingProduct == null) {
+                    if (saved && context.mounted && editingProduct == null) {
                       context.pop();
                     }
                   },
                   child: editingProduct != null
-                      ? Text(TR.of(context).upload_product)
+                      ? Text(TR.of(context).update_product)
                       : Text(TR.of(context).add_product),
                 ),
                 const Gap(Insets.lg),

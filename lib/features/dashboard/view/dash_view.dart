@@ -310,25 +310,19 @@ class AddProductCard extends StatelessWidget {
           children: [
             Column(
               children: [
-                Lottie.asset(
-                  AssetsConst.addAnimation,
-                  height: 80,
+                GestureDetector(
+                  onTap: _openAddProduct,
+                  child: Lottie.asset(
+                    AssetsConst.addAnimation,
+                    height: 80,
+                  ),
                 ),
                 const Gap(Insets.sm),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     GestureDetector(
-                      onTap: () {
-                        showModalBottomSheet(
-                          showDragHandle: true,
-                          context: Get.context!,
-                          isScrollControlled: true,
-                          builder: (BuildContext context) {
-                            return const ProductAddSheet();
-                          },
-                        );
-                      },
+                      onTap: _openAddProduct,
                       child: Container(
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(100),
@@ -385,3 +379,10 @@ class AddProductCard extends StatelessWidget {
     );
   }
 }
+
+void _openAddProduct() => showModalBottomSheet(
+      showDragHandle: true,
+      context: Get.context!,
+      isScrollControlled: true,
+      builder: (_) => const ProductAddSheet(),
+    );

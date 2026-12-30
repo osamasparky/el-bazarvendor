@@ -77,7 +77,7 @@ class BasicProductInfoSheet extends HookConsumerWidget {
                         decoration: const InputDecoration(hintText: '0'),
                         validator: (v) {
                           final val = int.tryParse(v ?? '0') ?? 0;
-                          if (val.isNegative) return 'Enter Valid Number';
+                          if (val > 99) return TR.current.discount_max;
                           return null;
                         },
                       ),
@@ -137,9 +137,12 @@ class BasicProductInfoSheet extends HookConsumerWidget {
                             FormBuilderValidators.required(),
                             (v) {
                               final val = int.tryParse(v ?? '0') ?? 0;
-                              if (val < 1) {
-                                return 'Max Qty should be more than 1';
-                              }
+                              if (val < 1) return TR.current.max_qty_required;
+                              final min = int.tryParse(
+                                    '${formKey.currentState?.fields['minimum_purchase_qty']?.value ?? ''}',
+                                  ) ??
+                                  0;
+                              if (val < min) return TR.current.max_below_min;
                               return null;
                             },
                           ],
@@ -178,9 +181,13 @@ class BasicProductInfoSheet extends HookConsumerWidget {
                       FormBuilderTextField(
                         name: 'weight',
                         initialValue: productState.weight,
-                        keyboardType: TextInputType.number,
+                        keyboardType: const TextInputType.numberWithOptions(
+                          decimal: true,
+                        ),
                         inputFormatters: [
-                          FilteringTextInputFormatter.digitsOnly,
+                          FilteringTextInputFormatter.allow(
+                            RegExp(r'^\d*\.?\d*'),
+                          ),
                         ],
                         decoration: InputDecoration(
                           hintText: TR.current.weight_in_kg,

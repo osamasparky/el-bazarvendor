@@ -20,15 +20,15 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'zh';
 
-  static String m0(data) => "字段标签${data}";
+  static String m5(data) => "字段标签${data}";
 
-  static String m1(data) => "字段名称${data}";
+  static String m6(data) => "字段名称${data}";
 
-  static String m2(data) => "字段类型${data}";
+  static String m7(data) => "字段类型${data}";
 
-  static String m3(data) => "字段选项${data}";
+  static String m8(data) => "字段选项${data}";
 
-  static String m4(data) => "必需字段${data}";
+  static String m14(data) => "必需字段${data}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -159,10 +159,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "exit": MessageLookupByLibrary.simpleMessage("出口"),
     "expire_date": MessageLookupByLibrary.simpleMessage("到期日期"),
     "feature_image": MessageLookupByLibrary.simpleMessage("特征图像"),
-    "fieldLabel": m0,
-    "fieldName": m1,
-    "fieldType": m2,
-    "field_options": m3,
+    "fieldLabel": m5,
+    "fieldName": m6,
+    "fieldType": m7,
+    "field_options": m8,
     "finalAmount": MessageLookupByLibrary.simpleMessage("最终金额"),
     "forgot_password": MessageLookupByLibrary.simpleMessage("忘记密码"),
     "gallery_image": MessageLookupByLibrary.simpleMessage("画廊图像"),
@@ -266,7 +266,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "renew": MessageLookupByLibrary.simpleMessage("更新"),
     "requestWithdrawErr": MessageLookupByLibrary.simpleMessage("要求提取时出了问题"),
     "required": MessageLookupByLibrary.simpleMessage("必需的"),
-    "requiredField": m4,
+    "requiredField": m14,
     "reset_password": MessageLookupByLibrary.simpleMessage("重置密码"),
     "restore": MessageLookupByLibrary.simpleMessage("恢复"),
     "restore_this_product": MessageLookupByLibrary.simpleMessage("还原该产品？"),

@@ -28,6 +28,10 @@ class SubscriptionPlan {
   final String name;
   final int totalProduct;
 
+  bool get isFree => amount == 0;
+  String get title =>
+      name.toLowerCase() == 'free' ? TR.current.free_plan : name;
+
   Map<String, dynamic> toMap() {
     return {
       'id': id,

@@ -57,7 +57,7 @@ class ProductShippingSheet extends HookConsumerWidget {
                 if (shippingList != null && shippingList.isNotEmpty) ...[
                   FormBuilderDropField<int>(
                     name: 'shipping_delivery_id',
-                    itemCount: shippingList.length,
+                    itemCount: shippingList.length + 1, // the first row is "all"
                     hintText: TR.of(context).select_item,
                     onChanged: (v) {
                       if (v == -1) {
@@ -107,7 +107,9 @@ class ProductShippingSheet extends HookConsumerWidget {
                     Expanded(
                       child: OutlinedButton(
                         onPressed: () {
-                          productCtrl().setBrand(null);
+                          for (final e in selected ?? const <ShippingProvider>[]) {
+                            productCtrl().removeShippingId('${e.id}');
+                          }
                           context.pop();
                         },
                         child: Text(

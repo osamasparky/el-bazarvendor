@@ -22,8 +22,8 @@ class PieChartDesign extends HookConsumerWidget {
     return AspectRatio(
       aspectRatio: context.onMobile ? 16 / 11 : 16 / 6,
       child: SfCircularChart(
-        title: const ChartTitle(
-          text: 'Order Overview',
+        title: ChartTitle(
+          text: TR.current.order_overview,
           alignment: ChartAlignment.near,
         ),
         tooltipBehavior: TooltipBehavior(
@@ -47,7 +47,7 @@ class PieChartDesign extends HookConsumerWidget {
         yValueMapper: (ChartSampleData data, _) => data.y,
         pointColorMapper: (ChartSampleData data, _) => GraphData.color(data.x),
         dataLabelMapper: (ChartSampleData data, _) =>
-            '${data.x}: ${data.y == 0 ? '0' : data.y.toString()}',
+            '${data.x.toString().trWord}: ${data.y?.toInt() ?? 0}',
         dataLabelSettings: const DataLabelSettings(
           isVisible: true,
           overflowMode: OverflowMode.trim,

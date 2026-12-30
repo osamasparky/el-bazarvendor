@@ -26,7 +26,7 @@ class NoSubPage extends ConsumerWidget {
             const SizedBox(height: 40),
             SubmitButton.dense(
               onPressed: (l) async {
-                RouteNames.planUpdate.goNamed(context);
+                RouteNames.subscription.goNamed(context);
               },
               child: Text(TR.of(context).subscribeNow),
             ),

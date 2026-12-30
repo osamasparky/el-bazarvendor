@@ -74,7 +74,7 @@ class AddDigitalProductView extends HookConsumerWidget {
                   }
                   if (productState.featuredImage.isNullOrEmpty()) {
                     state.fields['featured_image']
-                        ?.invalidate('Featured image is required');
+                        ?.invalidate(TR.current.featured_image_required);
                     return;
                   }
                   if (productState.attributeNames.isNullOrEmpty()) {
@@ -83,14 +83,14 @@ class AddDigitalProductView extends HookConsumerWidget {
                   }
 
                   isLoading.value = true;
-                  editingProduct != null
+                  final saved = editingProduct != null
                       ? await productCtrl()
                           .updateProductData(editingProduct!.uid)
                       : await productCtrl().storeProductData();
 
                   isLoading.value = false;
 
-                  if (context.mounted) context.pop();
+                  if (saved && context.mounted) context.pop();
                 },
                 child: editingProduct != null
                     ? Text(TR.of(context).update_product)

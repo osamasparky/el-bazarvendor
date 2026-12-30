@@ -20,15 +20,15 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'ur';
 
-  static String m0(data) => "فیلڈ لیبل ${data}";
+  static String m5(data) => "فیلڈ لیبل ${data}";
 
-  static String m1(data) => "فیلڈ کا نام ${data}";
+  static String m6(data) => "فیلڈ کا نام ${data}";
 
-  static String m2(data) => "فیلڈ کی قسم ${data}";
+  static String m7(data) => "فیلڈ کی قسم ${data}";
 
-  static String m3(data) => "فیلڈ کے اختیارات ${data}";
+  static String m8(data) => "فیلڈ کے اختیارات ${data}";
 
-  static String m4(data) => "مطلوبہ فیلڈ ${data}";
+  static String m14(data) => "مطلوبہ فیلڈ ${data}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -237,10 +237,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "exit": MessageLookupByLibrary.simpleMessage("باہر نکلیں"),
     "expire_date": MessageLookupByLibrary.simpleMessage("ختم ہونے کی تاریخ"),
     "feature_image": MessageLookupByLibrary.simpleMessage("خصوصیت کی تصویر"),
-    "fieldLabel": m0,
-    "fieldName": m1,
-    "fieldType": m2,
-    "field_options": m3,
+    "fieldLabel": m5,
+    "fieldName": m6,
+    "fieldType": m7,
+    "field_options": m8,
     "finalAmount": MessageLookupByLibrary.simpleMessage("آخری رقم"),
     "forgot_password": MessageLookupByLibrary.simpleMessage("پاس ورڈ بھول گئے"),
     "gallery_image": MessageLookupByLibrary.simpleMessage(
@@ -396,7 +396,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "واپسی کی درخواست کرتے وقت کچھ غلط ہو گیا",
     ),
     "required": MessageLookupByLibrary.simpleMessage("ضروری ہے"),
-    "requiredField": m4,
+    "requiredField": m14,
     "reset_password": MessageLookupByLibrary.simpleMessage(
       "پاس ورڈ کو دوبارہ ترتیب دیں",
     ),

@@ -12,6 +12,7 @@ class SubscriptionInfo {
     required this.statusEnum,
     required this.readableTime,
     required this.date,
+    this.daysLeft,
   });
 
   factory SubscriptionInfo.fromMap(Map<String, dynamic> map) {
@@ -25,6 +26,7 @@ class SubscriptionInfo {
       statusEnum: Map<String, int>.from(map['status_enum']),
       readableTime: map['human_readable_time'] ?? '',
       date: map['date_time'] ?? '',
+      daysLeft: map['days_left']?.toInt(),
     );
   }
 
@@ -47,6 +49,12 @@ class SubscriptionInfo {
   final Map<String, int> statusEnum;
   final int statusNo;
   final int totalProduct;
+
+  /// Null from servers that do not send it.
+  final int? daysLeft;
+
+  bool get isRunning => statusNo == 1 && (daysLeft == null || daysLeft! > 0);
+  bool get isRequested => statusNo == 3;
   final String uid;
 
   String get status {
@@ -66,6 +74,7 @@ class SubscriptionInfo {
       'status_enum': statusEnum,
       'human_readable_time': readableTime,
       'date_time': date,
+      'days_left': daysLeft,
     };
   }
 }

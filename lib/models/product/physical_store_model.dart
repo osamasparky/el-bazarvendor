@@ -161,41 +161,38 @@ class PhysicalStoreState {
 
   (bool, String) validateRequired() {
     if (name.isNullOrEmpty()) {
-      return (false, 'Name is required');
+      return (false, TR.current.name_required);
     }
     if (price.isNullOrEmpty()) {
-      return (false, 'Price is required');
+      return (false, TR.current.price_required);
     }
     if (maxQty.isNullOrEmpty()) {
-      return (false, 'Maximum quantity is required');
+      return (false, TR.current.max_qty_required);
     }
     if (minQty.isNullOrEmpty()) {
-      return (false, 'Minimum quantity is required');
-    }
-    if (weight.isNullOrEmpty()) {
-      return (false, 'Product weight is required');
+      return (false, TR.current.min_qty_required);
     }
     if (shippingFee.isNullOrEmpty()) {
-      return (false, 'Flat Shipping fee is required');
+      return (false, TR.current.shipping_fee_required);
     }
 
     if (shortDescription.isNullOrEmpty()) {
-      return (false, 'Short description is required');
+      return (false, TR.current.short_description_required);
     }
     if (description.isNullOrEmpty()) {
-      return (false, 'Description is required');
+      return (false, TR.current.description_required);
     }
     if (featuredImage.isNullOrEmpty()) {
-      return (false, 'Featured image is required');
+      return (false, TR.current.featured_image_required);
     }
     if (gallery.isNullOrEmpty()) {
-      return (false, 'At least one image is required');
+      return (false, TR.current.gallery_required);
     }
     if (choiceNos.isNullOrEmpty()) {
-      return (false, 'At least one Attribute is required');
+      return (false, TR.current.attribute_needed);
     }
     if (categoryId.isNullOrEmpty()) {
-      return (false, 'Category is required');
+      return (false, TR.current.category_required);
     }
 
     return (true, '');
@@ -221,7 +218,8 @@ class PhysicalStoreState {
       'shipping_delivery_id': shippingDeliveryIds,
       'warranty_policy': warrantyPolicy,
       'choice_no': choiceNos,
-      'weight': weight,
+      // The server wants a number even when the seller leaves it out.
+      'weight': weight.isNullOrEmpty() ? '0' : weight,
       'shipping_fee': shippingFee ?? 0,
       'shipping_fee_multiply': feeMultiplier ? 1 : 0,
       'tax_id': taxIds,
@@ -230,7 +228,8 @@ class PhysicalStoreState {
       ...?attributeData,
       ...?choiceOptions,
       'status': isPublished == true ? 1 : 2,
-      'slug': slug,
+      // Made from the name once; an existing link never changes.
+      'slug': slug.isNullOrEmpty() ? (name ?? '').toSlug : slug,
       'point': point,
     };
 

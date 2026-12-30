@@ -104,6 +104,8 @@ class SignUpView extends HookConsumerWidget {
                         obscureText: hidePass.value,
                         decoration: InputDecoration(
                           hintText: TR.of(context).enter_password,
+                          helperText: TR.of(context).password_rule,
+                          helperMaxLines: 2,
                           suffixIcon: IconButton(
                             focusNode: FocusNode(skipTraversal: true),
                             onPressed: () => hidePass.value = !hidePass.value,

@@ -26,7 +26,7 @@ class AllWithdrawTable extends StatelessWidget {
         Padding(
           padding: Insets.padH,
           child: Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: Text(
               TR.of(context).all_withdraw,
               style: context.textTheme.titleLarge,

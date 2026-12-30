@@ -67,10 +67,10 @@ class PhysicalStockBottomSheet extends HookConsumerWidget {
                                       ),
                                       Text.rich(
                                         TextSpan(
-                                          text: 'Attributes: ',
+                                          text: '${TR.current.attributes_label}: ',
                                           children: [
                                             TextSpan(
-                                              text: stock.attribute,
+                                              text: stock.attribute.trWord,
                                               style: context
                                                   .textTheme.bodyMedium
                                                   ?.copyWith(

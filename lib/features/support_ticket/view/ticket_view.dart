@@ -24,12 +24,7 @@ class TicketView extends HookConsumerWidget {
       appBar: AppBar(
         title: massage.maybeWhen(
           orElse: () => const SizedBox(),
-          data: (data) => Text(
-            data.ticket.subject,
-            style: const TextStyle(
-              color: Colors.white,
-            ),
-          ),
+          data: (data) => Text(data.ticket.subject),
         ),
         actions: [
           IconButton(
@@ -74,7 +69,7 @@ class TicketView extends HookConsumerWidget {
                       child: Padding(
                         padding: const EdgeInsets.symmetric(vertical: 10.0),
                         child: Text(
-                          value.formatDate('dd:MM:yyyy'),
+                          value.formatDate('dd/MM/yyyy'),
                           style: context.textTheme.labelMedium!.copyWith(
                             color: context.colors.onSurface.withOpacity(.5),
                           ),

@@ -33,10 +33,10 @@ class AuthConfigCtrlNotifier extends AsyncNotifier<AuthConfig> {
 }
 
 final localAuthConfigProvider =
-    AutoDisposeNotifierProvider<_LocalAuthConfigNotifier, AuthConfig?>(
+    NotifierProvider<_LocalAuthConfigNotifier, AuthConfig?>(
         _LocalAuthConfigNotifier.new);
 
-class _LocalAuthConfigNotifier extends AutoDisposeNotifier<AuthConfig?> {
+class _LocalAuthConfigNotifier extends Notifier<AuthConfig?> {
   @override
   AuthConfig? build() {
     final res = locate<SettingsRepo>().getAuthConfigSync();

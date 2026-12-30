@@ -53,7 +53,6 @@ class RouteNames {
   // static const RouteName changeAccount = RouteName('change-account');
   static const RouteName storeInformation = RouteName('store-information');
   static const RouteName subscription = RouteName('subscription');
-  static const RouteName planUpdate = RouteName('plan-update');
   static const RouteName campaign = RouteName('campaign');
   static const RouteName editCampaign = RouteName('edit-campaign');
   static const RouteName dashLoading = RouteName('dash-loading');
@@ -61,7 +60,6 @@ class RouteNames {
   static const RouteName passwordReset = RouteName('password-reset');
   static const RouteName otpScreen = RouteName('otp-screen');
   static const RouteName newPassword = RouteName('new-password');
-  static const RouteName language = RouteName('language');
   static const RouteName currency = RouteName('currency');
   static const RouteName deposit = RouteName('deposit');
   static const RouteName depositPayment = RouteName('payment');

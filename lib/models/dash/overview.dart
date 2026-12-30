@@ -44,11 +44,14 @@ class Overview {
   double get deliveredOrderRate =>
       placedOrder == 0 ? 0 : (deliveredOrder / placedOrder) * 100;
 
+  /// Every order whatever its status, unlike [placedOrder] (new ones only).
+  int get totalOrder => physicalOrder + digitalOrder;
+
   double get digitalOrderRate =>
-      placedOrder == 0 ? 0 : (digitalOrder / placedOrder) * 100;
+      totalOrder == 0 ? 0 : (digitalOrder / totalOrder) * 100;
 
   double get physicalOrderRate =>
-      placedOrder == 0 ? 0 : (physicalOrder / placedOrder) * 100;
+      totalOrder == 0 ? 0 : (physicalOrder / totalOrder) * 100;
 
   double get shippedOrderRate =>
       placedOrder == 0 ? 0 : (shippedOrder / placedOrder) * 100;

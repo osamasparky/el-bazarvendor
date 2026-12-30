@@ -1,64 +1,21 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:zeina_seller/main.export.dart';
 
-class PlanLoader extends ConsumerWidget {
+class PlanLoader extends StatelessWidget {
   const PlanLoader({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return Scaffold(
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            KShimmer.card(
-              height: 150,
-              width: double.infinity,
-            ),
-            Padding(
-              padding: Insets.padH,
-              child: Column(
-                children: [
-                  ListView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: 20,
-                    itemBuilder: (context, index) => Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 2),
-                      child: KShimmer.card(
-                        height: 120,
-                        width: double.infinity,
-                      ),
-                    ),
-                  )
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class PlanUpdateLoader extends ConsumerWidget {
-  const PlanUpdateLoader({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return Padding(
-      padding: Insets.padH.copyWith(top: 10),
-      child: MasonryGridView.builder(
-        shrinkWrap: true,
-        itemCount: 10,
-        mainAxisSpacing: 10,
-        crossAxisSpacing: 10,
-        gridDelegate: const SliverSimpleGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2),
-        itemBuilder: (context, index) => KShimmer.card(
-          height: 150,
-        ),
-      ),
+  Widget build(BuildContext context) {
+    return ListView(
+      padding: Insets.padAll,
+      children: [
+        KShimmer.card(height: 200, width: double.infinity),
+        const Gap(Insets.xl),
+        for (var i = 0; i < 3; i++) ...[
+          KShimmer.card(height: 150, width: double.infinity),
+          const Gap(Insets.med),
+        ],
+      ],
     );
   }
 }

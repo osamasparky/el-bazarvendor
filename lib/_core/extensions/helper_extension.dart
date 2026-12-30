@@ -32,6 +32,57 @@ extension StringEx on String {
   String get titleCaseSingle => '${this[0].toUpperCase()}${substring(1)}';
   String get toTitleCase => split(' ').map((e) => e.titleCaseSingle).join(' ');
 
+  /// The server sends states as English words. Unknown words come back as they are.
+  String get trWord {
+    final tr = TR.current;
+    return switch (trim().toLowerCase()) {
+      'pending' => tr.server_word_pending,
+      'placed' || 'new' => tr.placed,
+      'confirmed' => tr.confirmed,
+      'processing' => tr.processing,
+      'shipped' || 'shiped' => tr.server_word_shipped,
+      'delivered' => tr.delivered,
+      'cancel' || 'canceled' || 'cancelled' => tr.server_word_cancelled,
+      'returned' || 'return' => tr.server_word_returned,
+      'paid' => tr.server_word_paid,
+      'unpaid' => tr.server_word_unpaid,
+      'cash on delivery' => tr.server_word_cod,
+      'default' => tr.standard_variant,
+      'n/a' => '—',
+      'published' => tr.server_word_published,
+      'running' => tr.active,
+      'active' => tr.active,
+      'inactive' => tr.inactive,
+      'expired' => tr.server_word_expired,
+      'requested' => tr.server_word_requested,
+      'approved' => tr.server_word_approved,
+      'rejected' => tr.server_word_rejected,
+      'hold' => tr.server_word_hold,
+      'accepted' => tr.server_word_accepted,
+      'success' => tr.server_word_success,
+      'low' => tr.server_word_low,
+      'medium' => tr.server_word_medium,
+      'high' => tr.server_word_high,
+      'answered' || 'replied' => tr.server_word_answered,
+      'closed' => tr.server_word_closed,
+      'text' => tr.field_text,
+      'textarea' => tr.field_textarea,
+      'number' => tr.field_number,
+      'select' => tr.field_select,
+      _ => this,
+    };
+  }
+
+  /// A web address part made from a name: letters and digits of any language,
+  /// joined with "-". The server allows 191 characters.
+  String get toSlug {
+    final words = toLowerCase()
+        .replaceAll(RegExp(r'[^\p{L}\p{M}\p{N}]+', unicode: true), '-')
+        .replaceAll(RegExp(r'^-+|-+$'), '');
+    if (words.isEmpty) return 'product';
+    return words.length > 180 ? words.substring(0, 180) : words;
+  }
+
   Color? toColorK([Color? fallbackColor]) {
     String hexColor = replaceAll("#", "");
     final color = int.tryParse("0xFF$hexColor");
@@ -88,9 +139,12 @@ extension ConvertInt on num {
 }
 
 extension DateTimeFormat on DateTime {
+  /// Always in 0-9 digits: these dates are also sent to the server.
   String formatDate([String pattern = 'dd-MM-yyyy']) {
-    // final locale = Localizations.localeOf(context);
-    return DateFormat(pattern).format(this);
+    return DateFormat(pattern, 'en')
+        .format(this)
+        .replaceAll('AM', 'ص')
+        .replaceAll('PM', 'م');
   }
 
   String welcomeMassage(BuildContext context) {

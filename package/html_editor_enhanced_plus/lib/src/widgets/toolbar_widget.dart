@@ -5,7 +5,7 @@ import 'dart:convert';
 import 'package:file_picker/file_picker.dart';
 import 'package:flex_color_picker/flex_color_picker.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:html_editor_enhanced_plus/html_editor.dart';
 import 'package:html_editor_enhanced_plus/utils/utils.dart';
@@ -489,7 +489,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                           color: Theme.of(context)
                               .colorScheme
                               .onSurface
-                              .withOpacity(0.12))),
+                              .withValues(alpha: 0.12))),
           child: CustomDropdownButtonHideUnderline(
             child: CustomDropdownButton<String>(
               elevation: widget.htmlToolbarOptions.dropdownElevation,
@@ -510,7 +510,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
               items: [
                 CustomDropdownMenuItem(
                     value: 'p',
-                    child: PointerInterceptor(child: const Text('Normal'))),
+                    child: PointerInterceptor(child: const Text('نص عادي'))),
                 CustomDropdownMenuItem(
                     value: 'blockquote',
                     child: PointerInterceptor(
@@ -520,7 +520,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                   left: BorderSide(
                                       color: Colors.grey, width: 3.0))),
                           padding: const EdgeInsets.symmetric(horizontal: 10.0),
-                          child: const Text('Quote',
+                          child: const Text('اقتباس',
                               style: TextStyle(
                                   fontFamily: 'times', color: Colors.grey))),
                     )),
@@ -532,49 +532,49 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                               borderRadius: BorderRadius.circular(5),
                               color: Colors.grey),
                           padding: const EdgeInsets.symmetric(horizontal: 10.0),
-                          child: const Text('Code',
+                          child: const Text('كود',
                               style: TextStyle(
                                   fontFamily: 'courier', color: Colors.white))),
                     )),
                 CustomDropdownMenuItem(
                   value: 'h1',
                   child: PointerInterceptor(
-                      child: const Text('Header 1',
+                      child: const Text('عنوان 1',
                           style: TextStyle(
                               fontWeight: FontWeight.bold, fontSize: 32))),
                 ),
                 CustomDropdownMenuItem(
                   value: 'h2',
                   child: PointerInterceptor(
-                      child: const Text('Header 2',
+                      child: const Text('عنوان 2',
                           style: TextStyle(
                               fontWeight: FontWeight.bold, fontSize: 24))),
                 ),
                 CustomDropdownMenuItem(
                   value: 'h3',
                   child: PointerInterceptor(
-                      child: const Text('Header 3',
+                      child: const Text('عنوان 3',
                           style: TextStyle(
                               fontWeight: FontWeight.bold, fontSize: 18))),
                 ),
                 CustomDropdownMenuItem(
                   value: 'h4',
                   child: PointerInterceptor(
-                      child: const Text('Header 4',
+                      child: const Text('عنوان 4',
                           style: TextStyle(
                               fontWeight: FontWeight.bold, fontSize: 16))),
                 ),
                 CustomDropdownMenuItem(
                   value: 'h5',
                   child: PointerInterceptor(
-                      child: const Text('Header 5',
+                      child: const Text('عنوان 5',
                           style: TextStyle(
                               fontWeight: FontWeight.bold, fontSize: 13))),
                 ),
                 CustomDropdownMenuItem(
                   value: 'h6',
                   child: PointerInterceptor(
-                      child: const Text('Header 6',
+                      child: const Text('عنوان 6',
                           style: TextStyle(
                               fontWeight: FontWeight.bold, fontSize: 11))),
                 ),
@@ -621,7 +621,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                             color: Theme.of(context)
                                 .colorScheme
                                 .onSurface
-                                .withOpacity(0.12))),
+                                .withValues(alpha: 0.12))),
             child: CustomDropdownButtonHideUnderline(
               child: CustomDropdownButton<String>(
                 elevation: widget.htmlToolbarOptions.dropdownElevation,
@@ -703,7 +703,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                             color: Theme.of(context)
                                 .colorScheme
                                 .onSurface
-                                .withOpacity(0.12))),
+                                .withValues(alpha: 0.12))),
             child: CustomDropdownButtonHideUnderline(
               child: CustomDropdownButton<double>(
                 elevation: widget.htmlToolbarOptions.dropdownElevation,
@@ -833,7 +833,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                             color: Theme.of(context)
                                 .colorScheme
                                 .onSurface
-                                .withOpacity(0.12))),
+                                .withValues(alpha: 0.12))),
             child: CustomDropdownButtonHideUnderline(
               child: CustomDropdownButton<String>(
                 elevation: widget.htmlToolbarOptions.dropdownElevation,
@@ -1068,7 +1068,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                     true;
                 if (proceed) {
                   widget.controller.execCommand('foreColor',
-                      argument: (Colors.black.value & 0xFFFFFF)
+                      argument: (Colors.black.toARGB32() & 0xFFFFFF)
                           .toRadixString(16)
                           .padLeft(6, '0')
                           .toUpperCase());
@@ -1122,7 +1122,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                             onColorChanged: (color) {
                               newColor = color;
                             },
-                            title: Text('Choose a Color',
+                            title: Text('اختار لون',
                                 style: Theme.of(context).textTheme.titleLarge),
                             width: 40,
                             height: 40,
@@ -1149,7 +1149,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                               onPressed: () {
                                 Navigator.of(context).pop();
                               },
-                              child: const Text('Cancel'),
+                              child: const Text('إلغاء'),
                             ),
                             TextButton(
                                 onPressed: () {
@@ -1177,13 +1177,13 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                   }
                                   Navigator.of(context).pop();
                                 },
-                                child: const Text('Reset to default color')),
+                                child: const Text('اللون الأصلي')),
                             TextButton(
                               onPressed: () {
                                 if (t.getIcons()[index].icon ==
                                     Icons.format_color_text) {
                                   widget.controller.execCommand('foreColor',
-                                      argument: (newColor.value & 0xFFFFFF)
+                                      argument: (newColor.toARGB32() & 0xFFFFFF)
                                           .toRadixString(16)
                                           .padLeft(6, '0')
                                           .toUpperCase());
@@ -1194,7 +1194,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                 if (t.getIcons()[index].icon ==
                                     Icons.format_color_fill) {
                                   widget.controller.execCommand('hiliteColor',
-                                      argument: (newColor.value & 0xFFFFFF)
+                                      argument: (newColor.toARGB32() & 0xFFFFFF)
                                           .toRadixString(16)
                                           .padLeft(6, '0')
                                           .toUpperCase());
@@ -1208,7 +1208,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                 });
                                 Navigator.of(context).pop();
                               },
-                              child: const Text('Set color'),
+                              child: const Text('اختار'),
                             )
                           ],
                         ),
@@ -1287,7 +1287,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                             color: Theme.of(context)
                                 .colorScheme
                                 .onSurface
-                                .withOpacity(0.12))),
+                                .withValues(alpha: 0.12))),
             child: CustomDropdownButtonHideUnderline(
               child: CustomDropdownButton<String>(
                 elevation: widget.htmlToolbarOptions.dropdownElevation,
@@ -1513,7 +1513,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                             color: Theme.of(context)
                                 .colorScheme
                                 .onSurface
-                                .withOpacity(0.12))),
+                                .withValues(alpha: 0.12))),
             child: CustomDropdownButtonHideUnderline(
               child: CustomDropdownButton<double>(
                 elevation: widget.htmlToolbarOptions.dropdownElevation,
@@ -1671,7 +1671,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                             color: Theme.of(context)
                                 .colorScheme
                                 .onSurface
-                                .withOpacity(0.12))),
+                                .withValues(alpha: 0.12))),
             child: CustomDropdownButtonHideUnderline(
               child: CustomDropdownButton<String>(
                 elevation: widget.htmlToolbarOptions.dropdownElevation,
@@ -1807,7 +1807,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                         child: StatefulBuilder(builder:
                             (BuildContext context, StateSetter setState) {
                           return AlertDialog(
-                            title: const Text('Insert Link'),
+                            title: const Text('ضيف لينك'),
                             scrollable: true,
                             content: Form(
                               key: formKey,
@@ -1815,7 +1815,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                   mainAxisSize: MainAxisSize.min,
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    const Text('Text to display',
+                                    const Text('النص اللي هيظهر',
                                         style: TextStyle(
                                             fontWeight: FontWeight.bold)),
                                     const SizedBox(height: 10),
@@ -1825,14 +1825,14 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                       textInputAction: TextInputAction.next,
                                       decoration: const InputDecoration(
                                         border: OutlineInputBorder(),
-                                        hintText: 'Text',
+                                        hintText: 'النص',
                                       ),
                                       onSubmitted: (_) {
                                         urlFocus.requestFocus();
                                       },
                                     ),
                                     const SizedBox(height: 20),
-                                    const Text('URL',
+                                    const Text('اللينك',
                                         style: TextStyle(
                                             fontWeight: FontWeight.bold)),
                                     const SizedBox(height: 10),
@@ -1842,11 +1842,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                       textInputAction: TextInputAction.done,
                                       decoration: const InputDecoration(
                                         border: OutlineInputBorder(),
-                                        hintText: 'URL',
+                                        hintText: 'اللينك',
                                       ),
                                       validator: (String? value) {
                                         if (value == null || value.isEmpty) {
-                                          return 'Please enter a URL!';
+                                          return 'اكتب اللينك';
                                         }
                                         return null;
                                       },
@@ -1879,7 +1879,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                               openNewTab = !openNewTab;
                                             });
                                           },
-                                          child: Text('Open in new window',
+                                          child: Text('افتحه في صفحة جديدة',
                                               style: TextStyle(
                                                   color: Theme.of(context)
                                                       .textTheme
@@ -1895,7 +1895,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                 onPressed: () {
                                   Navigator.of(context).pop();
                                 },
-                                child: const Text('Cancel'),
+                                child: const Text('إلغاء'),
                               ),
                               TextButton(
                                 onPressed: () async {
@@ -1922,7 +1922,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                     Navigator.of(context).pop();
                                   }
                                 },
-                                child: const Text('OK'),
+                                child: const Text('تمام'),
                               )
                             ],
                           );
@@ -1948,7 +1948,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                         child: StatefulBuilder(builder:
                             (BuildContext context, StateSetter setState) {
                           return AlertDialog(
-                            title: const Text('Insert Image'),
+                            title: const Text('ضيف صورة'),
                             scrollable: true,
                             content: Column(
                                 mainAxisSize: MainAxisSize.min,
@@ -1956,7 +1956,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                 children: [
                                   if (widget
                                       .htmlToolbarOptions.allowImagePicking)
-                                    const Text('Select from files',
+                                    const Text('اختار من الملفات',
                                         style: TextStyle(
                                             fontWeight: FontWeight.bold)),
                                   if (widget
@@ -1991,7 +1991,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                                 });
                                               }
                                             },
-                                            child: Text('Choose image',
+                                            child: Text('اختار صورة',
                                                 style: TextStyle(
                                                     color: Theme.of(context)
                                                         .textTheme
@@ -2018,7 +2018,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                     const SizedBox(height: 20),
                                   if (widget
                                       .htmlToolbarOptions.allowImagePicking)
-                                    const Text('URL',
+                                    const Text('اللينك',
                                         style: TextStyle(
                                             fontWeight: FontWeight.bold)),
                                   if (widget
@@ -2030,7 +2030,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                     textInputAction: TextInputAction.done,
                                     decoration: InputDecoration(
                                       border: const OutlineInputBorder(),
-                                      hintText: 'URL',
+                                      hintText: 'اللينك',
                                       errorText: validateFailed,
                                       errorMaxLines: 2,
                                     ),
@@ -2041,7 +2041,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                 onPressed: () {
                                   Navigator.of(context).pop();
                                 },
-                                child: const Text('Cancel'),
+                                child: const Text('إلغاء'),
                               ),
                               TextButton(
                                 onPressed: () async {
@@ -2050,8 +2050,8 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                     setState(() {
                                       validateFailed = widget.htmlToolbarOptions
                                               .allowImagePicking
-                                          ? 'Please either choose an image or enter an image URL!'
-                                          : 'Please enter an image URL!';
+                                          ? 'اختار صورة أو اكتب لينك الصورة'
+                                          : 'اكتب لينك الصورة';
                                     });
                                   } else if (filename.text.isNotEmpty &&
                                       url.text.isNotEmpty) {
@@ -2088,7 +2088,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                     Navigator.of(context).pop();
                                   }
                                 },
-                                child: const Text('OK'),
+                                child: const Text('تمام'),
                               )
                             ],
                           );
@@ -2120,7 +2120,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                 mainAxisSize: MainAxisSize.min,
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const Text('Select from files',
+                                  const Text('اختار من الملفات',
                                       style: TextStyle(
                                           fontWeight: FontWeight.bold)),
                                   const SizedBox(height: 10),
@@ -2173,7 +2173,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                         border: InputBorder.none,
                                       )),
                                   const SizedBox(height: 20),
-                                  const Text('URL',
+                                  const Text('اللينك',
                                       style: TextStyle(
                                           fontWeight: FontWeight.bold)),
                                   const SizedBox(height: 10),
@@ -2183,7 +2183,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                     textInputAction: TextInputAction.done,
                                     decoration: InputDecoration(
                                       border: const OutlineInputBorder(),
-                                      hintText: 'URL',
+                                      hintText: 'اللينك',
                                       errorText: validateFailed,
                                       errorMaxLines: 2,
                                     ),
@@ -2194,7 +2194,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                 onPressed: () {
                                   Navigator.of(context).pop();
                                 },
-                                child: const Text('Cancel'),
+                                child: const Text('إلغاء'),
                               ),
                               TextButton(
                                 onPressed: () async {
@@ -2239,7 +2239,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                     Navigator.of(context).pop();
                                   }
                                 },
-                                child: const Text('OK'),
+                                child: const Text('تمام'),
                               )
                             ],
                           );
@@ -2271,7 +2271,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                 mainAxisSize: MainAxisSize.min,
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const Text('Select from files',
+                                  const Text('اختار من الملفات',
                                       style: TextStyle(
                                           fontWeight: FontWeight.bold)),
                                   const SizedBox(height: 10),
@@ -2324,7 +2324,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                         border: InputBorder.none,
                                       )),
                                   const SizedBox(height: 20),
-                                  const Text('URL',
+                                  const Text('اللينك',
                                       style: TextStyle(
                                           fontWeight: FontWeight.bold)),
                                   const SizedBox(height: 10),
@@ -2334,7 +2334,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                     textInputAction: TextInputAction.done,
                                     decoration: InputDecoration(
                                       border: const OutlineInputBorder(),
-                                      hintText: 'URL',
+                                      hintText: 'اللينك',
                                       errorText: validateFailed,
                                       errorMaxLines: 2,
                                     ),
@@ -2345,7 +2345,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                 onPressed: () {
                                   Navigator.of(context).pop();
                                 },
-                                child: const Text('Cancel'),
+                                child: const Text('إلغاء'),
                               ),
                               TextButton(
                                 onPressed: () async {
@@ -2390,7 +2390,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                     Navigator.of(context).pop();
                                   }
                                 },
-                                child: const Text('OK'),
+                                child: const Text('تمام'),
                               )
                             ],
                           );
@@ -2422,7 +2422,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                 mainAxisSize: MainAxisSize.min,
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const Text('Select from files',
+                                  const Text('اختار من الملفات',
                                       style: TextStyle(
                                           fontWeight: FontWeight.bold)),
                                   const SizedBox(height: 10),
@@ -2475,7 +2475,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                         border: InputBorder.none,
                                       )),
                                   const SizedBox(height: 20),
-                                  const Text('URL',
+                                  const Text('اللينك',
                                       style: TextStyle(
                                           fontWeight: FontWeight.bold)),
                                   const SizedBox(height: 10),
@@ -2485,7 +2485,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                     textInputAction: TextInputAction.done,
                                     decoration: InputDecoration(
                                       border: const OutlineInputBorder(),
-                                      hintText: 'URL',
+                                      hintText: 'اللينك',
                                       errorText: validateFailed,
                                       errorMaxLines: 2,
                                     ),
@@ -2496,7 +2496,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                 onPressed: () {
                                   Navigator.of(context).pop();
                                 },
-                                child: const Text('Cancel'),
+                                child: const Text('إلغاء'),
                               ),
                               TextButton(
                                 onPressed: () {
@@ -2524,7 +2524,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                     Navigator.of(context).pop();
                                   }
                                 },
-                                child: const Text('OK'),
+                                child: const Text('تمام'),
                               )
                             ],
                           );
@@ -2575,7 +2575,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                 onPressed: () {
                                   Navigator.of(context).pop();
                                 },
-                                child: const Text('Cancel'),
+                                child: const Text('إلغاء'),
                               ),
                               TextButton(
                                 onPressed: () async {
@@ -2590,7 +2590,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                   }
                                   Navigator.of(context).pop();
                                 },
-                                child: const Text('OK'),
+                                child: const Text('تمام'),
                               )
                             ],
                           );

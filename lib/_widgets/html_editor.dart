@@ -31,6 +31,15 @@ class HtmlEditorView extends StatefulWidget {
 class HtmlEditorViewState extends State<HtmlEditorView> {
   final controller = HtmlEditorController();
 
+  /// The editor is a web page, so a text field that had the focus keeps it and
+  /// takes the keyboard back. Release it first.
+  void _releaseTextField(PointerDownEvent _) {
+    final focus = FocusManager.instance.primaryFocus;
+    if (focus?.context?.findAncestorWidgetOfExactType<EditableText>() != null) {
+      focus!.unfocus();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return FormBuilderField<String>(
@@ -42,69 +51,76 @@ class HtmlEditorViewState extends State<HtmlEditorView> {
       onChanged: widget.onChange,
       builder: (state) {
         // if (state.hasError) controller.setFocus();
-        return HtmlEditor(
-          controller: controller,
-          htmlEditorOptions: HtmlEditorOptions(
-            hint: widget.hint,
-            shouldEnsureVisible: true,
-            initialText: state.value,
-          ),
-          htmlToolbarOptions: HtmlToolbarOptions(
-            toolbarType: ToolbarType.nativeGrid,
-            gridViewHorizontalSpacing: 0,
-            gridViewVerticalSpacing: 0,
-            separatorWidget: Container(
-              width: 1,
-              height: 20,
-              margin: const EdgeInsets.all(5),
+        return Listener(
+          onPointerDown: _releaseTextField,
+          child: HtmlEditor(
+            controller: controller,
+            htmlEditorOptions: HtmlEditorOptions(
+              hint: widget.hint,
+              shouldEnsureVisible: true,
+              initialText: state.value,
             ),
-            mediaUploadInterceptor: (file, type) async => true,
-            defaultToolbarButtons: [
-              const StyleButtons(),
-              const FontSettingButtons(fontSizeUnit: false, fontName: false),
-              const FontButtons(
-                clearAll: false,
-                subscript: false,
-                superscript: false,
-                strikethrough: false,
+            htmlToolbarOptions: HtmlToolbarOptions(
+              toolbarType: ToolbarType.nativeGrid,
+              gridViewHorizontalSpacing: 0,
+              gridViewVerticalSpacing: 0,
+              separatorWidget: Container(
+                width: 1,
+                height: 20,
+                margin: const EdgeInsets.all(5),
               ),
-              const ColorButtons(),
-              const ListButtons(listStyles: false),
-              const ParagraphButtons(
-                textDirection: false,
-                lineHeight: false,
-                caseConverter: false,
-              ),
-              const InsertButtons(
-                video: false,
-                audio: false,
-                table: false,
-                hr: false,
-                otherFile: false,
-              ),
-            ],
-          ),
-          otherOptions: OtherOptions(
-            decoration: BoxDecoration(
-              borderRadius: const BorderRadius.all(Radius.circular(4)),
-              border: Border.fromBorderSide(
-                BorderSide(color: context.colors.outline),
-              ),
-            ).copyWith(
-              border: state.hasError
-                  ? Border.fromBorderSide(
-                      BorderSide(color: context.colors.error, width: 1.5),
-                    )
-                  : null,
+              mediaUploadInterceptor: (file, type) async => true,
+              defaultToolbarButtons: [
+                const StyleButtons(),
+                const FontSettingButtons(fontSizeUnit: false, fontName: false),
+                const FontButtons(
+                  clearAll: false,
+                  subscript: false,
+                  superscript: false,
+                  strikethrough: false,
+                ),
+                const ColorButtons(),
+                const ListButtons(listStyles: false),
+                const ParagraphButtons(
+                  textDirection: false,
+                  lineHeight: false,
+                  caseConverter: false,
+                ),
+                const InsertButtons(
+                  video: false,
+                  audio: false,
+                  table: false,
+                  hr: false,
+                  otherFile: false,
+                ),
+              ],
             ),
-          ),
-          callbacks: Callbacks(
-            onChangeContent: (String? changed) {
-              state.didChange(changed);
-            },
-            onNavigationRequestMobile: (String url) {
-              return NavigationActionPolicy.ALLOW;
-            },
+            otherOptions: OtherOptions(
+              decoration: BoxDecoration(
+                borderRadius: const BorderRadius.all(Radius.circular(4)),
+                border: Border.fromBorderSide(
+                  BorderSide(color: context.colors.outline),
+                ),
+              ).copyWith(
+                border: state.hasError
+                    ? Border.fromBorderSide(
+                        BorderSide(color: context.colors.error, width: 1.5),
+                      )
+                    : null,
+              ),
+            ),
+            callbacks: Callbacks(
+              // Arabic text starts from the right.
+              onInit: () => controller.editorController?.evaluateJavascript(
+                source: "\$('.note-editable').attr('dir', 'auto');",
+              ),
+              onChangeContent: (String? changed) {
+                state.didChange(changed);
+              },
+              onNavigationRequestMobile: (String url) {
+                return NavigationActionPolicy.ALLOW;
+              },
+            ),
           ),
         );
       },

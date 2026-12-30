@@ -26,13 +26,14 @@ class StatusNoteCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Align(
-                      alignment: Alignment.topRight,
+                      alignment: AlignmentDirectional.topStart,
                       child: Container(
                         decoration: BoxDecoration(
                           borderRadius: Corners.smBorder,
-                          color: orderStatus.paymentStatus == 'Unpaid'
-                              ? context.colors.error.withOpacity(.1)
-                              : context.colors.errorContainer.withOpacity(.1),
+                          color: orderStatus.paymentStatus.trWord ==
+                                TR.current.server_word_unpaid
+                              ? context.colors.error.withValues(alpha: .1)
+                              : context.colors.errorContainer.withValues(alpha: .1),
                         ),
                         child: Padding(
                           padding: const EdgeInsets.symmetric(
@@ -40,9 +41,10 @@ class StatusNoteCard extends StatelessWidget {
                             vertical: 2,
                           ),
                           child: Text(
-                            orderStatus.paymentStatus.ifEmpty('N/A'),
+                            orderStatus.paymentStatus.ifEmpty('—').trWord,
                             style: context.textTheme.bodyMedium!.copyWith(
-                              color: orderStatus.paymentStatus == 'Unpaid'
+                              color: orderStatus.paymentStatus.trWord ==
+                                TR.current.server_word_unpaid
                                   ? context.colors.error
                                   : context.colors.errorContainer,
                             ),
@@ -52,14 +54,14 @@ class StatusNoteCard extends StatelessWidget {
                     ),
                     const Gap(Insets.med),
                     Text(
-                      '${TR.current.payment_note}: ${orderStatus.paymentNote.ifEmpty('N/A')}',
+                      '${TR.current.payment_note}: ${orderStatus.paymentNote.ifEmpty('—')}',
                       style: context.textTheme.bodyMedium,
                     ),
                     const Gap(Insets.sm),
                     Text(
                       orderStatus.createdAt,
                       style: context.textTheme.bodyMedium!.copyWith(
-                        color: context.colors.onSurface.withOpacity(.7),
+                        color: context.colors.onSurface.withValues(alpha: .7),
                       ),
                     ),
                   ],
@@ -77,7 +79,7 @@ class StatusNoteCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Align(
-                      alignment: Alignment.topRight,
+                      alignment: AlignmentDirectional.topStart,
                       child: Container(
                         decoration: BoxDecoration(
                             borderRadius: Corners.smBorder,
@@ -88,7 +90,7 @@ class StatusNoteCard extends StatelessWidget {
                             vertical: 2,
                           ),
                           child: Text(
-                            orderStatus.deliveryStatus.ifEmpty('N/A'),
+                            orderStatus.deliveryStatus.ifEmpty('—').trWord,
                             style: context.textTheme.bodyMedium!.copyWith(
                               color: context.colors.onPrimary,
                             ),
@@ -98,14 +100,14 @@ class StatusNoteCard extends StatelessWidget {
                     ),
                     const Gap(Insets.med),
                     Text(
-                      '${TR.current.delivery_note}: ${orderStatus.deliveryNote.ifEmpty('N/A')}',
+                      '${TR.current.delivery_note}: ${orderStatus.deliveryNote.ifEmpty('—')}',
                       style: context.textTheme.bodyMedium,
                     ),
                     const Gap(Insets.sm),
                     Text(
                       orderStatus.createdAt,
                       style: context.textTheme.bodyMedium!.copyWith(
-                        color: context.colors.onSurface.withOpacity(.7),
+                        color: context.colors.onSurface.withValues(alpha: .7),
                       ),
                     ),
                   ],

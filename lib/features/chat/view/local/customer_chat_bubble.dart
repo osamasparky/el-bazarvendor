@@ -146,7 +146,7 @@ class _ChatFiles extends HookConsumerWidget {
                         TextSpan(
                           children: [
                             TextSpan(
-                              text: 'File ${index + 1}',
+                              text: '${TR.current.file_label} ${index + 1}',
                               style: context.textTheme.bodyLarge!.copyWith(
                                 fontWeight: FontWeight.bold,
                               ),

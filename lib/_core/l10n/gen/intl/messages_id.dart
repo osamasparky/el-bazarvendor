@@ -20,15 +20,15 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'id';
 
-  static String m0(data) => "Label bidang ${data}";
+  static String m5(data) => "Label bidang ${data}";
 
-  static String m1(data) => "Nama bidang ${data}";
+  static String m6(data) => "Nama bidang ${data}";
 
-  static String m2(data) => "Jenis bidang ${data}";
+  static String m7(data) => "Jenis bidang ${data}";
 
-  static String m3(data) => "Opsi Bidang ${data}";
+  static String m8(data) => "Opsi Bidang ${data}";
 
-  static String m4(data) => "Bidang yang diperlukan ${data}";
+  static String m14(data) => "Bidang yang diperlukan ${data}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -245,10 +245,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "exit": MessageLookupByLibrary.simpleMessage("KELUAR"),
     "expire_date": MessageLookupByLibrary.simpleMessage("Tanggal kedaluwarsa"),
     "feature_image": MessageLookupByLibrary.simpleMessage("Fitur Gambar"),
-    "fieldLabel": m0,
-    "fieldName": m1,
-    "fieldType": m2,
-    "field_options": m3,
+    "fieldLabel": m5,
+    "fieldName": m6,
+    "fieldType": m7,
+    "field_options": m8,
     "finalAmount": MessageLookupByLibrary.simpleMessage("Jumlah akhir"),
     "forgot_password": MessageLookupByLibrary.simpleMessage("Lupa kata sandi"),
     "gallery_image": MessageLookupByLibrary.simpleMessage("Gambar galeri"),
@@ -406,7 +406,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Ada yang salah saat meminta penarikan",
     ),
     "required": MessageLookupByLibrary.simpleMessage("Diperlukan"),
-    "requiredField": m4,
+    "requiredField": m14,
     "reset_password": MessageLookupByLibrary.simpleMessage(
       "Setel ulang kata sandi",
     ),

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lottie/lottie.dart';
 import 'package:zeina_seller/features/settings/controller/auth_config_ctrl.dart';
+import 'package:zeina_seller/features/seller_info/controller/seller_info_ctrl.dart';
 import 'package:zeina_seller/main.export.dart';
 import 'package:zeina_seller/routes/go_route_config.dart';
 import 'package:zeina_seller/routes/go_route_name.dart';
@@ -84,15 +85,50 @@ class ProductAddSheet extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final canAddProduct = ref.watch(
-      localAuthConfigProvider
-          .select((v) => (v?.subscription?.totalProduct ?? 0) > 0),
-    );
-    return SizedBox(
-      height: context.height * 0.4,
+    final config = ref.watch(authConfigCtrlProvider);
+    final seller = ref.watch(sellerCtrlProvider);
+    final tr = TR.of(context);
+
+    // Ask the server each time: the copy saved on the phone can be older than
+    // an approval or a new plan.
+    useEffect(() {
+      Future.microtask(() => ref.invalidate(authConfigCtrlProvider));
+      return null;
+    }, const []);
+
+    final error = config.error ?? seller.error;
+    if (config.isLoading || seller.isLoading) {
+      return const SizedBox(height: 220, child: Loader());
+    }
+    if (error != null) {
+      return SizedBox(
+        height: context.height * 0.45,
+        child: ErrorView(
+          error,
+          null,
+          onReload: () {
+            ref.invalidate(sellerCtrlProvider);
+            ref.invalidate(authConfigCtrlProvider);
+          },
+        ),
+      );
+    }
+
+    final auth = config.requireValue;
+    final left = auth.subscription?.totalProduct ?? 0;
+    final blocked = !seller.requireValue.shop.isShopActive
+        ? tr.shop_waiting_approval
+        : !auth.runningSubscription
+            ? tr.do_not_have_any_subscription
+            : left < 1
+                ? tr.no_products_left
+                : null;
+
+    return SafeArea(
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          if (canAddProduct)
+          if (blocked == null)
             SvgPicture.asset(
               AssetsConst.productAdd,
               height: 80,
@@ -104,30 +140,24 @@ class ProductAddSheet extends HookConsumerWidget {
           else
             Lottie.asset(AssetsConst.warning, height: 80),
           const Gap(Insets.lg),
-          if (canAddProduct)
-            Text(
-              TR.of(context).add_product_title,
-              style: context.textTheme.bodyLarge,
-              textAlign: TextAlign.center,
-            )
-          else
-            Text(
-              TR.of(context).do_not_have_any_subscription,
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Text(
+              blocked ?? tr.add_product_title,
               style: context.textTheme.bodyLarge,
               textAlign: TextAlign.center,
             ),
+          ),
           const Gap(Insets.lg),
-          if (!canAddProduct)
+          if (blocked != null)
             SubmitButton(
-              height: 40,
+              height: 45,
               padding: Insets.padAll,
-              onPressed: (l) async {
+              onPressed: (l) {
                 context.nPop();
-                RouteNames.planUpdate.goNamed(context);
+                RouteNames.subscription.pushNamed(Get.context!);
               },
-              child: Text(
-                TR.of(context).subscribe_now,
-              ),
+              child: Text(tr.available_plans),
             )
           else
             Padding(
@@ -197,7 +227,8 @@ class ProductAddSheet extends HookConsumerWidget {
                   ),
                 ],
               ),
-            )
+            ),
+          const Gap(Insets.xl),
         ],
       ),
     );

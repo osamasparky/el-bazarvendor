@@ -156,7 +156,7 @@ class WithdrawNowView extends HookConsumerWidget {
                             else
                               DecoratedContainer(
                                 color: context.colors.errorContainer
-                                    .withOpacity(.05),
+                                    .withValues(alpha: .05),
                                 padding: Insets.padAll,
                                 borderRadius: Corners.med,
                                 alignment: Alignment.center,
@@ -187,6 +187,11 @@ class WithdrawNowView extends HookConsumerWidget {
                               style: context.textTheme.titleLarge,
                             ),
                             const Gap(Insets.lg),
+                            if (methods.isEmpty)
+                              Text(
+                                TR.current.no_withdraw_method,
+                                style: context.textTheme.bodyLarge,
+                              ),
                             MasonryGridView.builder(
                               shrinkWrap: true,
                               physics: const NeverScrollableScrollPhysics(),

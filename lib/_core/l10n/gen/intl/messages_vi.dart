@@ -20,15 +20,15 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'vi';
 
-  static String m0(data) => "Nhãn trường ${data}";
+  static String m5(data) => "Nhãn trường ${data}";
 
-  static String m1(data) => "Tên trường ${data}";
+  static String m6(data) => "Tên trường ${data}";
 
-  static String m2(data) => "Loại trường ${data}";
+  static String m7(data) => "Loại trường ${data}";
 
-  static String m3(data) => "Tùy chọn trường ${data}";
+  static String m8(data) => "Tùy chọn trường ${data}";
 
-  static String m4(data) => "Trường bắt buộc ${data}";
+  static String m14(data) => "Trường bắt buộc ${data}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -255,10 +255,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "exit": MessageLookupByLibrary.simpleMessage("Ra"),
     "expire_date": MessageLookupByLibrary.simpleMessage("Ngày hết hạn"),
     "feature_image": MessageLookupByLibrary.simpleMessage("Hình ảnh tính năng"),
-    "fieldLabel": m0,
-    "fieldName": m1,
-    "fieldType": m2,
-    "field_options": m3,
+    "fieldLabel": m5,
+    "fieldName": m6,
+    "fieldType": m7,
+    "field_options": m8,
     "finalAmount": MessageLookupByLibrary.simpleMessage("Số tiền cuối cùng"),
     "forgot_password": MessageLookupByLibrary.simpleMessage("Quên mật khẩu"),
     "gallery_image": MessageLookupByLibrary.simpleMessage("Hình ảnh thư viện"),
@@ -432,7 +432,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Có gì đó không ổn trong khi yêu cầu rút tiền",
     ),
     "required": MessageLookupByLibrary.simpleMessage("Yêu cầu"),
-    "requiredField": m4,
+    "requiredField": m14,
     "reset_password": MessageLookupByLibrary.simpleMessage("Đặt lại mật khẩu"),
     "restore": MessageLookupByLibrary.simpleMessage("Khôi phục"),
     "restore_this_product": MessageLookupByLibrary.simpleMessage(

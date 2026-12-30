@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:zeina_seller/features/chat/view/local/empty_messages.dart';
 import 'package:zeina_seller/features/kyc/controller/kyc_ctrl.dart';
 import 'package:zeina_seller/features/kyc/view/kyc_view.dart';
 import 'package:zeina_seller/main.export.dart';
@@ -21,6 +22,13 @@ class KYCLogsView extends ConsumerWidget {
           loading: Loader.list,
           error: ErrorView.new,
           data: (logs) {
+            if (logs.isEmpty) {
+              return EmptyMessages(
+                icon: Icons.verified_user_outlined,
+                title: TR.current.no_kyc_logs,
+                body: TR.current.no_kyc_logs_body,
+              );
+            }
             return ListView.separated(
               itemCount: logs.length,
               padding: Insets.padAll,
@@ -39,7 +47,7 @@ class KYCLogsView extends ConsumerWidget {
                       padding: Insets.padSym(3, 8),
                       borderRadius: Corners.med,
                       child: Text(
-                        log.statusConfig.$1,
+                        log.statusConfig.$1.trWord,
                         style: context.textTheme.titleMedium
                             ?.textColor(log.statusConfig.$2),
                       ),

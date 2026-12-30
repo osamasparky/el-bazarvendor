@@ -146,7 +146,7 @@ class CustomerChatView extends HookConsumerWidget {
                         child: Padding(
                           padding: const EdgeInsets.symmetric(vertical: 10.0),
                           child: Text(
-                            value.formatDate('dd:MM:yyyy'),
+                            value.formatDate('dd/MM/yyyy'),
                             style: context.textTheme.labelMedium!.copyWith(
                               color: context.colors.onSurface.withOpacity(.5),
                             ),

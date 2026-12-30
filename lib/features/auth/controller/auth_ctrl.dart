@@ -1,5 +1,6 @@
 import 'package:zeina_seller/main.export.dart';
 
+import '../../settings/controller/auth_config_ctrl.dart';
 import '../repository/auth_repo.dart';
 
 final authCtrlProvider =
@@ -10,26 +11,38 @@ class AuthCtrlNotifier extends Notifier<bool> {
 
   Future<void> login(String name, String pass) async {
     final data = await _repo.loginUser(name, pass);
-    data.fold(
-      (l) => Toaster.showError(l),
-      (r) {
-        _repo.saveToken(r.data);
+    await data.fold(
+      (l) async => Toaster.showError(l),
+      (r) async {
+        await _repo.saveToken(r.data);
+        _loadSellerData();
         Toaster.showSuccess(TR.current.login_success);
+        // Only when it worked: this rebuilds the pages and would empty the form.
+        ref.invalidateSelf();
       },
     );
-    ref.invalidateSelf();
   }
 
   Future<void> register(QMap formData) async {
     final data = await _repo.registerUser(formData);
-    data.fold(
-      (l) => Toaster.showError(l),
-      (r) {
-        _repo.saveToken(r.data);
+    await data.fold(
+      (l) async => Toaster.showError(l),
+      (r) async {
+        await _repo.saveToken(r.data);
+        _loadSellerData();
         Toaster.showSuccess(TR.current.register_success);
+        // Only when it worked: this rebuilds the pages and would empty the form.
+        ref.invalidateSelf();
       },
     );
-    ref.invalidateSelf();
+  }
+
+  /// The plan, categories and shipping options of the seller who just signed
+  /// in. Without this the app kept an empty plan until its next start and said
+  /// there was no subscription.
+  void _loadSellerData() {
+    ref.invalidate(authConfigCtrlProvider);
+    ref.read(authConfigCtrlProvider);
   }
 
   Future<void> updatePassword(QMap formData) async {
@@ -94,6 +107,7 @@ class AuthCtrlNotifier extends Notifier<bool> {
     } else {
       await _repo.deleteToken();
     }
+    ref.invalidate(localAuthConfigProvider);
     ref.invalidateSelf();
   }
 
@@ -112,6 +126,7 @@ class AuthCtrlNotifier extends Notifier<bool> {
     );
     if (ok) {
       await _repo.deleteToken();
+      ref.invalidate(localAuthConfigProvider);
       ref.invalidateSelf();
     }
     return ok;

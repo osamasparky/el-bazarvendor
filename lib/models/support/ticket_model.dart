@@ -16,7 +16,7 @@ class SupportTicket {
     return SupportTicket(
       ticketNumber: map['ticket_number'] ?? '',
       subject: map['subject'] ?? '',
-      createdAt: map['created_at'] ?? '',
+      createdAt: map['human_readable_time'] ?? map['created_at'] ?? '',
       priority: TicketPriority.fromValue(map.parseInt('priority')),
       status: TicketStatus.fromValue(map['status'] ?? 0),
     );
@@ -70,7 +70,7 @@ enum TicketPriority {
   factory TicketPriority.fromValue(int value) =>
       switch (value) { 1 => low, 2 => medium, 3 => high, _ => low };
 
-  String get title => name.titleCaseSingle;
+  String get title => name.trWord;
 
   Color get color {
     return switch (this) {
@@ -98,7 +98,9 @@ enum TicketStatus {
     };
   }
 
-  String get title => name.titleCaseSingle;
+  String get title => this == running
+      ? TR.current.server_word_open
+      : name.trWord;
 
   Color get color {
     return switch (this) {
@@ -157,7 +159,7 @@ class TicketFile {
       uid: map['uid'] ?? '',
       supportMessageId: map.parseInt('support_message_id'),
       fileName: map['file'] ?? '',
-      createdAt: map['created_at'] ?? '',
+      createdAt: map['human_readable_time'] ?? map['created_at'] ?? '',
       updatedAt: map['updated_at'] ?? '',
     );
   }

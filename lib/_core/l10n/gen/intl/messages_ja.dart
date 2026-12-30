@@ -20,15 +20,15 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'ja';
 
-  static String m0(data) => "フィールドラベル${data}";
+  static String m5(data) => "フィールドラベル${data}";
 
-  static String m1(data) => "フィールド名${data}";
+  static String m6(data) => "フィールド名${data}";
 
-  static String m2(data) => "フィールドタイプ${data}";
+  static String m7(data) => "フィールドタイプ${data}";
 
-  static String m3(data) => "フィールドオプション${data}";
+  static String m8(data) => "フィールドオプション${data}";
 
-  static String m4(data) => "必須フィールド${data}";
+  static String m14(data) => "必須フィールド${data}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -181,10 +181,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "exit": MessageLookupByLibrary.simpleMessage("出口"),
     "expire_date": MessageLookupByLibrary.simpleMessage("期限切れ"),
     "feature_image": MessageLookupByLibrary.simpleMessage("機能画像"),
-    "fieldLabel": m0,
-    "fieldName": m1,
-    "fieldType": m2,
-    "field_options": m3,
+    "fieldLabel": m5,
+    "fieldName": m6,
+    "fieldType": m7,
+    "field_options": m8,
     "finalAmount": MessageLookupByLibrary.simpleMessage("最終金額"),
     "forgot_password": MessageLookupByLibrary.simpleMessage("パスワードをお忘れですか"),
     "gallery_image": MessageLookupByLibrary.simpleMessage("ギャラリー画像"),
@@ -302,7 +302,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "撤退を要求している間、何かがうまくいかなかった",
     ),
     "required": MessageLookupByLibrary.simpleMessage("必須"),
-    "requiredField": m4,
+    "requiredField": m14,
     "reset_password": MessageLookupByLibrary.simpleMessage("パスワードをリセットします"),
     "restore": MessageLookupByLibrary.simpleMessage("復元する"),
     "restore_this_product": MessageLookupByLibrary.simpleMessage(

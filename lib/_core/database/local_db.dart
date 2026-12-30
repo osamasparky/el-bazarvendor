@@ -17,6 +17,18 @@ class LocalDB extends LocalStorageBase implements Database {
     throw _noImplementationNeeded;
   }
 
+  /// Saved data that no longer reads is dropped and loaded again from the
+  /// server. It used to throw, which left a blank page wherever it was needed.
+  T? _readSaved<T>(String key, T Function() read) {
+    try {
+      return read();
+    } catch (e, s) {
+      Logger.ex(e, s, 'Saved $key is not readable');
+      delete(key);
+      return null;
+    }
+  }
+
   @override
   AuthConfig? authConfig([AuthConfig? settings]) {
     const key = DBKeys.authConfig;
@@ -27,7 +39,7 @@ class LocalDB extends LocalStorageBase implements Database {
     final config = getMap(key);
     if (config == null) return null;
 
-    return AuthConfig.fromMap(config);
+    return _readSaved(key, () => AuthConfig.fromMap(config));
   }
 
   @override
@@ -41,7 +53,7 @@ class LocalDB extends LocalStorageBase implements Database {
 
     if (config == null) return null;
 
-    return AppSettings.fromMap(config);
+    return _readSaved(key, () => AppSettings.fromMap(config));
   }
 
   @override
@@ -55,7 +67,7 @@ class LocalDB extends LocalStorageBase implements Database {
 
     if (dashData == null) return null;
 
-    return Dashboard.fromMap(dashData);
+    return _readSaved(key, () => Dashboard.fromMap(dashData));
   }
 
   @override

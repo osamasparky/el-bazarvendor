@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
+import 'package:dio/io.dart';
 import 'package:zeina_seller/features/region/repository/region_repo.dart';
 import 'package:zeina_seller/main.export.dart';
 import 'package:zeina_seller/routes/routes.dart';
@@ -7,12 +10,19 @@ export 'package:dio/dio.dart' show DioException;
 
 class DioClient {
   DioClient({this.useEvent = true}) {
-    _dio = Dio(_options);
+    _dio = Dio(_options)..httpClientAdapter = _adapter;
 
     _dio.interceptors.add(_interceptorsWrapper());
 
     _dio.interceptors.add(Logger.dioLogger());
   }
+
+  /// One adapter for the whole app. Each caller makes its own [DioClient], and
+  /// a new adapter each time meant a new secure connection for every request.
+  static final _adapter = IOHttpClientAdapter(
+    createHttpClient: () =>
+        HttpClient()..idleTimeout = const Duration(seconds: 30),
+  );
 
   final bool useEvent;
 
@@ -148,9 +158,17 @@ class DioClient {
           final response = error.response;
           final data = response?.data ?? {};
 
-          if (data.isNotEmpty && response != null) {
-            final isUnAuth = data['is_seller_authenticate'] == false ||
-                '${data['message']}'.toLowerCase().contains('unauthenticated');
+          // A server fault can answer with a web page instead of data.
+          if (data is Map && data.isNotEmpty && response != null) {
+            // Only a signed-in seller can be signed out. A refused login or
+            // sign-up also says "not authenticated" and must stay on its page.
+            final wasSignedIn =
+                (_ls.getString(PrefKeys.accessToken) ?? '').isNotEmpty;
+            final isUnAuth = wasSignedIn &&
+                (data['is_seller_authenticate'] == false ||
+                    '${data['message']}'
+                        .toLowerCase()
+                        .contains('unauthenticated'));
 
             if (isUnAuth) {
               if (Get.context != null) {
@@ -161,7 +179,7 @@ class DioClient {
               }
             }
             if (data['is_seller_authenticate'] != false && useEvent) {
-              _eventStreamer.addEvent(Event('server_status', payload: data));
+              _eventStreamer.addEvent(Event('server_status', payload: {...data}));
             }
           }
 

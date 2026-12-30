@@ -11,6 +11,8 @@ import 'package:zeina_seller/main.export.dart';
 import 'package:zeina_seller/routes/go_route_config.dart';
 import 'package:zeina_seller/routes/go_route_name.dart';
 
+import 'package:timeago/timeago.dart' as timeago;
+
 import 'features/settings/controller/settings_ctrl.dart';
 
 Future<void> _initFirebase() async {
@@ -21,14 +23,16 @@ Future<void> _initFirebase() async {
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  timeago.setLocaleMessages('ar', timeago.ArMessages());
+
   await PaymentBrowser.setupBrowser();
 
   await configureDependencies();
 
   FileDownloader().configureNotification(
-    running: const TaskNotification('Downloading', 'file: {filename}'),
-    complete: const TaskNotification('Download finished', 'file: {filename}'),
-    error: const TaskNotification('Download error', 'file: {filename}'),
+    running: const TaskNotification('بينزّل', '{filename}'),
+    complete: const TaskNotification('نزل خلاص', '{filename}'),
+    error: const TaskNotification('التنزيل ما كملش', '{filename}'),
     progressBar: true,
     tapOpensFile: true,
   );

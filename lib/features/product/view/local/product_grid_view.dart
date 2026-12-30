@@ -2,6 +2,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:zeina_seller/features/product/controller/list_ctrls.dart';
 import 'package:zeina_seller/main.export.dart';
 
+/// Title of a product list tab, from the status it asks the server for.
+String productTabTitle(String status) => switch (status) {
+      'trashed' => TR.current.trashed_product,
+      'refuse' => TR.current.refuse_product,
+      'approved' => TR.current.approved_product,
+      'new' => TR.current.new_product,
+      _ => TR.current.all_product,
+    };
+
 class ProductGridView extends HookConsumerWidget {
   const ProductGridView({
     super.key,

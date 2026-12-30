@@ -52,7 +52,7 @@ class ProductStatusUpdateSheet extends HookConsumerWidget {
             itemBuilder: (c, i) {
               return DropdownMenuItem(
                 value: i == 0 ? true : false,
-                child: Text(i == 0 ? 'Published' : 'Inactive'),
+                child: Text(i == 0 ? TR.current.server_word_published : TR.current.inactive),
               );
             },
           ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:html_editor_enhanced_plus/html_editor.dart';
 
 /// Fallback HtmlEditor class (should never be called)

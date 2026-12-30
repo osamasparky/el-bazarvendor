@@ -206,7 +206,7 @@ class VerifyKYCView extends HookConsumerWidget {
                       if (!context.mounted || kyc == null) return;
                       context.nPush(KYCView(kyc));
                     },
-                    child: Text(TR.of(context).submit),
+                    child: Text(TR.of(context).send_label),
                   ),
                 ],
               ),

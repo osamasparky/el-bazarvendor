@@ -49,8 +49,8 @@ class CampaignCard extends StatelessWidget {
                     const EdgeInsets.symmetric(horizontal: 10.0, vertical: 5),
                 child: Text(
                   campaign.discountType == 'percentage'
-                      ? 'Upto ${campaign.discount.toString()}%'
-                      : 'Get a flat ${campaign.discount.formate()} Discount',
+                      ? TR.current.campaign_upto(campaign.discount)
+                      : TR.current.campaign_flat(campaign.discount.formate()),
                   style: context.textTheme.bodyLarge!.copyWith(
                     fontWeight: FontWeight.bold,
                   ),

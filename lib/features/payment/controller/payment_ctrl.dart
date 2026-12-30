@@ -38,7 +38,7 @@ class PaymentCtrl extends Notifier<DepositLog?> {
       'MERCADO101' => _payWithMercado(context),
       'AAMARPAY107' => _payWithAamarPay(context),
       'ESEWA107' => _payWithEsewa(context),
-      _ => Future(() => 'Unsupported Payment Method'),
+      _ => Future(() => TR.current.payment_method_unsupported),
     };
 
     if (res != null) Toaster.showInfo(res);
@@ -73,7 +73,7 @@ class PaymentCtrl extends Notifier<DepositLog?> {
     // await ref
     //     .read(razorPayPaymentCtrlProvider((state!)))
     //     .initializePayment(context);
-    return 'RazorPay is not available';
+    return TR.current.payment_method_unsupported;
   }
 
   Future<String?> _payWithInstaMojo(BuildContext context) async {

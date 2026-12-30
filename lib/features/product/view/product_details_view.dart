@@ -61,7 +61,7 @@ class ProductDetailsView extends HookConsumerWidget {
       ),
       body: productDetails.when(
         loading: Loader.new,
-        error: ErrorView.new,
+        error: (e, s) => ErrorView(e, s, invalidate: productDetailsCtrlProvider(id)),
         data: (product) => RefreshIndicator(
           onRefresh: () async => productCtrl().reload(),
           child: SingleChildScrollView(
@@ -78,9 +78,9 @@ class ProductDetailsView extends HookConsumerWidget {
                       viewportFraction: 1,
                       initialPage: 0,
                       height: 250,
-                      autoPlay: true,
+                      autoPlay: false,
                     ),
-                    itemCount: product.featuredImage.length,
+                    itemCount: 1,
                     itemBuilder: (context, index, realIndex) {
                       return ClipRRect(
                         borderRadius: Corners.smBorder,
@@ -99,17 +99,19 @@ class ProductDetailsView extends HookConsumerWidget {
                   if (product.isPhysical) ...[
                     const Gap(Insets.sm),
                     Text(
-                      '${TR.current.price}: ${product.price}',
+                      '${TR.current.price}: ${product.price.formate()}',
                       style: context.textTheme.titleMedium?.copyWith(
                         color: context.colors.primary,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    const Gap(Insets.sm),
-                    Text(
-                      '${TR.current.discount_price}: ${product.discount} (${product.discountPercentage}%)',
-                      style: context.textTheme.bodyLarge,
-                    ),
+                    if (product.discountPercentage > 0) ...[
+                      const Gap(Insets.sm),
+                      Text(
+                        '${TR.current.discount_price}: ${product.discount.formate()} (${product.discountPercentage}%)',
+                        style: context.textTheme.bodyLarge,
+                      ),
+                    ],
                   ],
                   const Gap(Insets.sm),
                   if (product.tax.isNotEmpty)
@@ -316,7 +318,7 @@ class ProductDetailsView extends HookConsumerWidget {
                                           Text(tr.fieldName(': ${e.name}')),
                                           Text(
                                             tr.fieldLabel(
-                                              ': ${e.type.name.titleCaseSingle}',
+                                              ': ${e.type.name.trWord}',
                                             ),
                                           ),
                                           Text(

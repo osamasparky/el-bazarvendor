@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:collection/collection.dart';
 import 'package:zeina_seller/features/product/controller/list_ctrls.dart';
+import 'package:zeina_seller/features/dashboard/controller/dash_ctrl.dart';
 import 'package:zeina_seller/main.export.dart';
 
 import '../repository/product_repo.dart';
@@ -32,6 +33,7 @@ class ProductDetailsCtrlNotifierNotifier
     );
     ref.invalidate(physicalProductCtrlProvider);
     ref.invalidate(digitalProductCtrlProvider);
+    ref.invalidate(dashBoardCtrlProvider);
   }
 
   Future<void> delete() async {
@@ -42,6 +44,7 @@ class ProductDetailsCtrlNotifierNotifier
     );
     ref.invalidate(physicalProductCtrlProvider);
     ref.invalidate(digitalProductCtrlProvider);
+    ref.invalidate(dashBoardCtrlProvider);
   }
 
   Future<void> restore() async {
@@ -52,6 +55,7 @@ class ProductDetailsCtrlNotifierNotifier
     );
     ref.invalidate(physicalProductCtrlProvider);
     ref.invalidate(digitalProductCtrlProvider);
+    ref.invalidate(dashBoardCtrlProvider);
   }
 
   Future<void> deletePermanently() async {
@@ -62,6 +66,7 @@ class ProductDetailsCtrlNotifierNotifier
     );
     ref.invalidate(physicalProductCtrlProvider);
     ref.invalidate(digitalProductCtrlProvider);
+    ref.invalidate(dashBoardCtrlProvider);
   }
 
   Future<void> attributeStore(QMap formData) async {

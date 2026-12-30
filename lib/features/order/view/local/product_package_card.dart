@@ -58,7 +58,7 @@ class ProductPackageCard extends StatelessWidget {
                         color: context.colors.onSurface.withOpacity(0.07),
                       ),
                       child: Text(
-                        product.attribute,
+                        product.attribute.trWord,
                       ),
                     ),
                     Text.rich(
@@ -81,7 +81,7 @@ class ProductPackageCard extends StatelessWidget {
                             ),
                           ),
                           TextSpan(
-                            text: 'Total : ${product.total.formate()}',
+                            text: '${TR.current.total}: ${product.total.formate()}',
                             style: context.textTheme.bodyLarge?.copyWith(
                               fontWeight: FontWeight.bold,
                             ),
@@ -98,13 +98,16 @@ class ProductPackageCard extends StatelessWidget {
             ],
           ),
         ),
-        Positioned(
-          right: 10,
+        PositionedDirectional(
+          end: 10,
           top: 10,
           child: Text(
-            orderInfo.deliveryStatus,
+            orderInfo.deliveryStatus.trWord,
             style: context.textTheme.bodyLarge!.copyWith(
-              color: context.colors.errorContainer,
+              color: orderInfo.deliveryStatus.trWord ==
+                      TR.current.server_word_cancelled
+                  ? context.colors.error
+                  : context.colors.errorContainer,
             ),
           ),
         )

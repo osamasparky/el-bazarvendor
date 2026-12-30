@@ -23,7 +23,6 @@ import 'package:zeina_seller/features/profile/view/profile_view.dart';
 import 'package:zeina_seller/features/region/view/currency_view.dart';
 import 'package:zeina_seller/features/seller_info/view/seller_profile_view.dart';
 import 'package:zeina_seller/features/settings/controller/settings_ctrl.dart';
-import 'package:zeina_seller/features/subscription/view/plan_update_view.dart';
 import 'package:zeina_seller/features/subscription/view/subscription_view.dart';
 import 'package:zeina_seller/features/support_ticket/view/ticket_list.dart';
 import 'package:zeina_seller/features/support_ticket/view/ticket_view.dart';
@@ -41,7 +40,6 @@ import '../features/chat/view/messages_tab_view.dart';
 import '../features/kyc/view/kyc_view.dart';
 import '../features/password_reset/view/otp_alert.dart';
 import '../features/product/view/product_details_view.dart';
-import '../features/region/view/language_view.dart';
 import '../features/seller_info/view/store_info_update_view.dart';
 import '../features/support_ticket/view/create_ticket.dart';
 
@@ -253,8 +251,8 @@ final routeListProvider = Provider.family
                 }
                 return NoTransitionPage(
                   key: state.pageKey,
-                  child: const ErrorRoutePage(
-                    error: 'Invalid Data',
+                  child: ErrorRoutePage(
+                    error: TR.current.invalid_data,
                   ),
                 );
               },
@@ -371,7 +369,7 @@ final routeListProvider = Provider.family
                 }
                 return NoTransitionPage(
                   key: state.pageKey,
-                  child: const ErrorRoutePage(error: 'Invalid data'),
+                  child: ErrorRoutePage(error: TR.current.invalid_data),
                 );
               },
             ),
@@ -389,7 +387,7 @@ final routeListProvider = Provider.family
                 }
                 return NoTransitionPage(
                   key: state.pageKey,
-                  child: const ErrorRoutePage(error: 'Invalid data'),
+                  child: ErrorRoutePage(error: TR.current.invalid_data),
                 );
               },
             ),
@@ -409,7 +407,7 @@ final routeListProvider = Provider.family
               path: RouteNames.customerChats.path,
               name: RouteNames.customerChats.name,
               pageBuilder: (context, state) => const NoTransitionPage(
-                child: CustomerChatListView(),
+                child: CustomerChatListView(showAppBar: true),
               ),
               routes: [
                 GoRoute(
@@ -484,31 +482,13 @@ final routeListProvider = Provider.family
                 name: RouteNames.subscription.name,
                 pageBuilder: (context, state) => const NoTransitionPage(
                       child: SubscriptionView(),
-                    ),
-                routes: [
-                  GoRoute(
-                    parentNavigatorKey: rootKey,
-                    path: RouteNames.planUpdate.path,
-                    name: RouteNames.planUpdate.name,
-                    pageBuilder: (context, state) => const NoTransitionPage(
-                      child: PlanUpdateView(),
-                    ),
-                  ),
-                ]),
+                    )),
             GoRoute(
               parentNavigatorKey: rootKey,
               path: RouteNames.storeInformation.path,
               name: RouteNames.storeInformation.name,
               pageBuilder: (context, state) => const NoTransitionPage(
                 child: StoreInfoUpdateView(),
-              ),
-            ),
-            GoRoute(
-              parentNavigatorKey: rootKey,
-              path: RouteNames.language.path,
-              name: RouteNames.language.name,
-              pageBuilder: (context, state) => const NoTransitionPage(
-                child: LanguageView(),
               ),
             ),
             GoRoute(

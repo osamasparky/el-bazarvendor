@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart' show DateFormat;
 import 'package:material_ui/material_ui.dart';
 import 'package:zeina_seller/main.export.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
@@ -13,6 +14,12 @@ class ChartSampleData {
   final double secondSeriesYValue;
 }
 
+/// The server sends English month names.
+String _monthName(String name) {
+  final month = DateFormat.MMMM('en').tryParse(name);
+  return month == null ? name : DateFormat.MMMM('ar_EG').format(month);
+}
+
 class LineChartDesign extends HookConsumerWidget {
   const LineChartDesign({
     super.key,
@@ -25,7 +32,7 @@ class LineChartDesign extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final List<ChartSampleData> chartData = data.entries.map((entry) {
       return ChartSampleData(
-        x: entry.key,
+        x: _monthName(entry.key),
         y: entry.value.total.toDouble(),
         secondSeriesYValue: entry.value.digital.toDouble(),
       );

@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:zeina_seller/_core/_core.dart';
 
 /// Default scroll physics for scrollable widgets
 const AlwaysScrollableScrollPhysics kDefaultScrollPhysics =
@@ -12,7 +13,7 @@ class AppDefaults {
 }
 
 String kErrorMessage([String errorOn = '']) =>
-    'Something went wrong ${kDebugMode ? '[$errorOn]' : ''}';
+    '${TR.current.something_went_wrong_msg}${kDebugMode ? ' [$errorOn]' : ''}';
 
 class AppLayout {
   const AppLayout._();

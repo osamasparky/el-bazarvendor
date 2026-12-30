@@ -34,7 +34,7 @@ class KYCLog {
         2 => ('REQUESTED', Colors.blue),
         3 => ('HOLD', Colors.orange),
         4 => ('REJECTED', Colors.red),
-        _ => ('N/A', Colors.red),
+        _ => ('—', Colors.red),
       };
   Map<String, dynamic> toMap() {
     return {

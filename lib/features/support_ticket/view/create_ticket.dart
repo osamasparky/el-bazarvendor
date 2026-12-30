@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:zeina_seller/features/settings/controller/settings_ctrl.dart';
+import 'package:go_router/go_router.dart';
 import 'package:zeina_seller/main.export.dart';
 
 import '../../../routes/go_route_name.dart';
@@ -93,7 +94,7 @@ class CreateTicketView extends HookConsumerWidget {
                                     final pri = priority[index];
                                     return DropdownMenuItem(
                                       value: pri.value.toString(),
-                                      child: Text(pri.key),
+                                      child: Text(pri.key.trWord),
                                     );
                                   },
                                   validators: [
@@ -192,11 +193,16 @@ class CreateTicketView extends HookConsumerWidget {
                   final state = formKey.currentState!;
                   if (!state.saveAndValidate()) return;
                   createTicket().setTicketInfo(state.value);
+                  isLoading.value = true;
                   final id = await createTicket().createTicket();
-                  state.reset();
-                  if (id != null && context.mounted) {
-                    RouteNames.ticket.goNamed(context, pathParams: {'id': id});
-                  }
+                  isLoading.value = false;
+                  // Keep what was typed when it could not be sent.
+                  if (id == null || !context.mounted) return;
+                  // Replaces the form, so Back doesn't return to it.
+                  context.pushReplacementNamed(
+                    RouteNames.ticket.name,
+                    pathParameters: {'id': id},
+                  );
                 },
                 child: Text(TR.of(context).create_ticket),
               ),

@@ -108,7 +108,8 @@ class DigitalStoreState {
       'type': customerData?.map((e) => e.type.name).toList(),
       'data_label': customerData?.map((e) => e.label).toList(),
       'status': isPublished == true ? 1 : 2,
-      'slug': slug,
+      // Made from the name once; an existing link never changes.
+      'slug': slug.isNullOrEmpty() ? (name ?? '').toSlug : slug,
       'point': point,
     }.removeNullAndEmpty();
   }

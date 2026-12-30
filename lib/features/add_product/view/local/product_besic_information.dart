@@ -47,23 +47,6 @@ class ProductBasicInformation extends HookConsumerWidget {
           ),
           const Gap(Insets.med),
 
-          //!!
-          Text(
-            TR.current.slug_label,
-            style: context.textTheme.bodyLarge!.bold,
-          ).markAsRequired(),
-          const Gap(Insets.sm),
-
-          FormBuilderTextField(
-            name: 'slug',
-            initialValue: productState.slug,
-            decoration: InputDecoration(
-              hintText: TR.current.slug_label,
-            ),
-            validator: FormBuilderValidators.required(),
-          ),
-
-          const Gap(Insets.med),
           SectorButton(
             title: TR.of(context).add_basic_info,
             onEditSheetWidget: BasicProductInfoSheet(

@@ -4,7 +4,9 @@ import 'dart:io';
 import 'package:zeina_seller/features/settings/controller/settings_ctrl.dart';
 import 'package:zeina_seller/main.export.dart';
 
+import '../../dashboard/controller/dash_ctrl.dart';
 import '../repository/ticket_repository.dart';
+import 'ticket_ctrl.dart';
 
 final ticketMassageCtrlProvider = AutoDisposeAsyncNotifierProviderFamily<
     TicketMassageCtrlNotifier,
@@ -106,8 +108,11 @@ class TicketCreateNotifier extends AutoDisposeNotifier<TicketCreateModel> {
 
     return res.fold((l) {
       Logger.ex(l.message, l.stackTrace);
+      Toaster.showError(l);
       return null;
     }, (r) {
+      ref.invalidate(ticketListCtrlProvider);
+      ref.invalidate(dashBoardCtrlProvider);
       return r.data.ticket.ticketNumber;
     });
   }

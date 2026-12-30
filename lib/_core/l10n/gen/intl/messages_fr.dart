@@ -20,15 +20,15 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'fr';
 
-  static String m0(data) => "Étiquette de champ ${data}";
+  static String m5(data) => "Étiquette de champ ${data}";
 
-  static String m1(data) => "Nom de champ ${data}";
+  static String m6(data) => "Nom de champ ${data}";
 
-  static String m2(data) => "Type de champ ${data}";
+  static String m7(data) => "Type de champ ${data}";
 
-  static String m3(data) => "Options de champ ${data}";
+  static String m8(data) => "Options de champ ${data}";
 
-  static String m4(data) => "Champ requis ${data}";
+  static String m14(data) => "Champ requis ${data}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -267,10 +267,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "feature_image": MessageLookupByLibrary.simpleMessage(
       "Image de caractéristique",
     ),
-    "fieldLabel": m0,
-    "fieldName": m1,
-    "fieldType": m2,
-    "field_options": m3,
+    "fieldLabel": m5,
+    "fieldName": m6,
+    "fieldType": m7,
+    "field_options": m8,
     "finalAmount": MessageLookupByLibrary.simpleMessage("Montant final"),
     "forgot_password": MessageLookupByLibrary.simpleMessage(
       "Mot de passe oublié",
@@ -452,7 +452,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Quelque chose s\'est mal passé en demandant le retrait",
     ),
     "required": MessageLookupByLibrary.simpleMessage("Requis"),
-    "requiredField": m4,
+    "requiredField": m14,
     "reset_password": MessageLookupByLibrary.simpleMessage(
       "Réinitialiser le mot de passe",
     ),

@@ -67,7 +67,7 @@ class TicketListCard extends ConsumerWidget {
                                               color: context.colors.primary),
                                     ),
                                     TextSpan(
-                                      text: ' by ${data.name}',
+                                      text: '  ${data.name}',
                                       style: context.textTheme.bodyMedium!
                                           .copyWith(),
                                     )

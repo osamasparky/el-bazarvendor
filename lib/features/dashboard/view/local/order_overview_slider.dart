@@ -19,7 +19,7 @@ class OrderOverviewSlider extends StatelessWidget {
       items: [
         SliderButton(
           title: TR.of(context).total_order,
-          count: '${overview.placedOrder}',
+          count: '${overview.totalOrder}',
           svgIcon: AssetsConst.totalOrder,
           onTap: () => RouteNames.order.pushNamed(context),
           color: const Color(0xff6a5fff),

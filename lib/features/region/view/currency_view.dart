@@ -55,7 +55,7 @@ class CurrencyView extends HookConsumerWidget {
                         vertical: 15,
                       ),
                       child: Text(
-                        currency?.name ?? 'N/A',
+                        currency?.name ?? '—',
                         style: context.textTheme.titleLarge!.copyWith(
                           color: context.colors.primary,
                         ),

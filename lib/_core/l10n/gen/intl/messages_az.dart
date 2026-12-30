@@ -20,15 +20,15 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'az';
 
-  static String m0(data) => "Sahə etiketi ${data}";
+  static String m5(data) => "Sahə etiketi ${data}";
 
-  static String m1(data) => "Sahə adı ${data}";
+  static String m6(data) => "Sahə adı ${data}";
 
-  static String m2(data) => "Sahə növü ${data}";
+  static String m7(data) => "Sahə növü ${data}";
 
-  static String m3(data) => "Sahə seçimləri ${data}";
+  static String m8(data) => "Sahə seçimləri ${data}";
 
-  static String m4(data) => "Tələb olunan sahə ${data}";
+  static String m14(data) => "Tələb olunan sahə ${data}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -251,10 +251,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "exit": MessageLookupByLibrary.simpleMessage("Çıxmaq"),
     "expire_date": MessageLookupByLibrary.simpleMessage("Sona çatma tarixi"),
     "feature_image": MessageLookupByLibrary.simpleMessage("Xüsusiyyət"),
-    "fieldLabel": m0,
-    "fieldName": m1,
-    "fieldType": m2,
-    "field_options": m3,
+    "fieldLabel": m5,
+    "fieldName": m6,
+    "fieldType": m7,
+    "field_options": m8,
     "finalAmount": MessageLookupByLibrary.simpleMessage("Son məbləğ"),
     "forgot_password": MessageLookupByLibrary.simpleMessage(
       "Şifrəni unutmusunuz",
@@ -424,7 +424,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Geri çəkilmək istəyərkən bir şey səhv oldu",
     ),
     "required": MessageLookupByLibrary.simpleMessage("Tələb olunan"),
-    "requiredField": m4,
+    "requiredField": m14,
     "reset_password": MessageLookupByLibrary.simpleMessage(
       "Şifrəni yenidən qurun",
     ),

@@ -35,6 +35,10 @@ class OrderModel {
     required this.deliveryInfo,
   });
 
+  /// Delivered, cancelled and returned orders can't change any more.
+  bool get isClosed => const ['delivered', 'cancel', 'returned']
+      .contains(deliveryStatus.toLowerCase());
+
   factory OrderModel.fromJson(String source) =>
       OrderModel.fromMap(json.decode(source));
 

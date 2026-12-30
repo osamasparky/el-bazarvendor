@@ -35,7 +35,7 @@ class ListViewWithFooter extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Gap(context.height / 3),
+                Gap(context.height / 8),
                 emptyListWidget ?? const NoItemWidget(),
               ],
             ),

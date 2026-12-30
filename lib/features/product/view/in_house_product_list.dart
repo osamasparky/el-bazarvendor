@@ -24,7 +24,7 @@ class InHouseProductList extends ConsumerWidget {
             contentPadding: const EdgeInsets.symmetric(horizontal: 20),
             tabs: [
               ...status.map(
-                (e) => Tab(text: "${e.titleCaseSingle} Product"),
+                (e) => Tab(text: productTabTitle(e)),
               ),
             ],
           ),

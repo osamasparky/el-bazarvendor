@@ -20,15 +20,37 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
-  static String m0(data) => "Field label${data}";
+  static String m0(value) => "${value} off";
 
-  static String m1(data) => "Field name${data}";
+  static String m1(value) => "Up to ${value}% off";
 
-  static String m2(data) => "Field type${data}";
+  static String m2(plan) => "Renew ${plan}?";
 
-  static String m3(data) => "Field options${data}";
+  static String m3(plan) => "Subscribe to ${plan}?";
 
-  static String m4(data) => "Required field${data}";
+  static String m4(plan) => "Change to ${plan}?";
+
+  static String m5(data) => "Field label${data}";
+
+  static String m6(data) => "Field name${data}";
+
+  static String m7(data) => "Field type${data}";
+
+  static String m8(data) => "Field options${data}";
+
+  static String m9(amount) => "${amount} will be taken from your balance.";
+
+  static String m10(balance) =>
+      "Your balance is ${balance}, not enough for this plan.";
+
+  static String m11(plan) =>
+      "Your request for ${plan} is waiting for approval.";
+
+  static String m12(count) => "Add up to ${count} products";
+
+  static String m13(days) => "Valid for ${days} days";
+
+  static String m14(data) => "Required field${data}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -105,13 +127,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "attributeValue": MessageLookupByLibrary.simpleMessage("Attribute Value"),
     "attributeValues": MessageLookupByLibrary.simpleMessage("Attribute Values"),
     "attribute_name": MessageLookupByLibrary.simpleMessage("Attribute Name"),
+    "attribute_needed": MessageLookupByLibrary.simpleMessage(
+      "Choose at least one attribute",
+    ),
     "attribute_price": MessageLookupByLibrary.simpleMessage("Attribute Price"),
+    "attributes_label": MessageLookupByLibrary.simpleMessage("Attributes"),
     "attributes_required": MessageLookupByLibrary.simpleMessage(
       "Attributes are required",
     ),
+    "available_plans": MessageLookupByLibrary.simpleMessage("Available plans"),
     "balance_label": MessageLookupByLibrary.simpleMessage("Balance"),
     "brand": MessageLookupByLibrary.simpleMessage("Brand"),
     "campaign": MessageLookupByLibrary.simpleMessage("Campaign"),
+    "campaign_flat": m0,
+    "campaign_upto": m1,
     "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
     "cancel_rate": MessageLookupByLibrary.simpleMessage("Cancel Rate"),
     "canceled_order": MessageLookupByLibrary.simpleMessage("Canceled Orders"),
@@ -123,6 +152,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "change_password": MessageLookupByLibrary.simpleMessage("Change Password"),
     "charge": MessageLookupByLibrary.simpleMessage("Charge"),
     "chat": MessageLookupByLibrary.simpleMessage("Chat"),
+    "chat_empty_body": MessageLookupByLibrary.simpleMessage(
+      "When a customer writes to you, it shows up here.",
+    ),
+    "chat_empty_title": MessageLookupByLibrary.simpleMessage(
+      "No customer messages yet",
+    ),
     "city": MessageLookupByLibrary.simpleMessage("City"),
     "clear": MessageLookupByLibrary.simpleMessage("Clear"),
     "comma_separated_options": MessageLookupByLibrary.simpleMessage(
@@ -133,6 +168,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "confirm_password": MessageLookupByLibrary.simpleMessage(
       "Confirm Password",
     ),
+    "confirm_renew": m2,
+    "confirm_subscribe": m3,
+    "confirm_upgrade": m4,
     "confirmed": MessageLookupByLibrary.simpleMessage("Confirmed"),
     "contactAdmin": MessageLookupByLibrary.simpleMessage(
       "Please contact your admin",
@@ -147,6 +185,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "create_ticket": MessageLookupByLibrary.simpleMessage("Create Ticket"),
     "currency": MessageLookupByLibrary.simpleMessage("Currency"),
     "currentPassword": MessageLookupByLibrary.simpleMessage("Current Password"),
+    "current_plan": MessageLookupByLibrary.simpleMessage("Your plan"),
     "custom_data": MessageLookupByLibrary.simpleMessage("Custom data"),
     "custom_information": MessageLookupByLibrary.simpleMessage(
       "Custom information",
@@ -157,6 +196,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "customer_label": MessageLookupByLibrary.simpleMessage("Customer"),
     "customer_name": MessageLookupByLibrary.simpleMessage("Customer Name"),
     "date": MessageLookupByLibrary.simpleMessage("Date"),
+    "day_unit": MessageLookupByLibrary.simpleMessage("days"),
+    "days_left": MessageLookupByLibrary.simpleMessage("days left"),
     "delete": MessageLookupByLibrary.simpleMessage("Delete"),
     "delete_account": MessageLookupByLibrary.simpleMessage("Delete my account"),
     "delete_account_body": MessageLookupByLibrary.simpleMessage(
@@ -180,8 +221,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "deposit": MessageLookupByLibrary.simpleMessage("Deposit"),
     "depositMethod": MessageLookupByLibrary.simpleMessage("Deposit Method"),
     "deposit_amount": MessageLookupByLibrary.simpleMessage("Deposit amount"),
+    "deposit_failed": MessageLookupByLibrary.simpleMessage("Deposit failed"),
     "deposit_history": MessageLookupByLibrary.simpleMessage("Deposit history"),
+    "deposit_processing": MessageLookupByLibrary.simpleMessage(
+      "Deposit in progress",
+    ),
+    "deposit_success": MessageLookupByLibrary.simpleMessage("Deposit done"),
     "description": MessageLookupByLibrary.simpleMessage("Description"),
+    "description_required": MessageLookupByLibrary.simpleMessage(
+      "Enter the description",
+    ),
     "details": MessageLookupByLibrary.simpleMessage("Details"),
     "digital_label": MessageLookupByLibrary.simpleMessage("Digital"),
     "digital_order": MessageLookupByLibrary.simpleMessage("Digital Order"),
@@ -191,6 +240,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "digital_product": MessageLookupByLibrary.simpleMessage("Digital Product"),
     "digital_product_attribute_list": MessageLookupByLibrary.simpleMessage(
       "Digital Product Attribute List",
+    ),
+    "discount_max": MessageLookupByLibrary.simpleMessage(
+      "The discount must be under 100%",
     ),
     "discount_percentage": MessageLookupByLibrary.simpleMessage(
       "Discount Percentage(%)",
@@ -203,9 +255,36 @@ class MessageLookup extends MessageLookupByLibrary {
       "You do not have any product subscription. Subscribe to add product.",
     ),
     "do_not_multiply": MessageLookupByLibrary.simpleMessage("Do not multiply"),
+    "done_account_deleted": MessageLookupByLibrary.simpleMessage(
+      "Account deleted",
+    ),
+    "done_code_sent": MessageLookupByLibrary.simpleMessage(
+      "We sent you the code",
+    ),
+    "done_image_deleted": MessageLookupByLibrary.simpleMessage("Image deleted"),
+    "done_logout": MessageLookupByLibrary.simpleMessage("Signed out"),
+    "done_password_changed": MessageLookupByLibrary.simpleMessage(
+      "Password changed",
+    ),
+    "done_plan_renewed": MessageLookupByLibrary.simpleMessage("Plan renewed"),
+    "done_plan_requested": MessageLookupByLibrary.simpleMessage(
+      "Plan change requested",
+    ),
+    "done_product_deleted": MessageLookupByLibrary.simpleMessage(
+      "Product deleted",
+    ),
+    "done_product_restored": MessageLookupByLibrary.simpleMessage(
+      "Product restored",
+    ),
+    "done_subscribed": MessageLookupByLibrary.simpleMessage("Subscribed"),
+    "download_error": MessageLookupByLibrary.simpleMessage("Download failed"),
+    "download_finished": MessageLookupByLibrary.simpleMessage(
+      "Download finished",
+    ),
     "download_invoice": MessageLookupByLibrary.simpleMessage(
       "Download Invoice",
     ),
+    "downloading": MessageLookupByLibrary.simpleMessage("Downloading"),
     "duration": MessageLookupByLibrary.simpleMessage("Duration"),
     "edit": MessageLookupByLibrary.simpleMessage("Edit"),
     "edit_status": MessageLookupByLibrary.simpleMessage("Edit status"),
@@ -260,6 +339,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "enter_stock": MessageLookupByLibrary.simpleMessage("Enter stock"),
     "enter_subject": MessageLookupByLibrary.simpleMessage("Enter Subject"),
     "enter_user_name": MessageLookupByLibrary.simpleMessage("Enter Username"),
+    "enter_valid_number": MessageLookupByLibrary.simpleMessage(
+      "Enter a valid number",
+    ),
     "enter_value": MessageLookupByLibrary.simpleMessage("Enter value"),
     "enter_value_name": MessageLookupByLibrary.simpleMessage(
       "Enter value name",
@@ -272,13 +354,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "exit": MessageLookupByLibrary.simpleMessage("Exit"),
     "expire_date": MessageLookupByLibrary.simpleMessage("Expire Date"),
     "feature_image": MessageLookupByLibrary.simpleMessage("Feature Image"),
+    "featured_image_required": MessageLookupByLibrary.simpleMessage(
+      "Add the main image",
+    ),
     "feedback_label": MessageLookupByLibrary.simpleMessage("Feedback"),
-    "fieldLabel": m0,
-    "fieldName": m1,
-    "fieldType": m2,
+    "fieldLabel": m5,
+    "fieldName": m6,
+    "fieldType": m7,
     "field_label": MessageLookupByLibrary.simpleMessage("Field label"),
     "field_name": MessageLookupByLibrary.simpleMessage("Field name"),
-    "field_options": m3,
+    "field_number": MessageLookupByLibrary.simpleMessage("Number"),
+    "field_options": m8,
+    "field_select": MessageLookupByLibrary.simpleMessage("Choices"),
+    "field_text": MessageLookupByLibrary.simpleMessage("Text"),
+    "field_textarea": MessageLookupByLibrary.simpleMessage("Long text"),
     "field_type": MessageLookupByLibrary.simpleMessage("Field type"),
     "file_label": MessageLookupByLibrary.simpleMessage("File"),
     "fill_tax_properly": MessageLookupByLibrary.simpleMessage(
@@ -290,9 +379,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "Flat shipping fee",
     ),
     "forgot_password": MessageLookupByLibrary.simpleMessage("Forgot Password?"),
+    "free_label": MessageLookupByLibrary.simpleMessage("Free"),
+    "free_plan": MessageLookupByLibrary.simpleMessage("Free plan"),
     "gallery_image": MessageLookupByLibrary.simpleMessage("Gallery Image"),
+    "gallery_required": MessageLookupByLibrary.simpleMessage(
+      "Add at least one image",
+    ),
     "goToHome": MessageLookupByLibrary.simpleMessage("Go to Home"),
     "home": MessageLookupByLibrary.simpleMessage("Home"),
+    "hour_unit": MessageLookupByLibrary.simpleMessage("hours"),
     "image_size_should_be": MessageLookupByLibrary.simpleMessage(
       "Image Size Should be",
     ),
@@ -300,6 +395,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "In-house Product",
     ),
     "inactive": MessageLookupByLibrary.simpleMessage("Inactive"),
+    "invalid_data": MessageLookupByLibrary.simpleMessage("Invalid data"),
     "invoice_saved_in": MessageLookupByLibrary.simpleMessage(
       "Invoice saved in",
     ),
@@ -316,13 +412,20 @@ class MessageLookup extends MessageLookupByLibrary {
       "KYC verification needed",
     ),
     "language": MessageLookupByLibrary.simpleMessage("Language"),
+    "loading_label": MessageLookupByLibrary.simpleMessage("Loading..."),
     "login": MessageLookupByLibrary.simpleMessage("Login"),
     "login_success": MessageLookupByLibrary.simpleMessage("Login successful"),
     "logout": MessageLookupByLibrary.simpleMessage("Logout"),
     "manage_order": MessageLookupByLibrary.simpleMessage("Manage Order"),
     "manage_product": MessageLookupByLibrary.simpleMessage("Manage Product"),
     "massage": MessageLookupByLibrary.simpleMessage("Massage"),
+    "max_below_min": MessageLookupByLibrary.simpleMessage(
+      "The maximum must be at least the minimum",
+    ),
     "max_label": MessageLookupByLibrary.simpleMessage("Max"),
+    "max_qty_required": MessageLookupByLibrary.simpleMessage(
+      "Enter the maximum quantity",
+    ),
     "max_qty_unlimited": MessageLookupByLibrary.simpleMessage(
       "Max Qty unlimited number",
     ),
@@ -339,6 +442,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "method": MessageLookupByLibrary.simpleMessage("Method"),
     "method_details": MessageLookupByLibrary.simpleMessage("Method Details"),
     "min_label": MessageLookupByLibrary.simpleMessage("Min"),
+    "min_qty_required": MessageLookupByLibrary.simpleMessage(
+      "Enter the minimum quantity",
+    ),
     "min_qty_should_be": MessageLookupByLibrary.simpleMessage(
       "Min Qty should be more then 0",
     ),
@@ -353,6 +459,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "name": MessageLookupByLibrary.simpleMessage("Name"),
     "name_contact": MessageLookupByLibrary.simpleMessage("Name & contact"),
+    "name_required": MessageLookupByLibrary.simpleMessage(
+      "Enter the product name",
+    ),
     "newPassword": MessageLookupByLibrary.simpleMessage("New Password"),
     "new_label": MessageLookupByLibrary.simpleMessage("NEW"),
     "new_password": MessageLookupByLibrary.simpleMessage("New Password"),
@@ -373,8 +482,20 @@ class MessageLookup extends MessageLookupByLibrary {
       "No image selected",
     ),
     "no_item_found": MessageLookupByLibrary.simpleMessage("No item found"),
+    "no_kyc_logs": MessageLookupByLibrary.simpleMessage(
+      "No verification requests",
+    ),
+    "no_kyc_logs_body": MessageLookupByLibrary.simpleMessage(
+      "When you send your verification details, their status shows here.",
+    ),
     "no_more_messages": MessageLookupByLibrary.simpleMessage(
       "No more messages",
+    ),
+    "no_other_plans": MessageLookupByLibrary.simpleMessage(
+      "No other plans yet. New plans will show up here.",
+    ),
+    "no_products_left": MessageLookupByLibrary.simpleMessage(
+      "You have used every product in your plan. Change plan to add more.",
     ),
     "no_shipping_delivery_provider_found": MessageLookupByLibrary.simpleMessage(
       "No Shipping Delivery Provider Found",
@@ -382,13 +503,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "no_sub_categories_found": MessageLookupByLibrary.simpleMessage(
       "No Sub Categories Found",
     ),
+    "no_withdraw_method": MessageLookupByLibrary.simpleMessage(
+      "No withdraw methods yet. Contact El Bazar through a support ticket.",
+    ),
     "notRequired": MessageLookupByLibrary.simpleMessage("Not Required"),
+    "not_found_title": MessageLookupByLibrary.simpleMessage("Page not found"),
     "note": MessageLookupByLibrary.simpleMessage("Note"),
     "off_label": MessageLookupByLibrary.simpleMessage("OFF"),
     "ok": MessageLookupByLibrary.simpleMessage("OK"),
     "ongoing_campaign": MessageLookupByLibrary.simpleMessage(
       "Ongoing Campaign",
     ),
+    "open_order": MessageLookupByLibrary.simpleMessage("Open order"),
     "or": MessageLookupByLibrary.simpleMessage("or"),
     "order": MessageLookupByLibrary.simpleMessage("Order"),
     "order_details": MessageLookupByLibrary.simpleMessage("Order Details"),
@@ -403,11 +529,26 @@ class MessageLookup extends MessageLookupByLibrary {
     "passwordNotMatch": MessageLookupByLibrary.simpleMessage(
       "Passwords do not match",
     ),
+    "password_rule": MessageLookupByLibrary.simpleMessage(
+      "At least 8 characters with a capital letter, a small letter, a number and a symbol like @",
+    ),
     "payable_label": MessageLookupByLibrary.simpleMessage("Payable"),
+    "payment_failed_body": MessageLookupByLibrary.simpleMessage(
+      "Payment failed, please try again",
+    ),
     "payment_method": MessageLookupByLibrary.simpleMessage("Payment Method"),
+    "payment_method_unsupported": MessageLookupByLibrary.simpleMessage(
+      "This payment method is not available",
+    ),
     "payment_methods": MessageLookupByLibrary.simpleMessage("Payment methods"),
     "payment_note": MessageLookupByLibrary.simpleMessage("Payment Note"),
+    "payment_processing_body": MessageLookupByLibrary.simpleMessage(
+      "Please wait while we process your payment",
+    ),
     "payment_status": MessageLookupByLibrary.simpleMessage("Payment Status"),
+    "payment_success_body": MessageLookupByLibrary.simpleMessage(
+      "Your payment went through",
+    ),
     "percentage_label": MessageLookupByLibrary.simpleMessage("Percentage"),
     "phone": MessageLookupByLibrary.simpleMessage("Phone"),
     "phone_number_copied": MessageLookupByLibrary.simpleMessage(
@@ -425,7 +566,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "placed": MessageLookupByLibrary.simpleMessage("Placed"),
     "placed_order": MessageLookupByLibrary.simpleMessage("Placed order"),
     "plan": MessageLookupByLibrary.simpleMessage("Plan"),
+    "plan_cost_note": m9,
+    "plan_expired_note": MessageLookupByLibrary.simpleMessage(
+      "Your plan has ended. Choose one to keep selling.",
+    ),
+    "plan_low_balance": m10,
+    "plan_pending_note": m11,
+    "plan_products_count": m12,
     "plan_update": MessageLookupByLibrary.simpleMessage("Plan Update"),
+    "plan_used_before": MessageLookupByLibrary.simpleMessage("Already used"),
+    "plan_valid_for": m13,
     "please_fill_the_input": MessageLookupByLibrary.simpleMessage(
       "Please fill the input here",
     ),
@@ -440,6 +590,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "post_balance": MessageLookupByLibrary.simpleMessage("Post Balance"),
     "previous": MessageLookupByLibrary.simpleMessage("Previous"),
     "price": MessageLookupByLibrary.simpleMessage("Price"),
+    "price_required": MessageLookupByLibrary.simpleMessage("Enter the price"),
     "priority": MessageLookupByLibrary.simpleMessage("Priority"),
     "privacy_policy": MessageLookupByLibrary.simpleMessage("Privacy policy"),
     "processing": MessageLookupByLibrary.simpleMessage("Processing"),
@@ -470,6 +621,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "product_warranty_policy": MessageLookupByLibrary.simpleMessage(
       "Product Warranty Policy",
     ),
+    "products_left": MessageLookupByLibrary.simpleMessage(
+      "products left to add",
+    ),
     "profile": MessageLookupByLibrary.simpleMessage("Profile"),
     "purchase_quantity_max": MessageLookupByLibrary.simpleMessage(
       "Purchase Quantity (Max)",
@@ -497,11 +651,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "regular_price": MessageLookupByLibrary.simpleMessage("Regular Price"),
     "renew": MessageLookupByLibrary.simpleMessage("Renew"),
+    "reply_label": MessageLookupByLibrary.simpleMessage("Reply"),
     "requestWithdrawErr": MessageLookupByLibrary.simpleMessage(
       "Something went wrong while requesting withdraw",
     ),
     "required": MessageLookupByLibrary.simpleMessage("Required"),
-    "requiredField": m4,
+    "requiredField": m14,
     "reset_password": MessageLookupByLibrary.simpleMessage("Reset Password"),
     "restore": MessageLookupByLibrary.simpleMessage("Restore"),
     "restore_this_product": MessageLookupByLibrary.simpleMessage(
@@ -548,6 +703,27 @@ class MessageLookup extends MessageLookupByLibrary {
     "server_maintenance_msg": MessageLookupByLibrary.simpleMessage(
       "The server is under maintenance. Please try again later.",
     ),
+    "server_word_accepted": MessageLookupByLibrary.simpleMessage("Accepted"),
+    "server_word_answered": MessageLookupByLibrary.simpleMessage("Answered"),
+    "server_word_approved": MessageLookupByLibrary.simpleMessage("Approved"),
+    "server_word_cancelled": MessageLookupByLibrary.simpleMessage("Cancelled"),
+    "server_word_closed": MessageLookupByLibrary.simpleMessage("Closed"),
+    "server_word_cod": MessageLookupByLibrary.simpleMessage("Cash on delivery"),
+    "server_word_expired": MessageLookupByLibrary.simpleMessage("Expired"),
+    "server_word_high": MessageLookupByLibrary.simpleMessage("High"),
+    "server_word_hold": MessageLookupByLibrary.simpleMessage("On hold"),
+    "server_word_low": MessageLookupByLibrary.simpleMessage("Low"),
+    "server_word_medium": MessageLookupByLibrary.simpleMessage("Medium"),
+    "server_word_open": MessageLookupByLibrary.simpleMessage("Open"),
+    "server_word_paid": MessageLookupByLibrary.simpleMessage("Paid"),
+    "server_word_pending": MessageLookupByLibrary.simpleMessage("Pending"),
+    "server_word_published": MessageLookupByLibrary.simpleMessage("Published"),
+    "server_word_rejected": MessageLookupByLibrary.simpleMessage("Rejected"),
+    "server_word_requested": MessageLookupByLibrary.simpleMessage("Requested"),
+    "server_word_returned": MessageLookupByLibrary.simpleMessage("Returned"),
+    "server_word_shipped": MessageLookupByLibrary.simpleMessage("Shipped"),
+    "server_word_success": MessageLookupByLibrary.simpleMessage("Success"),
+    "server_word_unpaid": MessageLookupByLibrary.simpleMessage("Unpaid"),
     "share": MessageLookupByLibrary.simpleMessage("Share"),
     "ship_and_bill_to": MessageLookupByLibrary.simpleMessage(
       "Ship and Bill to",
@@ -561,6 +737,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "shipping_fee_multiplier": MessageLookupByLibrary.simpleMessage(
       "Shipping fee multiplier",
     ),
+    "shipping_fee_required": MessageLookupByLibrary.simpleMessage(
+      "Enter the shipping fee",
+    ),
     "shipping_label": MessageLookupByLibrary.simpleMessage("Shipping"),
     "shop_address": MessageLookupByLibrary.simpleMessage("Shop Address"),
     "shop_email": MessageLookupByLibrary.simpleMessage("Shop Email"),
@@ -569,10 +748,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "shop_short_des": MessageLookupByLibrary.simpleMessage(
       "Shop Short Description",
     ),
+    "shop_waiting_approval": MessageLookupByLibrary.simpleMessage(
+      "Your shop is waiting for approval. The free plan starts by itself once it is approved.",
+    ),
     "short_description": MessageLookupByLibrary.simpleMessage(
       "Short Description",
     ),
+    "short_description_required": MessageLookupByLibrary.simpleMessage(
+      "Enter a short description",
+    ),
     "short_details": MessageLookupByLibrary.simpleMessage("Short Details"),
+    "show_product": MessageLookupByLibrary.simpleMessage("Show product"),
     "sign_in": MessageLookupByLibrary.simpleMessage("Sign In"),
     "sign_up": MessageLookupByLibrary.simpleMessage("Sign Up"),
     "site_logo": MessageLookupByLibrary.simpleMessage("Site Logo"),
@@ -587,6 +773,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "sort_description": MessageLookupByLibrary.simpleMessage(
       "Short description",
     ),
+    "standard_variant": MessageLookupByLibrary.simpleMessage("Standard"),
     "state": MessageLookupByLibrary.simpleMessage("State"),
     "status": MessageLookupByLibrary.simpleMessage("Status"),
     "stock": MessageLookupByLibrary.simpleMessage("Stock"),
@@ -630,6 +817,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "thumbnail_image": MessageLookupByLibrary.simpleMessage("Thumbnail Image"),
     "ticket": MessageLookupByLibrary.simpleMessage("Ticket"),
+    "tickets_empty_body": MessageLookupByLibrary.simpleMessage(
+      "Need help? Open a request and we will reply.",
+    ),
+    "tickets_empty_title": MessageLookupByLibrary.simpleMessage(
+      "No support requests",
+    ),
     "timeline": MessageLookupByLibrary.simpleMessage("Timeline"),
     "title": MessageLookupByLibrary.simpleMessage("Title"),
     "total": MessageLookupByLibrary.simpleMessage("Total"),
@@ -657,6 +850,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "update_status": MessageLookupByLibrary.simpleMessage("Update status"),
     "upgrade": MessageLookupByLibrary.simpleMessage("Upgrade"),
+    "upgrade_needs_approval": MessageLookupByLibrary.simpleMessage(
+      "The new plan starts once the admin approves it.",
+    ),
     "upload_product": MessageLookupByLibrary.simpleMessage("Upload Product"),
     "upload_your_file": MessageLookupByLibrary.simpleMessage(
       "Upload Your File",

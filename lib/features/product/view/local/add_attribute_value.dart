@@ -122,7 +122,7 @@ class AddAttributeValueView extends HookConsumerWidget {
                                       .withOpacity(.1)
                                   : context.colors.error.withOpacity(.1),
                               borderRadius: Corners.med,
-                              child: Text(value.status),
+                              child: Text(value.status.trWord),
                             ),
                           ],
                         ),
@@ -275,7 +275,7 @@ class AddAttrValue extends HookConsumerWidget {
                           itemBuilder: (context, index) => DropdownMenuItem(
                             value: index,
                             child: Text(
-                              index == 0 ? 'Inactive' : 'Active',
+                              index == 0 ? TR.current.inactive : TR.current.active,
                             ),
                           ),
                           validators: [FormBuilderValidators.required()],
@@ -291,7 +291,7 @@ class AddAttrValue extends HookConsumerWidget {
                         name: 'file',
                         // initialValue: initial ==null null,
                         builder: (state) {
-                          final name = state.value?.filename ?? 'Select file';
+                          final name = state.value?.filename ?? TR.current.select_file;
                           return Row(
                             children: [
                               Expanded(

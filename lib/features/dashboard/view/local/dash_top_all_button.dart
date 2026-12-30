@@ -47,7 +47,7 @@ class DashTopButton extends StatelessWidget {
             const Gap(Insets.med),
             DashBoardButton(
               title: TR.of(context).total_order,
-              count: '${dash.overview.placedOrder}',
+              count: '${dash.overview.totalOrder}',
               svgIcon: AssetsConst.totalOrder,
               onTap: () => RouteNames.order.goNamed(context),
               color: const Color(0xffff898b),
@@ -109,7 +109,8 @@ class DashTopAllCartMobileView extends StatelessWidget {
             Expanded(
               child: TopInformationCard(
                 icon: AssetsConst.totalTicket,
-                onTap: () => RouteNames.messages.pushNamed(context),
+                onTap: () => RouteNames.messages
+                    .pushNamed(context, query: {'tab': '1'}),
                 title: '${dash.overview.totalTicket}',
                 subTitle: TR.of(context).total_ticket,
               ),

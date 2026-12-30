@@ -5,6 +5,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:zeina_seller/features/add_product/repository/add_product_repo.dart';
 import 'package:zeina_seller/features/product/controller/list_ctrls.dart';
 import 'package:zeina_seller/features/product/controller/product_ctrl.dart';
+import 'package:zeina_seller/features/dashboard/controller/dash_ctrl.dart';
 import 'package:zeina_seller/main.export.dart';
 
 final digitalStoreCtrlProvider = AutoDisposeNotifierProviderFamily<
@@ -16,7 +17,8 @@ class ProductStoreNotifier
     extends AutoDisposeFamilyNotifier<DigitalStoreState, ProductModel?> {
   final _repo = locate<AddProductRepo>();
 
-  Future<void> storeProductData() async {
+  /// False when the server refused it, so the form can stay open.
+  Future<bool> storeProductData() async {
     final parts = await state.toMapMultiPart();
     final formData = {...state.toMap(), ...parts};
 
@@ -27,11 +29,15 @@ class ProductStoreNotifier
       (r) => Toaster.showSuccess(r.data),
     );
 
-    ref.invalidate(digitalProductCtrlProvider);
-    ref.invalidateSelf();
+    if (res.isRight()) {
+      ref.invalidate(digitalProductCtrlProvider);
+      ref.invalidate(dashBoardCtrlProvider);
+      ref.invalidateSelf();
+    }
+    return res.isRight();
   }
 
-  Future<void> updateProductData(String id) async {
+  Future<bool> updateProductData(String id) async {
     final parts = await state.toMapMultiPart();
     final formData = {...state.toMap(), ...parts};
     final res = await _repo.updateDigitalProduct(id, formData);
@@ -40,7 +46,11 @@ class ProductStoreNotifier
       (l) => Toaster.showError(l),
       (r) => Toaster.showSuccess(r.data),
     );
-    ref.invalidate(digitalProductCtrlProvider);
+    if (res.isRight()) {
+      ref.invalidate(digitalProductCtrlProvider);
+      ref.invalidate(dashBoardCtrlProvider);
+    }
+    return res.isRight();
   }
 
   bool updateTaxData(QMap map) {

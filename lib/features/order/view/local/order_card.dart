@@ -91,7 +91,7 @@ class OrderCard extends StatelessWidget {
                       Text(
                         '${tr.order_placement}: ${orderInfo.date}',
                         style: TextStyle(
-                          color: context.colors.onSurface.withOpacity(.7),
+                          color: context.colors.onSurface.withValues(alpha: .7),
                         ),
                       ),
                     ],
@@ -103,9 +103,10 @@ class OrderCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       Text(
-                        orderInfo.paymentStatus,
+                        orderInfo.paymentStatus.trWord,
                         style: TextStyle(
-                          color: orderInfo.paymentStatus == 'Unpaid'
+                          color: orderInfo.paymentStatus.trWord ==
+                                TR.current.server_word_unpaid
                               ? context.colors.error
                               : context.colors.errorContainer,
                         ),
@@ -116,7 +117,7 @@ class OrderCard extends StatelessWidget {
                           textAlign: TextAlign.end,
                         ),
                       Text(
-                        orderInfo.deliveryStatus,
+                        orderInfo.deliveryStatus.trWord,
                       ),
                       Text(
                         '${tr.total}: ${orderInfo.orderAmount.formate()}',

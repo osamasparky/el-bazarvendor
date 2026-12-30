@@ -83,7 +83,7 @@ class DepositPaymentView extends HookConsumerWidget {
                 data: (dash) => Container(
                   decoration: BoxDecoration(
                     borderRadius: Corners.medBorder,
-                    color: context.colors.primary.withOpacity(.05),
+                    color: context.colors.primary.withValues(alpha: .05),
                   ),
                   child: Padding(
                     padding: Insets.padAll,
@@ -102,7 +102,7 @@ class DepositPaymentView extends HookConsumerWidget {
                                 CircleAvatar(
                                   radius: 30,
                                   backgroundColor:
-                                      context.colors.primary.withOpacity(.05),
+                                      context.colors.primary.withValues(alpha: .05),
                                   child: Lottie.asset(
                                     AssetsConst.balanceAnimation,
                                     height: 100,
@@ -239,7 +239,7 @@ class DepositPaymentView extends HookConsumerWidget {
                               maxWidth: 20,
                             ),
                             child: Align(
-                              alignment: Alignment.centerLeft,
+                              alignment: AlignmentDirectional.centerStart,
                               child: CircleAvatar(
                                 backgroundColor: Colors.transparent,
                                 radius: 15,
@@ -385,7 +385,7 @@ class MethodsSheet extends HookConsumerWidget {
                             BoxShadow(
                               blurRadius: 5,
                               color: context.colors.secondaryContainer
-                                  .withOpacity(0.1),
+                                  .withValues(alpha: 0.1),
                               offset: const Offset(0, 0),
                             ),
                           ],

@@ -33,6 +33,8 @@ class PaymentMethod {
 
   factory PaymentMethod.fromMap(Map<String, dynamic> map) {
     final manual = map.parseBool('is_manual');
+    // PHP sends an empty set of options as a list, and toMap() saves it so.
+    final options = map['payment_parameter'];
     return PaymentMethod(
       id: map.parseInt('id'),
       percentCharge: map.parseNum('percent_charge'),
@@ -43,10 +45,10 @@ class PaymentMethod {
       isManual: manual,
       image: map['image'] ?? '',
       callbackUrl: map['callback_url'] ?? '',
-      parameters: manual ? {} : map['payment_parameter'],
-      customParameters: map['payment_parameter'] is List
+      parameters: !manual && options is Map ? QMap.from(options) : {},
+      customParameters: options is List
           ? List<CustomPayField>.from(
-              map['payment_parameter'].map((e) => CustomPayField.fromMap(e)))
+              options.map((e) => CustomPayField.fromMap(e)))
           : [],
     );
   }

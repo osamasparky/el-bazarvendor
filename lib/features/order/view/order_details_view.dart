@@ -77,7 +77,7 @@ class OrderDetailsView extends HookConsumerWidget {
                               tr.ship_and_bill_to,
                               style: context.textTheme.bodyLarge!.copyWith(
                                 color:
-                                    context.colors.onSurface.withOpacity(0.8),
+                                    context.colors.onSurface.withValues(alpha: 0.8),
                               ),
                             ),
                             ...[
@@ -129,7 +129,7 @@ class OrderDetailsView extends HookConsumerWidget {
                                           child: CircleAvatar(
                                             backgroundColor: context
                                                 .colors.primary
-                                                .withOpacity(.1),
+                                                .withValues(alpha: .1),
                                             radius: 13,
                                             child: Icon(
                                               size: 18,
@@ -155,7 +155,7 @@ class OrderDetailsView extends HookConsumerWidget {
                                           URLHelper.mail(order.billing!.email),
                                       child: CircleAvatar(
                                         backgroundColor: context.colors.primary
-                                            .withOpacity(.1),
+                                            .withValues(alpha: .1),
                                         radius: 13,
                                         child: Icon(
                                           Icons.arrow_outward_rounded,
@@ -180,7 +180,7 @@ class OrderDetailsView extends HookConsumerWidget {
                                     style:
                                         context.textTheme.titleMedium!.copyWith(
                                       color: context.colors.onSurface
-                                          .withOpacity(0.8),
+                                          .withValues(alpha: 0.8),
                                     ),
                                   ),
                                   Text(
@@ -188,7 +188,7 @@ class OrderDetailsView extends HookConsumerWidget {
                                     style:
                                         context.textTheme.titleMedium!.copyWith(
                                       color: context.colors.onSurface
-                                          .withOpacity(0.8),
+                                          .withValues(alpha: 0.8),
                                     ),
                                   ),
                                 ],
@@ -217,7 +217,7 @@ class OrderDetailsView extends HookConsumerWidget {
                               tr.customer_info,
                               style: context.textTheme.bodyLarge!.copyWith(
                                 color:
-                                    context.colors.onSurface.withOpacity(0.8),
+                                    context.colors.onSurface.withValues(alpha: 0.8),
                               ),
                             ),
                             if (order.customer!.name.isNotEmpty)
@@ -238,7 +238,7 @@ class OrderDetailsView extends HookConsumerWidget {
                                         URLHelper.call(order.customer!.phone!),
                                     child: CircleAvatar(
                                       backgroundColor: context.colors.primary
-                                          .withOpacity(.1),
+                                          .withValues(alpha: .1),
                                       radius: 13,
                                       child: Icon(
                                         size: 18,
@@ -262,7 +262,7 @@ class OrderDetailsView extends HookConsumerWidget {
                                         URLHelper.mail(order.customer!.email),
                                     child: CircleAvatar(
                                       backgroundColor: context.colors.primary
-                                          .withOpacity(.1),
+                                          .withValues(alpha: .1),
                                       radius: 13,
                                       child: Icon(
                                         Icons.arrow_outward_rounded,
@@ -283,7 +283,7 @@ class OrderDetailsView extends HookConsumerWidget {
                                 },
                                 style: FilledButton.styleFrom(
                                   backgroundColor:
-                                      context.colors.primary.withOpacity(.1),
+                                      context.colors.primary.withValues(alpha: .1),
                                   foregroundColor: context.colors.primary,
                                 ),
                                 icon: Text(tr.chat),
@@ -320,21 +320,21 @@ class OrderDetailsView extends HookConsumerWidget {
                               TR.current.delivery_information,
                               style: context.textTheme.bodyLarge!.copyWith(
                                 color:
-                                    context.colors.onSurface.withOpacity(0.8),
+                                    context.colors.onSurface.withValues(alpha: 0.8),
                               ),
                             ),
                             const Gap(Insets.sm),
                             SpacedText(
                               left: TR.current.delivery_man,
-                              right: delivery.assignTo?.fullName ?? 'n/a',
+                              right: delivery.assignTo?.fullName ?? '—',
                             ),
                             SpacedText(
                               left: TR.current.pickup_location,
-                              right: delivery.pickupLocation ?? 'n/a',
+                              right: delivery.pickupLocation ?? '—',
                             ),
                             SpacedText(
                               left: TR.current.note,
-                              right: delivery.note ?? 'n/a',
+                              right: delivery.note ?? '—',
                             ),
                             const Gap(Insets.med),
                             const DashedDivider(),
@@ -367,7 +367,7 @@ class OrderDetailsView extends HookConsumerWidget {
                                               radius: 18,
                                               backgroundColor: context
                                                   .colors.primary
-                                                  .withOpacity(.1),
+                                                  .withValues(alpha: .1),
                                               child: Icon(
                                                 Icons.shopping_cart_rounded,
                                                 color: context.colors.primary,
@@ -430,7 +430,7 @@ class OrderDetailsView extends HookConsumerWidget {
                                 TR.current.custom_information,
                                 style: context.textTheme.bodyLarge!.copyWith(
                                   color:
-                                      context.colors.onSurface.withOpacity(0.8),
+                                      context.colors.onSurface.withValues(alpha: 0.8),
                                 ),
                               ),
                               ...order.customInfo.entries.map((e) {
@@ -473,7 +473,7 @@ class OrderDetailsView extends HookConsumerWidget {
                           SpacedText(
                             style: context.textTheme.titleMedium,
                             left: tr.payment_method,
-                            right: order.paymentVia,
+                            right: order.paymentVia.trWord,
                           ),
                           const Gap(Insets.med),
                           SpacedText(
@@ -481,7 +481,8 @@ class OrderDetailsView extends HookConsumerWidget {
                             styleBuilder: (left, right) => (
                               left,
                               right?.copyWith(
-                                color: order.paymentStatus == 'Unpaid'
+                                color: order.paymentStatus.trWord ==
+                                TR.current.server_word_unpaid
                                     ? context.colors.error
                                     : context.colors.errorContainer,
                               ),
@@ -543,7 +544,7 @@ class OrderDetailsView extends HookConsumerWidget {
                       },
                     ),
                     const Gap(Insets.sm),
-                    ShadowContainer(
+                    if (!order.isClosed) ShadowContainer(
                       padding: Insets.padAll,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -564,7 +565,7 @@ class OrderDetailsView extends HookConsumerWidget {
                               return DropdownMenuItem<int>(
                                 value: item.value,
                                 child: Text(
-                                  item.key.toTitleCase,
+                                  item.key.trWord,
                                   style: const TextStyle(fontSize: 14),
                                 ),
                               );

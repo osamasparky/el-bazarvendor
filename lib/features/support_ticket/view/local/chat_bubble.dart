@@ -121,7 +121,7 @@ class ChatBubble extends HookConsumerWidget {
                           SizedBox(
                             width: context.width / 5.5,
                             child: Text(
-                              'file ${massage.files[index].toString()}',
+                              '${TR.current.file_label} ${massage.files[index].toString()}',
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),

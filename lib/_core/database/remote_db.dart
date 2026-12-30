@@ -213,7 +213,7 @@ class RemoteDB extends Database with ApiHandler {
       call: () => _dio.post(Endpoints.verifyEmail, data: {'email': email}),
       mapper: (map) => BaseResponse.fromMap(
         map,
-        (map) => (map['message'] as String?) ?? 'Reset code sent your email',
+        (map) => (map['message'] as String?) ?? TR.current.done_code_sent,
       ),
     );
 
@@ -225,7 +225,7 @@ class RemoteDB extends Database with ApiHandler {
     final data = await apiCallHandlerBase(
       call: () => _dio.post(Endpoints.verifyOTP, data: formData),
       mapper: (map) =>
-          (map['message'] as String?) ?? 'Reset code sent your email',
+          (map['message'] as String?) ?? TR.current.done_code_sent,
     );
 
     return data;
@@ -237,7 +237,7 @@ class RemoteDB extends Database with ApiHandler {
       call: () => _dio.post(Endpoints.resetPassword, data: formData),
       mapper: (map) => BaseResponse.fromMap(
         map,
-        (map) => (map['message'] as String?) ?? 'Password Change Successfully',
+        (map) => (map['message'] as String?) ?? TR.current.done_password_changed,
       ),
     );
 
@@ -577,7 +577,7 @@ class RemoteDB extends Database with ApiHandler {
     final data = await apiCallHandlerBase(
       call: () => _dio.get(Endpoints.galleryDelete(id)),
       mapper: (map) =>
-          map['message']?.toString() ?? 'Image deleted successfully',
+          map['message']?.toString() ?? TR.current.done_image_deleted,
     );
     return data;
   }
@@ -587,7 +587,7 @@ class RemoteDB extends Database with ApiHandler {
     final data = await apiCallHandlerBase(
       call: () => _dio.get(Endpoints.productDelete(id)),
       mapper: (map) =>
-          map['message']?.toString() ?? 'Product deleted successfully',
+          map['message']?.toString() ?? TR.current.done_product_deleted,
     );
     return data;
   }
@@ -597,7 +597,7 @@ class RemoteDB extends Database with ApiHandler {
     final data = await apiCallHandlerBase(
       call: () => _dio.get(Endpoints.productPermanentDelete(id)),
       mapper: (map) =>
-          map['message']?.toString() ?? 'Product deleted successfully',
+          map['message']?.toString() ?? TR.current.done_product_deleted,
     );
     return data;
   }
@@ -607,7 +607,7 @@ class RemoteDB extends Database with ApiHandler {
     final data = await apiCallHandlerBase(
       call: () => _dio.get(Endpoints.productRestore(id)),
       mapper: (map) =>
-          map['message']?.toString() ?? 'Product restored successfully',
+          map['message']?.toString() ?? TR.current.done_product_restored,
     );
     return data;
   }
@@ -635,7 +635,7 @@ class RemoteDB extends Database with ApiHandler {
   FutureResponse<String> logout() async {
     final data = await apiCallHandlerBase(
       call: () => _dio.post(Endpoints.logout),
-      mapper: (map) => map['message']?.toString() ?? 'Logout Successfully',
+      mapper: (map) => map['message']?.toString() ?? TR.current.done_logout,
     );
     return data;
   }
@@ -644,7 +644,7 @@ class RemoteDB extends Database with ApiHandler {
   FutureResponse<String> deleteAccount() async {
     final data = await apiCallHandlerBase(
       call: () => _dio.post(Endpoints.deleteAccount),
-      mapper: (map) => map['message']?.toString() ?? 'Account deleted',
+      mapper: (map) => map['message']?.toString() ?? TR.current.done_account_deleted,
     );
     return data;
   }
@@ -653,7 +653,7 @@ class RemoteDB extends Database with ApiHandler {
   FutureReport<BaseResponse<String>> renewSubscription(String id) async {
     final data = await apiCallHandlerBase(
       call: () => _dio.get(Endpoints.renewSubscription(id)),
-      mapper: (map) => (map['message'] as String?) ?? 'Subscription Renewed',
+      mapper: (map) => (map['message'] as String?) ?? TR.current.done_plan_renewed,
     );
 
     return data;
@@ -678,7 +678,7 @@ class RemoteDB extends Database with ApiHandler {
     Logger(id);
     final data = await apiCallHandlerBase(
       call: () => _dio.post(Endpoints.subscribe, data: {'id': id}),
-      mapper: (map) => (map['message'] as String?) ?? 'Subscribed',
+      mapper: (map) => (map['message'] as String?) ?? TR.current.done_subscribed,
     );
 
     return data;
@@ -688,7 +688,7 @@ class RemoteDB extends Database with ApiHandler {
   FutureReport<BaseResponse<String>> subscriptionUpdate(String id) async {
     final data = await apiCallHandlerBase(
       call: () => _dio.post(Endpoints.subscriptionUpdate, data: {'id': id}),
-      mapper: (map) => (map['message'] as String?) ?? 'Subscription Updated',
+      mapper: (map) => (map['message'] as String?) ?? TR.current.done_plan_requested,
     );
 
     return data;
@@ -743,7 +743,7 @@ class RemoteDB extends Database with ApiHandler {
   FutureReport<BaseResponse<String>> updatePassword(QMap formData) async {
     final data = await apiCallHandlerBase(
       call: () => _dio.post(Endpoints.passwordUpdate, data: formData),
-      mapper: (map) => (map['message'] as String?) ?? 'Password Updated',
+      mapper: (map) => (map['message'] as String?) ?? TR.current.done_password_changed,
     );
 
     return data;
