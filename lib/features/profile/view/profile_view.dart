@@ -112,6 +112,12 @@ class ProfileView extends ConsumerWidget {
                             ),
                             Gap(gap),
                             ProfileButton(
+                              title: TR.of(context).links_menu,
+                              onTap: () => RouteNames.storeLinks
+                                  .pushNamed(context),
+                            ),
+                            Gap(gap),
+                            ProfileButton(
                               title: TR.of(context).withdraw,
                               onTap: () =>
                                   RouteNames.withdraw.pushNamed(context),

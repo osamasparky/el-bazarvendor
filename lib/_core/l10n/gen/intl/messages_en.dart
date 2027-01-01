@@ -38,19 +38,23 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m8(data) => "Field options${data}";
 
-  static String m9(amount) => "${amount} will be taken from your balance.";
+  static String m9(name) => "Delete ${name}?";
 
-  static String m10(balance) =>
+  static String m10(name) => "Your page link on ${name}";
+
+  static String m11(amount) => "${amount} will be taken from your balance.";
+
+  static String m12(balance) =>
       "Your balance is ${balance}, not enough for this plan.";
 
-  static String m11(plan) =>
+  static String m13(plan) =>
       "Your request for ${plan} is waiting for approval.";
 
-  static String m12(count) => "Add up to ${count} products";
+  static String m14(count) => "Add up to ${count} products";
 
-  static String m13(days) => "Valid for ${days} days";
+  static String m15(days) => "Valid for ${days} days";
 
-  static String m14(data) => "Required field${data}";
+  static String m16(data) => "Required field${data}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -420,6 +424,114 @@ class MessageLookup extends MessageLookupByLibrary {
       "KYC verification needed",
     ),
     "language": MessageLookupByLibrary.simpleMessage("Language"),
+    "links_add_link": MessageLookupByLibrary.simpleMessage("Add a link"),
+    "links_add_number": MessageLookupByLibrary.simpleMessage("Add a number"),
+    "links_both": MessageLookupByLibrary.simpleMessage("Both"),
+    "links_calls": MessageLookupByLibrary.simpleMessage("Calls"),
+    "links_code_no_name": MessageLookupByLibrary.simpleMessage(
+      "Write your store name first",
+    ),
+    "links_code_no_name_note": MessageLookupByLibrary.simpleMessage(
+      "Your code will be ready after that",
+    ),
+    "links_code_ready": MessageLookupByLibrary.simpleMessage(
+      "Your store code is ready",
+    ),
+    "links_code_ready_note": MessageLookupByLibrary.simpleMessage(
+      "Show it, print it or send the link",
+    ),
+    "links_code_title": MessageLookupByLibrary.simpleMessage("Store code"),
+    "links_code_wait": MessageLookupByLibrary.simpleMessage(
+      "The code works after your store is approved.",
+    ),
+    "links_copied": MessageLookupByLibrary.simpleMessage("Link copied"),
+    "links_copy": MessageLookupByLibrary.simpleMessage("Copy"),
+    "links_delete_ask": m9,
+    "links_delete_link": MessageLookupByLibrary.simpleMessage(
+      "Delete the link",
+    ),
+    "links_delete_note": MessageLookupByLibrary.simpleMessage(
+      "It will go from your store page too.",
+    ),
+    "links_edit_link": MessageLookupByLibrary.simpleMessage("Edit the link"),
+    "links_edit_number": MessageLookupByLibrary.simpleMessage(
+      "Edit the number",
+    ),
+    "links_email_empty": MessageLookupByLibrary.simpleMessage(
+      "Write the email",
+    ),
+    "links_link_empty": MessageLookupByLibrary.simpleMessage("Paste the link"),
+    "links_link_note": MessageLookupByLibrary.simpleMessage(
+      "Open your page, choose share, and paste the link here.",
+    ),
+    "links_link_of": m10,
+    "links_link_site": MessageLookupByLibrary.simpleMessage("Site link"),
+    "links_menu": MessageLookupByLibrary.simpleMessage("Links and store code"),
+    "links_move": MessageLookupByLibrary.simpleMessage("Move"),
+    "links_name": MessageLookupByLibrary.simpleMessage("Name that shows"),
+    "links_new_link": MessageLookupByLibrary.simpleMessage("New link"),
+    "links_new_number": MessageLookupByLibrary.simpleMessage("New number"),
+    "links_no_links": MessageLookupByLibrary.simpleMessage(
+      "No links yet. Add your pages so people can follow you.",
+    ),
+    "links_no_numbers": MessageLookupByLibrary.simpleMessage(
+      "No numbers yet. Add one so shoppers can reach you.",
+    ),
+    "links_number": MessageLookupByLibrary.simpleMessage("Number"),
+    "links_number_empty": MessageLookupByLibrary.simpleMessage(
+      "Write the number",
+    ),
+    "links_number_for": MessageLookupByLibrary.simpleMessage(
+      "What is this number for?",
+    ),
+    "links_number_for_hint": MessageLookupByLibrary.simpleMessage(
+      "Example: Sales",
+    ),
+    "links_numbers": MessageLookupByLibrary.simpleMessage("Contact numbers"),
+    "links_numbers_note": MessageLookupByLibrary.simpleMessage(
+      "They show straight away on your store page.",
+    ),
+    "links_pages": MessageLookupByLibrary.simpleMessage("Pages and links"),
+    "links_pages_note": MessageLookupByLibrary.simpleMessage(
+      "They show when a shopper opens your code.",
+    ),
+    "links_pages_note_drag": MessageLookupByLibrary.simpleMessage(
+      "They show when a shopper opens your code. Drag to order them.",
+    ),
+    "links_picture_not_saved": MessageLookupByLibrary.simpleMessage(
+      "The picture was not saved. Allow the app to add photos, then try again.",
+    ),
+    "links_picture_saved": MessageLookupByLibrary.simpleMessage(
+      "The picture is in your photos",
+    ),
+    "links_preview": MessageLookupByLibrary.simpleMessage(
+      "It will look like this",
+    ),
+    "links_print": MessageLookupByLibrary.simpleMessage("Print for shop"),
+    "links_save_link": MessageLookupByLibrary.simpleMessage("Save the link"),
+    "links_save_number": MessageLookupByLibrary.simpleMessage(
+      "Save the number",
+    ),
+    "links_save_picture": MessageLookupByLibrary.simpleMessage("Save picture"),
+    "links_scan": MessageLookupByLibrary.simpleMessage(
+      "Scan the code and follow us everywhere",
+    ),
+    "links_see_page": MessageLookupByLibrary.simpleMessage(
+      "See the page as a shopper",
+    ),
+    "links_share_page": MessageLookupByLibrary.simpleMessage("Share the page"),
+    "links_shows": MessageLookupByLibrary.simpleMessage("Show"),
+    "links_shows_on_page": MessageLookupByLibrary.simpleMessage(
+      "Shows on your store page",
+    ),
+    "links_title": MessageLookupByLibrary.simpleMessage("Links and numbers"),
+    "links_what_for": MessageLookupByLibrary.simpleMessage(
+      "What is this link for?",
+    ),
+    "links_whatsapp": MessageLookupByLibrary.simpleMessage("WhatsApp"),
+    "links_whatsapp_calls": MessageLookupByLibrary.simpleMessage(
+      "WhatsApp and calls",
+    ),
     "loading_label": MessageLookupByLibrary.simpleMessage("Loading..."),
     "login": MessageLookupByLibrary.simpleMessage("Login"),
     "login_success": MessageLookupByLibrary.simpleMessage("Login successful"),
@@ -574,16 +686,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "placed": MessageLookupByLibrary.simpleMessage("Placed"),
     "placed_order": MessageLookupByLibrary.simpleMessage("Placed order"),
     "plan": MessageLookupByLibrary.simpleMessage("Plan"),
-    "plan_cost_note": m9,
+    "plan_cost_note": m11,
     "plan_expired_note": MessageLookupByLibrary.simpleMessage(
       "Your plan has ended. Choose one to keep selling.",
     ),
-    "plan_low_balance": m10,
-    "plan_pending_note": m11,
-    "plan_products_count": m12,
+    "plan_low_balance": m12,
+    "plan_pending_note": m13,
+    "plan_products_count": m14,
     "plan_update": MessageLookupByLibrary.simpleMessage("Plan Update"),
     "plan_used_before": MessageLookupByLibrary.simpleMessage("Already used"),
-    "plan_valid_for": m13,
+    "plan_valid_for": m15,
     "please_fill_the_input": MessageLookupByLibrary.simpleMessage(
       "Please fill the input here",
     ),
@@ -677,7 +789,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Something went wrong while requesting withdraw",
     ),
     "required": MessageLookupByLibrary.simpleMessage("Required"),
-    "requiredField": m14,
+    "requiredField": m16,
     "reset_password": MessageLookupByLibrary.simpleMessage("Reset Password"),
     "restore": MessageLookupByLibrary.simpleMessage("Restore"),
     "restore_this_product": MessageLookupByLibrary.simpleMessage(

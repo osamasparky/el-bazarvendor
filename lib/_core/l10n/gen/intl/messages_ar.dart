@@ -38,17 +38,21 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m8(data) => "اختيارات الخانة${data}";
 
-  static String m9(amount) => "هيتخصم ${amount} من رصيدك.";
+  static String m9(name) => "تمسح ${name}؟";
 
-  static String m10(balance) => "رصيدك ${balance}، ومش كفاية للباقة دي.";
+  static String m10(name) => "لينك صفحتك على ${name}";
 
-  static String m11(plan) => "طلبك لباقة ${plan} وصل، ومستني موافقة الإدارة.";
+  static String m11(amount) => "هيتخصم ${amount} من رصيدك.";
 
-  static String m12(count) => "تقدر تضيف ${count} منتج";
+  static String m12(balance) => "رصيدك ${balance}، ومش كفاية للباقة دي.";
 
-  static String m13(days) => "شغّالة لمدة ${days} يوم";
+  static String m13(plan) => "طلبك لباقة ${plan} وصل، ومستني موافقة الإدارة.";
 
-  static String m14(data) => "خانة مطلوبة${data}";
+  static String m14(count) => "تقدر تضيف ${count} منتج";
+
+  static String m15(days) => "شغّالة لمدة ${days} يوم";
+
+  static String m16(data) => "خانة مطلوبة${data}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -384,6 +388,98 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "kyc_needed": MessageLookupByLibrary.simpleMessage("محتاج توثيق الحساب"),
     "language": MessageLookupByLibrary.simpleMessage("اللغة"),
+    "links_add_link": MessageLookupByLibrary.simpleMessage("ضيف رابط"),
+    "links_add_number": MessageLookupByLibrary.simpleMessage("ضيف رقم"),
+    "links_both": MessageLookupByLibrary.simpleMessage("الاتنين"),
+    "links_calls": MessageLookupByLibrary.simpleMessage("مكالمات"),
+    "links_code_no_name": MessageLookupByLibrary.simpleMessage(
+      "اكتب اسم المتجر الأول",
+    ),
+    "links_code_no_name_note": MessageLookupByLibrary.simpleMessage(
+      "وبعدها كودك هيجهز",
+    ),
+    "links_code_ready": MessageLookupByLibrary.simpleMessage("كود متجرك جاهز"),
+    "links_code_ready_note": MessageLookupByLibrary.simpleMessage(
+      "اعرضه أو اطبعه أو ابعت اللينك",
+    ),
+    "links_code_title": MessageLookupByLibrary.simpleMessage("كود المتجر"),
+    "links_code_wait": MessageLookupByLibrary.simpleMessage(
+      "الكود هيشتغل بعد ما الإدارة توافق على متجرك.",
+    ),
+    "links_copied": MessageLookupByLibrary.simpleMessage("اللينك اتنسخ"),
+    "links_copy": MessageLookupByLibrary.simpleMessage("انسخ"),
+    "links_delete_ask": m9,
+    "links_delete_link": MessageLookupByLibrary.simpleMessage("امسح الرابط"),
+    "links_delete_note": MessageLookupByLibrary.simpleMessage(
+      "هيختفي من صفحة متجرك كمان.",
+    ),
+    "links_edit_link": MessageLookupByLibrary.simpleMessage("عدّل الرابط"),
+    "links_edit_number": MessageLookupByLibrary.simpleMessage("عدّل الرقم"),
+    "links_email_empty": MessageLookupByLibrary.simpleMessage("اكتب الإيميل"),
+    "links_link_empty": MessageLookupByLibrary.simpleMessage("الصق اللينك"),
+    "links_link_note": MessageLookupByLibrary.simpleMessage(
+      "افتح صفحتك، اختار مشاركة، والصق اللينك هنا.",
+    ),
+    "links_link_of": m10,
+    "links_link_site": MessageLookupByLibrary.simpleMessage("لينك الموقع"),
+    "links_menu": MessageLookupByLibrary.simpleMessage("الروابط وكود المتجر"),
+    "links_move": MessageLookupByLibrary.simpleMessage("رتّب"),
+    "links_name": MessageLookupByLibrary.simpleMessage("الاسم اللي هيظهر"),
+    "links_new_link": MessageLookupByLibrary.simpleMessage("رابط جديد"),
+    "links_new_number": MessageLookupByLibrary.simpleMessage("رقم جديد"),
+    "links_no_links": MessageLookupByLibrary.simpleMessage(
+      "لسه مفيش روابط. ضيف صفحاتك عشان الناس تتابعك.",
+    ),
+    "links_no_numbers": MessageLookupByLibrary.simpleMessage(
+      "لسه مفيش أرقام. ضيف رقم عشان المشترين يكلموك.",
+    ),
+    "links_number": MessageLookupByLibrary.simpleMessage("الرقم"),
+    "links_number_empty": MessageLookupByLibrary.simpleMessage("اكتب الرقم"),
+    "links_number_for": MessageLookupByLibrary.simpleMessage("الرقم ده لإيه؟"),
+    "links_number_for_hint": MessageLookupByLibrary.simpleMessage(
+      "مثال: المبيعات",
+    ),
+    "links_numbers": MessageLookupByLibrary.simpleMessage("أرقام التواصل"),
+    "links_numbers_note": MessageLookupByLibrary.simpleMessage(
+      "بتظهر على طول في صفحة متجرك.",
+    ),
+    "links_pages": MessageLookupByLibrary.simpleMessage("الصفحات والروابط"),
+    "links_pages_note": MessageLookupByLibrary.simpleMessage(
+      "بتظهر لما المشتري يفتح الكود.",
+    ),
+    "links_pages_note_drag": MessageLookupByLibrary.simpleMessage(
+      "بتظهر لما المشتري يفتح الكود. اسحب عشان ترتّبها.",
+    ),
+    "links_picture_not_saved": MessageLookupByLibrary.simpleMessage(
+      "الصورة ماتحفظتش. اسمح للتطبيق يضيف صور، وجرّب تاني.",
+    ),
+    "links_picture_saved": MessageLookupByLibrary.simpleMessage(
+      "الصورة اتحفظت في صورك",
+    ),
+    "links_preview": MessageLookupByLibrary.simpleMessage("هيظهر كده"),
+    "links_print": MessageLookupByLibrary.simpleMessage("اطبعه للمحل"),
+    "links_save_link": MessageLookupByLibrary.simpleMessage("احفظ الرابط"),
+    "links_save_number": MessageLookupByLibrary.simpleMessage("احفظ الرقم"),
+    "links_save_picture": MessageLookupByLibrary.simpleMessage("احفظ الصورة"),
+    "links_scan": MessageLookupByLibrary.simpleMessage(
+      "صوّر الكود وتابعنا في كل مكان",
+    ),
+    "links_see_page": MessageLookupByLibrary.simpleMessage(
+      "شوف الصفحة زي المشتري",
+    ),
+    "links_share_page": MessageLookupByLibrary.simpleMessage("شارك الصفحة"),
+    "links_shows": MessageLookupByLibrary.simpleMessage("إظهار"),
+    "links_shows_on_page": MessageLookupByLibrary.simpleMessage(
+      "يظهر في صفحة متجرك",
+    ),
+    "links_title": MessageLookupByLibrary.simpleMessage("الروابط والأرقام"),
+    "links_what_for": MessageLookupByLibrary.simpleMessage(
+      "الرابط ده بتاع إيه؟",
+    ),
+    "links_whatsapp": MessageLookupByLibrary.simpleMessage("واتساب"),
+    "links_whatsapp_calls": MessageLookupByLibrary.simpleMessage(
+      "واتساب ومكالمات",
+    ),
     "loading_label": MessageLookupByLibrary.simpleMessage("ثانية واحدة..."),
     "login": MessageLookupByLibrary.simpleMessage("دخول"),
     "login_success": MessageLookupByLibrary.simpleMessage("اتسجل الدخول"),
@@ -522,18 +618,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "placed": MessageLookupByLibrary.simpleMessage("جديد"),
     "placed_order": MessageLookupByLibrary.simpleMessage("طلبات جديدة"),
     "plan": MessageLookupByLibrary.simpleMessage("الباقة"),
-    "plan_cost_note": m9,
+    "plan_cost_note": m11,
     "plan_expired_note": MessageLookupByLibrary.simpleMessage(
       "باقتك خلصت. اختار باقة عشان تكمّل بيع.",
     ),
-    "plan_low_balance": m10,
-    "plan_pending_note": m11,
-    "plan_products_count": m12,
+    "plan_low_balance": m12,
+    "plan_pending_note": m13,
+    "plan_products_count": m14,
     "plan_update": MessageLookupByLibrary.simpleMessage("غيّر الباقة"),
     "plan_used_before": MessageLookupByLibrary.simpleMessage(
       "استخدمتها قبل كده",
     ),
-    "plan_valid_for": m13,
+    "plan_valid_for": m15,
     "please_fill_the_input": MessageLookupByLibrary.simpleMessage(
       "اكتب بياناتك عشان تفتح متجرك",
     ),
@@ -613,7 +709,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "حصلت مشكلة في طلب السحب، جرّب تاني",
     ),
     "required": MessageLookupByLibrary.simpleMessage("مطلوب"),
-    "requiredField": m14,
+    "requiredField": m16,
     "reset_password": MessageLookupByLibrary.simpleMessage("رجّع كلمة السر"),
     "restore": MessageLookupByLibrary.simpleMessage("رجّعه"),
     "restore_this_product": MessageLookupByLibrary.simpleMessage(

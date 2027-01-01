@@ -4463,6 +4463,506 @@ class TR {
   String get send_report {
     return Intl.message('Send report', name: 'send_report', desc: '', args: []);
   }
+
+  /// `Links and store code`
+  String get links_menu {
+    return Intl.message(
+      'Links and store code',
+      name: 'links_menu',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Links and numbers`
+  String get links_title {
+    return Intl.message(
+      'Links and numbers',
+      name: 'links_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add a link`
+  String get links_add_link {
+    return Intl.message(
+      'Add a link',
+      name: 'links_add_link',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `See the page as a shopper`
+  String get links_see_page {
+    return Intl.message(
+      'See the page as a shopper',
+      name: 'links_see_page',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Contact numbers`
+  String get links_numbers {
+    return Intl.message(
+      'Contact numbers',
+      name: 'links_numbers',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `They show straight away on your store page.`
+  String get links_numbers_note {
+    return Intl.message(
+      'They show straight away on your store page.',
+      name: 'links_numbers_note',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No numbers yet. Add one so shoppers can reach you.`
+  String get links_no_numbers {
+    return Intl.message(
+      'No numbers yet. Add one so shoppers can reach you.',
+      name: 'links_no_numbers',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add a number`
+  String get links_add_number {
+    return Intl.message(
+      'Add a number',
+      name: 'links_add_number',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pages and links`
+  String get links_pages {
+    return Intl.message(
+      'Pages and links',
+      name: 'links_pages',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `They show when a shopper opens your code.`
+  String get links_pages_note {
+    return Intl.message(
+      'They show when a shopper opens your code.',
+      name: 'links_pages_note',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `They show when a shopper opens your code. Drag to order them.`
+  String get links_pages_note_drag {
+    return Intl.message(
+      'They show when a shopper opens your code. Drag to order them.',
+      name: 'links_pages_note_drag',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No links yet. Add your pages so people can follow you.`
+  String get links_no_links {
+    return Intl.message(
+      'No links yet. Add your pages so people can follow you.',
+      name: 'links_no_links',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Store code`
+  String get links_code_title {
+    return Intl.message(
+      'Store code',
+      name: 'links_code_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your store code is ready`
+  String get links_code_ready {
+    return Intl.message(
+      'Your store code is ready',
+      name: 'links_code_ready',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Show it, print it or send the link`
+  String get links_code_ready_note {
+    return Intl.message(
+      'Show it, print it or send the link',
+      name: 'links_code_ready_note',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Write your store name first`
+  String get links_code_no_name {
+    return Intl.message(
+      'Write your store name first',
+      name: 'links_code_no_name',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your code will be ready after that`
+  String get links_code_no_name_note {
+    return Intl.message(
+      'Your code will be ready after that',
+      name: 'links_code_no_name_note',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The code works after your store is approved.`
+  String get links_code_wait {
+    return Intl.message(
+      'The code works after your store is approved.',
+      name: 'links_code_wait',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Move`
+  String get links_move {
+    return Intl.message('Move', name: 'links_move', desc: '', args: []);
+  }
+
+  /// `Show`
+  String get links_shows {
+    return Intl.message('Show', name: 'links_shows', desc: '', args: []);
+  }
+
+  /// `WhatsApp`
+  String get links_whatsapp {
+    return Intl.message('WhatsApp', name: 'links_whatsapp', desc: '', args: []);
+  }
+
+  /// `Calls`
+  String get links_calls {
+    return Intl.message('Calls', name: 'links_calls', desc: '', args: []);
+  }
+
+  /// `Both`
+  String get links_both {
+    return Intl.message('Both', name: 'links_both', desc: '', args: []);
+  }
+
+  /// `WhatsApp and calls`
+  String get links_whatsapp_calls {
+    return Intl.message(
+      'WhatsApp and calls',
+      name: 'links_whatsapp_calls',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New number`
+  String get links_new_number {
+    return Intl.message(
+      'New number',
+      name: 'links_new_number',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Edit the number`
+  String get links_edit_number {
+    return Intl.message(
+      'Edit the number',
+      name: 'links_edit_number',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Number`
+  String get links_number {
+    return Intl.message('Number', name: 'links_number', desc: '', args: []);
+  }
+
+  /// `Write the number`
+  String get links_number_empty {
+    return Intl.message(
+      'Write the number',
+      name: 'links_number_empty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `What is this number for?`
+  String get links_number_for {
+    return Intl.message(
+      'What is this number for?',
+      name: 'links_number_for',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Example: Sales`
+  String get links_number_for_hint {
+    return Intl.message(
+      'Example: Sales',
+      name: 'links_number_for_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Shows on your store page`
+  String get links_shows_on_page {
+    return Intl.message(
+      'Shows on your store page',
+      name: 'links_shows_on_page',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save the number`
+  String get links_save_number {
+    return Intl.message(
+      'Save the number',
+      name: 'links_save_number',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New link`
+  String get links_new_link {
+    return Intl.message('New link', name: 'links_new_link', desc: '', args: []);
+  }
+
+  /// `Edit the link`
+  String get links_edit_link {
+    return Intl.message(
+      'Edit the link',
+      name: 'links_edit_link',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save the link`
+  String get links_save_link {
+    return Intl.message(
+      'Save the link',
+      name: 'links_save_link',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete the link`
+  String get links_delete_link {
+    return Intl.message(
+      'Delete the link',
+      name: 'links_delete_link',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `What is this link for?`
+  String get links_what_for {
+    return Intl.message(
+      'What is this link for?',
+      name: 'links_what_for',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your page link on {name}`
+  String links_link_of(Object name) {
+    return Intl.message(
+      'Your page link on $name',
+      name: 'links_link_of',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Site link`
+  String get links_link_site {
+    return Intl.message(
+      'Site link',
+      name: 'links_link_site',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open your page, choose share, and paste the link here.`
+  String get links_link_note {
+    return Intl.message(
+      'Open your page, choose share, and paste the link here.',
+      name: 'links_link_note',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Paste the link`
+  String get links_link_empty {
+    return Intl.message(
+      'Paste the link',
+      name: 'links_link_empty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Write the email`
+  String get links_email_empty {
+    return Intl.message(
+      'Write the email',
+      name: 'links_email_empty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Name that shows`
+  String get links_name {
+    return Intl.message(
+      'Name that shows',
+      name: 'links_name',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `It will look like this`
+  String get links_preview {
+    return Intl.message(
+      'It will look like this',
+      name: 'links_preview',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete {name}?`
+  String links_delete_ask(Object name) {
+    return Intl.message(
+      'Delete $name?',
+      name: 'links_delete_ask',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `It will go from your store page too.`
+  String get links_delete_note {
+    return Intl.message(
+      'It will go from your store page too.',
+      name: 'links_delete_note',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Scan the code and follow us everywhere`
+  String get links_scan {
+    return Intl.message(
+      'Scan the code and follow us everywhere',
+      name: 'links_scan',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Copy`
+  String get links_copy {
+    return Intl.message('Copy', name: 'links_copy', desc: '', args: []);
+  }
+
+  /// `Link copied`
+  String get links_copied {
+    return Intl.message(
+      'Link copied',
+      name: 'links_copied',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save picture`
+  String get links_save_picture {
+    return Intl.message(
+      'Save picture',
+      name: 'links_save_picture',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The picture is in your photos`
+  String get links_picture_saved {
+    return Intl.message(
+      'The picture is in your photos',
+      name: 'links_picture_saved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The picture was not saved. Allow the app to add photos, then try again.`
+  String get links_picture_not_saved {
+    return Intl.message(
+      'The picture was not saved. Allow the app to add photos, then try again.',
+      name: 'links_picture_not_saved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Print for shop`
+  String get links_print {
+    return Intl.message(
+      'Print for shop',
+      name: 'links_print',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Share the page`
+  String get links_share_page {
+    return Intl.message(
+      'Share the page',
+      name: 'links_share_page',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<TR> {

@@ -94,5 +94,7 @@ class Endpoints {
   static const String customerBlock = '/customer/block';
   static const String customerUnblock = '/customer/unblock';
 
+  static const String storeLinks = '/store-links';
+
   static const String updateFCM = '/update/fcm-token';
 }

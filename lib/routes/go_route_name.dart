@@ -52,6 +52,9 @@ class RouteNames {
   static const RouteName accountSettings = RouteName('account-settings');
   // static const RouteName changeAccount = RouteName('change-account');
   static const RouteName storeInformation = RouteName('store-information');
+  static const RouteName storeLinks = RouteName('store-links');
+  static const RouteName storeLinkEdit = RouteName('store-link-edit');
+  static const RouteName storeCode = RouteName('store-code');
   static const RouteName subscription = RouteName('subscription');
   static const RouteName campaign = RouteName('campaign');
   static const RouteName editCampaign = RouteName('edit-campaign');

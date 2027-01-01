@@ -11,6 +11,7 @@ import 'package:zeina_seller/features/product/repository/product_repo.dart';
 import 'package:zeina_seller/features/region/repository/region_repo.dart';
 import 'package:zeina_seller/features/seller_info/repository/seller_info_repo.dart';
 import 'package:zeina_seller/features/settings/repository/settings_repo.dart';
+import 'package:zeina_seller/features/store_links/repository/store_links_repo.dart';
 import 'package:zeina_seller/features/subscription/repository/subscription_repo.dart';
 import 'package:zeina_seller/features/support_ticket/repository/ticket_repository.dart';
 import 'package:zeina_seller/features/total_balance/repository/total_balance_repo.dart';
@@ -48,4 +49,5 @@ configureDependencies() async {
   locate.registerSingleton<PDFCtrl>(PDFCtrl());
   locate.registerSingleton<KycRepo>(KycRepo());
   locate.registerSingleton<DepositRepo>(DepositRepo());
+  locate.registerSingleton<StoreLinksRepo>(StoreLinksRepo());
 }

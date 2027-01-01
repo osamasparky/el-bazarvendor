@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:zeina_seller/features/store_links/repository/store_links_repo.dart';
 import 'package:zeina_seller/main.export.dart';
 
 class RemoteDB extends Database with ApiHandler {
@@ -832,6 +833,13 @@ class RemoteDB extends Database with ApiHandler {
   FutureResponse<String> postCustomerSafety(String url, QMap data) => apiCallHandlerBase(
         call: () => _dio.post(url, data: data),
         mapper: (map) => map['message'].toString(),
+      );
+
+  //! numbers, links and the store's code
+
+  FutureResponse<StoreLinksData> storeLinks([String? path, QMap? data]) => apiCallHandlerBase(
+        call: () => path == null ? _dio.get(Endpoints.storeLinks) : _dio.post('${Endpoints.storeLinks}/$path', data: data),
+        mapper: StoreLinksData.fromMap,
       );
 
   //! fcm

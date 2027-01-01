@@ -6,12 +6,15 @@ import 'package:zeina_seller/features/region/repository/region_repo.dart';
 import 'package:zeina_seller/main.export.dart';
 import 'package:zeina_seller/routes/routes.dart';
 
+import 'retry_interceptor.dart';
+
 export 'package:dio/dio.dart' show DioException;
 
 class DioClient {
   DioClient({this.useEvent = true}) {
     _dio = Dio(_options)..httpClientAdapter = _adapter;
 
+    _dio.interceptors.add(RetryInterceptor(_dio));
     _dio.interceptors.add(_interceptorsWrapper());
 
     _dio.interceptors.add(Logger.dioLogger());

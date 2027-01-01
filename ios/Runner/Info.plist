@@ -47,6 +47,8 @@
 		<true/>
 		<key>NSCameraUsageDescription</key>
 	<string>ElBazar Seller uses the camera so you can take photos of your products and your store. البازار للبائعين بيستخدم الكاميرا علشان تصوّر منتجاتك ومتجرك.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>ElBazar Seller adds the picture of your store code to your photos when you tap save. البازار للبائعين بيحفظ صورة كود متجرك في صورك لما تضغط احفظ.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>ElBazar Seller opens your photos so you can add pictures of your products and your store. البازار للبائعين بيفتح صورك علشان تضيف صور منتجاتك ومتجرك.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>

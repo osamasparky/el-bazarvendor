@@ -40,6 +40,9 @@ class HostedImage extends StatelessWidget {
   /// if [onImgTap] is null this will be ignored
   final bool enablePreviewing;
 
+  /// The site sends the smaller WebP copy of a photo when it is accepted.
+  static const headers = {'Accept': 'image/webp,image/*,*/*;q=0.8'};
+
   static ImageProvider provider(
     String url, {
     int? maxHeight,
@@ -47,6 +50,7 @@ class HostedImage extends StatelessWidget {
   }) {
     return CachedNetworkImageProvider(
       url,
+      headers: headers,
       maxHeight: maxHeight,
       maxWidth: maxWidth,
     );
@@ -73,6 +77,7 @@ class HostedImage extends StatelessWidget {
               )
           : onImgTap,
       child: CachedNetworkImage(
+        httpHeaders: headers,
         imageUrl: url,
         height: height,
         width: width,

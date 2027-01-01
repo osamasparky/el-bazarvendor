@@ -23,6 +23,10 @@ import 'package:zeina_seller/features/profile/view/profile_view.dart';
 import 'package:zeina_seller/features/region/view/currency_view.dart';
 import 'package:zeina_seller/features/seller_info/view/seller_profile_view.dart';
 import 'package:zeina_seller/features/settings/controller/settings_ctrl.dart';
+import 'package:zeina_seller/features/store_links/view/link_edit_view.dart';
+import 'package:zeina_seller/features/store_links/view/local/store_links_kit.dart';
+import 'package:zeina_seller/features/store_links/view/store_code_view.dart';
+import 'package:zeina_seller/features/store_links/view/store_links_view.dart';
 import 'package:zeina_seller/features/subscription/view/subscription_view.dart';
 import 'package:zeina_seller/features/support_ticket/view/ticket_list.dart';
 import 'package:zeina_seller/features/support_ticket/view/ticket_view.dart';
@@ -483,6 +487,33 @@ final routeListProvider = Provider.family
                 pageBuilder: (context, state) => const NoTransitionPage(
                       child: SubscriptionView(),
                     )),
+            GoRoute(
+              parentNavigatorKey: rootKey,
+              path: RouteNames.storeLinks.path,
+              name: RouteNames.storeLinks.name,
+              pageBuilder: (context, state) => MaterialPage(
+                key: state.pageKey,
+                child: const StoreLinksView(),
+              ),
+            ),
+            GoRoute(
+              parentNavigatorKey: rootKey,
+              path: RouteNames.storeLinkEdit.path,
+              name: RouteNames.storeLinkEdit.name,
+              pageBuilder: (context, state) => MaterialPage(
+                key: state.pageKey,
+                child: LinkEditView(link: state.extra is StoreLink ? state.extra! as StoreLink : null),
+              ),
+            ),
+            GoRoute(
+              parentNavigatorKey: rootKey,
+              path: RouteNames.storeCode.path,
+              name: RouteNames.storeCode.name,
+              pageBuilder: (context, state) => MaterialPage(
+                key: state.pageKey,
+                child: const StoreCodeView(),
+              ),
+            ),
             GoRoute(
               parentNavigatorKey: rootKey,
               path: RouteNames.storeInformation.path,
