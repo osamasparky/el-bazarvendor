@@ -14,6 +14,14 @@ class ChatRepo extends Repo {
     return data;
   }
 
+  FutureResponse<String> reportCustomer(String id, String reason, String details) =>
+      rdb.postCustomerSafety(Endpoints.customerReport, {'customer_id': id, 'reason': reason, 'details': details});
+
+  FutureResponse<String> setBlocked(String id, bool blocked) => rdb.postCustomerSafety(
+        blocked ? Endpoints.customerBlock : Endpoints.customerUnblock,
+        {'customer_id': id},
+      );
+
   FutureResponse<PagedItem<CustomerMessage>> loadMoreFromUrl(String url) async {
     final data =
         await rdb.pagedItemFromUrl(url, 'messages', CustomerMessage.fromMap);

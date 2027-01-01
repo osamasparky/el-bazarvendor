@@ -512,5 +512,18 @@
   "campaign_upto": "خصم لحد {value}%",
   "campaign_flat": "خصم {value}",
   "payment_method_unsupported": "طريقة الدفع دي مش متاحة",
-  "attributes_label": "الصفات"
+  "attributes_label": "الصفات",
+  "report_customer": "بلّغ عن العميل",
+  "block_customer": "احظر العميل",
+  "unblock_customer": "إلغاء الحظر",
+  "block": "حظر",
+  "block_customer_body": "مش هتقدروا تبعتوا رسايل لبعض إنت والعميل. تقدر تلغي الحظر من نفس القايمة.",
+  "customer_blocked_note": "إنت حاظر العميل ده. الغِ الحظر من القايمة فوق علشان تبعتله.",
+  "reason_offensive": "محتوى مسيء أو غير لائق",
+  "reason_harassment": "مضايقة أو تهديد",
+  "reason_spam": "إعلانات أو رسايل مزعجة",
+  "reason_fraud": "نصب أو تضليل",
+  "reason_other": "سبب تاني",
+  "report_details_hint": "تفاصيل أكتر (اختياري)",
+  "send_report": "ابعت البلاغ"
 }

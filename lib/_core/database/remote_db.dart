@@ -828,6 +828,12 @@ class RemoteDB extends Database with ApiHandler {
     return data;
   }
 
+  /// Report, block or unblock a customer (App Store guideline 1.2).
+  FutureResponse<String> postCustomerSafety(String url, QMap data) => apiCallHandlerBase(
+        call: () => _dio.post(url, data: data),
+        mapper: (map) => map['message'].toString(),
+      );
+
   //! fcm
 
   @override

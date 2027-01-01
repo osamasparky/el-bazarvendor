@@ -121,6 +121,11 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "available_plans": MessageLookupByLibrary.simpleMessage("الباقات المتاحة"),
     "balance_label": MessageLookupByLibrary.simpleMessage("الرصيد"),
+    "block": MessageLookupByLibrary.simpleMessage("حظر"),
+    "block_customer": MessageLookupByLibrary.simpleMessage("احظر العميل"),
+    "block_customer_body": MessageLookupByLibrary.simpleMessage(
+      "مش هتقدروا تبعتوا رسايل لبعض إنت والعميل. تقدر تلغي الحظر من نفس القايمة.",
+    ),
     "brand": MessageLookupByLibrary.simpleMessage("الماركة"),
     "campaign": MessageLookupByLibrary.simpleMessage("العروض"),
     "campaign_flat": m0,
@@ -170,6 +175,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "current_plan": MessageLookupByLibrary.simpleMessage("باقتك الحالية"),
     "custom_data": MessageLookupByLibrary.simpleMessage("بيانات إضافية"),
     "custom_information": MessageLookupByLibrary.simpleMessage("بيانات إضافية"),
+    "customer_blocked_note": MessageLookupByLibrary.simpleMessage(
+      "إنت حاظر العميل ده. الغِ الحظر من القايمة فوق علشان تبعتله.",
+    ),
     "customer_info": MessageLookupByLibrary.simpleMessage("بيانات العميل"),
     "customer_label": MessageLookupByLibrary.simpleMessage("العميل"),
     "customer_name": MessageLookupByLibrary.simpleMessage("اسم العميل"),
@@ -577,6 +585,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "really_want_to_delete_this_product": MessageLookupByLibrary.simpleMessage(
       "عايز تمسح المنتج ده؟",
     ),
+    "reason_fraud": MessageLookupByLibrary.simpleMessage("نصب أو تضليل"),
+    "reason_harassment": MessageLookupByLibrary.simpleMessage(
+      "مضايقة أو تهديد",
+    ),
+    "reason_offensive": MessageLookupByLibrary.simpleMessage(
+      "محتوى مسيء أو غير لائق",
+    ),
+    "reason_other": MessageLookupByLibrary.simpleMessage("سبب تاني"),
+    "reason_spam": MessageLookupByLibrary.simpleMessage(
+      "إعلانات أو رسايل مزعجة",
+    ),
     "receivable": MessageLookupByLibrary.simpleMessage("هيوصلك"),
     "refuse_product": MessageLookupByLibrary.simpleMessage("منتجات اترفضت"),
     "regain_access": MessageLookupByLibrary.simpleMessage(
@@ -586,6 +605,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "regular_price": MessageLookupByLibrary.simpleMessage("السعر"),
     "renew": MessageLookupByLibrary.simpleMessage("جدّد"),
     "reply_label": MessageLookupByLibrary.simpleMessage("رد"),
+    "report_customer": MessageLookupByLibrary.simpleMessage("بلّغ عن العميل"),
+    "report_details_hint": MessageLookupByLibrary.simpleMessage(
+      "تفاصيل أكتر (اختياري)",
+    ),
     "requestWithdrawErr": MessageLookupByLibrary.simpleMessage(
       "حصلت مشكلة في طلب السحب، جرّب تاني",
     ),
@@ -624,6 +647,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "seller_center": MessageLookupByLibrary.simpleMessage("مركز البائع"),
     "seller_profile": MessageLookupByLibrary.simpleMessage("بيانات البائع"),
     "send_label": MessageLookupByLibrary.simpleMessage("إرسال"),
+    "send_report": MessageLookupByLibrary.simpleMessage("ابعت البلاغ"),
     "server_error": MessageLookupByLibrary.simpleMessage(
       "في مشكلة في السيرفر، جرّب تاني بعد شوية",
     ),
@@ -759,6 +783,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "type_keywords": MessageLookupByLibrary.simpleMessage("اكتب كلمات البحث"),
     "type_label": MessageLookupByLibrary.simpleMessage("النوع"),
+    "unblock_customer": MessageLookupByLibrary.simpleMessage("إلغاء الحظر"),
     "update": MessageLookupByLibrary.simpleMessage("احفظ"),
     "updateAttribute": MessageLookupByLibrary.simpleMessage("احفظ المواصفة"),
     "update_digital_product": MessageLookupByLibrary.simpleMessage(

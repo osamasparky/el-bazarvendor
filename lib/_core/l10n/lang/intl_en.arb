@@ -512,5 +512,18 @@
   "campaign_upto": "Up to {value}% off",
   "campaign_flat": "{value} off",
   "payment_method_unsupported": "This payment method is not available",
-  "attributes_label": "Attributes"
+  "attributes_label": "Attributes",
+  "report_customer": "Report customer",
+  "block_customer": "Block customer",
+  "unblock_customer": "Unblock",
+  "block": "Block",
+  "block_customer_body": "You and this customer won't be able to message each other. You can undo this from the same menu.",
+  "customer_blocked_note": "You blocked this customer. Unblock them from the menu above to send messages.",
+  "reason_offensive": "Offensive or inappropriate content",
+  "reason_harassment": "Harassment or threats",
+  "reason_spam": "Spam",
+  "reason_fraud": "Fraud or misleading",
+  "reason_other": "Something else",
+  "report_details_hint": "More details (optional)",
+  "send_report": "Send report"
 }

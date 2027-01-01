@@ -64,6 +64,19 @@ class ChatMessageCtrl extends _$ChatMessageCtrl {
     return data.isRight();
   }
 
+  Future<void> report(String reason, String details) async {
+    final data = await _repo.reportCustomer(id, reason, details);
+    data.fold((l) => Toaster.showError(l), (r) => Toaster.showSuccess(r.data));
+  }
+
+  Future<void> setBlocked(bool blocked) async {
+    final data = await _repo.setBlocked(id, blocked);
+    data.fold((l) => Toaster.showError(l), (r) {
+      Toaster.showSuccess(r.data);
+      ref.invalidateSelf();
+    });
+  }
+
   Future<List<File>> pickFiles() async {
     final newFiles = await locate<FilePickerRepo>().pickFiles();
 

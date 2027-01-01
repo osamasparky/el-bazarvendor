@@ -12,6 +12,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../controller/chat_ctrl.dart';
 import 'local/customer_chat_bubble.dart';
+import 'local/customer_safety_menu.dart';
 
 class CustomerChatView extends HookConsumerWidget {
   const CustomerChatView({super.key, required this.id});
@@ -82,7 +83,8 @@ class CustomerChatView extends HookConsumerWidget {
                 },
                 icon: const Icon(Icons.share_rounded),
               ),
-            ],
+            ] else
+              CustomerSafetyMenu(id: id, isBlocked: messagesData.isBlocked),
           ],
         ),
         body: Column(
@@ -158,84 +160,94 @@ class CustomerChatView extends HookConsumerWidget {
                 ),
               ),
             ),
-            Padding(
-              padding: Insets.padH.copyWith(bottom: 10),
-              child: Row(
-                children: [
-                  GestureDetector(
-                    onTap: () async {
-                      if (files.value.isEmpty) {
-                        files.value = await chatCtrl().pickFiles();
-                      } else {
-                        showModalBottomSheet(
-                          context: context,
-                          showDragHandle: true,
-                          isScrollControlled: true,
-                          builder: (_) => SelectedFilesSheet(files: files),
-                        );
-                      }
-                    },
-                    child: CircleAvatar(
-                      backgroundColor: files.value.isEmpty
-                          ? context.colors.outline.withOpacity(.6)
-                          : context.colors.primary,
-                      foregroundColor: files.value.isEmpty
-                          ? context.colors.onSurface
-                          : context.colors.onPrimary,
-                      child: files.value.isEmpty
-                          ? const RotationTransition(
-                              turns: AlwaysStoppedAnimation(30 / 360),
-                              child: Icon(Icons.attach_file),
-                            )
-                          : Text('${files.value.length}'),
-                    ),
-                  ),
-                  const Gap(Insets.med),
-                  Flexible(
-                    child: TextFormField(
-                      controller: msgCtrl,
-                      maxLines: null,
-                      textInputAction: TextInputAction.newline,
-                      keyboardType: TextInputType.multiline,
-                      onTap: () {
-                        if (selected.value.isNotEmpty) selected.value = [];
+            if (messagesData.isBlocked)
+              Padding(
+                padding: Insets.padAll,
+                child: Text(
+                  TR.of(context).customer_blocked_note,
+                  textAlign: TextAlign.center,
+                  style: context.textTheme.bodyLarge,
+                ),
+              )
+            else
+              Padding(
+                padding: Insets.padH.copyWith(bottom: 10),
+                child: Row(
+                  children: [
+                    GestureDetector(
+                      onTap: () async {
+                        if (files.value.isEmpty) {
+                          files.value = await chatCtrl().pickFiles();
+                        } else {
+                          showModalBottomSheet(
+                            context: context,
+                            showDragHandle: true,
+                            isScrollControlled: true,
+                            builder: (_) => SelectedFilesSheet(files: files),
+                          );
+                        }
                       },
-                      decoration: InputDecoration(
-                        constraints: BoxConstraints(
-                          maxHeight: context.height * 0.2,
-                        ),
-                        hintText: TR.current.write_something,
+                      child: CircleAvatar(
+                        backgroundColor: files.value.isEmpty
+                            ? context.colors.outline.withOpacity(.6)
+                            : context.colors.primary,
+                        foregroundColor: files.value.isEmpty
+                            ? context.colors.onSurface
+                            : context.colors.onPrimary,
+                        child: files.value.isEmpty
+                            ? const RotationTransition(
+                                turns: AlwaysStoppedAnimation(30 / 360),
+                                child: Icon(Icons.attach_file),
+                              )
+                            : Text('${files.value.length}'),
                       ),
                     ),
-                  ),
-                  const Gap(Insets.med),
-                  IconButton.filled(
-                    onPressed: () async {
-                      isSending.value = true;
-                      final result =
-                          await chatCtrl().reply(msgCtrl.text, files.value);
-                      isSending.value = false;
-                      if (!result) return;
-
-                      msgCtrl.clear();
-                      files.value = [];
-                    },
-                    icon: isSending.value
-                        ? SizedBox.square(
-                            dimension: 20,
-                            child: CircularProgressIndicator(
-                              color: context.colors.onPrimary,
-                              strokeWidth: 3,
-                            ),
-                          )
-                        : Transform.rotate(
-                            angle: -math.pi / 5,
-                            child: const Icon(Icons.send_rounded),
+                    const Gap(Insets.med),
+                    Flexible(
+                      child: TextFormField(
+                        controller: msgCtrl,
+                        maxLines: null,
+                        textInputAction: TextInputAction.newline,
+                        keyboardType: TextInputType.multiline,
+                        onTap: () {
+                          if (selected.value.isNotEmpty) selected.value = [];
+                        },
+                        decoration: InputDecoration(
+                          constraints: BoxConstraints(
+                            maxHeight: context.height * 0.2,
                           ),
-                  ),
-                ],
+                          hintText: TR.current.write_something,
+                        ),
+                      ),
+                    ),
+                    const Gap(Insets.med),
+                    IconButton.filled(
+                      onPressed: () async {
+                        isSending.value = true;
+                        final result =
+                            await chatCtrl().reply(msgCtrl.text, files.value);
+                        isSending.value = false;
+                        if (!result) return;
+
+                        msgCtrl.clear();
+                        files.value = [];
+                      },
+                      icon: isSending.value
+                          ? SizedBox.square(
+                              dimension: 20,
+                              child: CircularProgressIndicator(
+                                color: context.colors.onPrimary,
+                                strokeWidth: 3,
+                              ),
+                            )
+                          : Transform.rotate(
+                              angle: -math.pi / 5,
+                              child: const Icon(Icons.send_rounded),
+                            ),
+                    ),
+                  ],
+                ),
               ),
-            ),
           ],
         ),
       ),

@@ -5,10 +5,14 @@ class CustomerMessageData {
   const CustomerMessageData({
     required this.messages,
     required this.customer,
+    this.isBlocked = false,
   });
 
   final PagedItem<CustomerMessage> messages;
   final Customer? customer;
+
+  /// This seller blocked the customer: no messages either way.
+  final bool isBlocked;
 
   factory CustomerMessageData.fromMap(Map<String, dynamic> map) {
     return CustomerMessageData(
@@ -17,6 +21,7 @@ class CustomerMessageData {
         (s) => CustomerMessage.fromMap(s),
       ),
       customer: Customer.fromMap(map['user']),
+      isBlocked: map['is_blocked'] == true,
     );
   }
 
@@ -26,6 +31,7 @@ class CustomerMessageData {
     return CustomerMessageData(
       messages: messages ?? this.messages,
       customer: customer,
+      isBlocked: isBlocked,
     );
   }
 
@@ -33,6 +39,7 @@ class CustomerMessageData {
     return {
       'messages': messages.toMap((e) => e.toMap()),
       'user': customer?.toMap(),
+      'is_blocked': isBlocked,
     };
   }
 }

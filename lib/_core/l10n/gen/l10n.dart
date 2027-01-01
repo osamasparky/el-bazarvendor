@@ -4348,6 +4348,121 @@ class TR {
       args: [],
     );
   }
+
+  /// `Report customer`
+  String get report_customer {
+    return Intl.message(
+      'Report customer',
+      name: 'report_customer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Block customer`
+  String get block_customer {
+    return Intl.message(
+      'Block customer',
+      name: 'block_customer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unblock`
+  String get unblock_customer {
+    return Intl.message(
+      'Unblock',
+      name: 'unblock_customer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Block`
+  String get block {
+    return Intl.message('Block', name: 'block', desc: '', args: []);
+  }
+
+  /// `You and this customer won't be able to message each other. You can undo this from the same menu.`
+  String get block_customer_body {
+    return Intl.message(
+      'You and this customer won\'t be able to message each other. You can undo this from the same menu.',
+      name: 'block_customer_body',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You blocked this customer. Unblock them from the menu above to send messages.`
+  String get customer_blocked_note {
+    return Intl.message(
+      'You blocked this customer. Unblock them from the menu above to send messages.',
+      name: 'customer_blocked_note',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Offensive or inappropriate content`
+  String get reason_offensive {
+    return Intl.message(
+      'Offensive or inappropriate content',
+      name: 'reason_offensive',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Harassment or threats`
+  String get reason_harassment {
+    return Intl.message(
+      'Harassment or threats',
+      name: 'reason_harassment',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Spam`
+  String get reason_spam {
+    return Intl.message('Spam', name: 'reason_spam', desc: '', args: []);
+  }
+
+  /// `Fraud or misleading`
+  String get reason_fraud {
+    return Intl.message(
+      'Fraud or misleading',
+      name: 'reason_fraud',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Something else`
+  String get reason_other {
+    return Intl.message(
+      'Something else',
+      name: 'reason_other',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `More details (optional)`
+  String get report_details_hint {
+    return Intl.message(
+      'More details (optional)',
+      name: 'report_details_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Send report`
+  String get send_report {
+    return Intl.message('Send report', name: 'send_report', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<TR> {

@@ -90,6 +90,9 @@ class Endpoints {
   static const String chatList = '/customer/chat/list';
   static String chatMessage(String id) => '/customer/chat/messages/$id';
   static const String chatSendMessage = '/customer/chat/send/message';
+  static const String customerReport = '/customer/report';
+  static const String customerBlock = '/customer/block';
+  static const String customerUnblock = '/customer/unblock';
 
   static const String updateFCM = '/update/fcm-token';
 }

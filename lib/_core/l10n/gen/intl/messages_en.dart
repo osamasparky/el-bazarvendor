@@ -137,6 +137,11 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "available_plans": MessageLookupByLibrary.simpleMessage("Available plans"),
     "balance_label": MessageLookupByLibrary.simpleMessage("Balance"),
+    "block": MessageLookupByLibrary.simpleMessage("Block"),
+    "block_customer": MessageLookupByLibrary.simpleMessage("Block customer"),
+    "block_customer_body": MessageLookupByLibrary.simpleMessage(
+      "You and this customer won\'t be able to message each other. You can undo this from the same menu.",
+    ),
     "brand": MessageLookupByLibrary.simpleMessage("Brand"),
     "campaign": MessageLookupByLibrary.simpleMessage("Campaign"),
     "campaign_flat": m0,
@@ -189,6 +194,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "custom_data": MessageLookupByLibrary.simpleMessage("Custom data"),
     "custom_information": MessageLookupByLibrary.simpleMessage(
       "Custom information",
+    ),
+    "customer_blocked_note": MessageLookupByLibrary.simpleMessage(
+      "You blocked this customer. Unblock them from the menu above to send messages.",
     ),
     "customer_info": MessageLookupByLibrary.simpleMessage(
       "Customer Information",
@@ -641,6 +649,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "really_want_to_delete_this_product": MessageLookupByLibrary.simpleMessage(
       "Really want to delete this product?",
     ),
+    "reason_fraud": MessageLookupByLibrary.simpleMessage("Fraud or misleading"),
+    "reason_harassment": MessageLookupByLibrary.simpleMessage(
+      "Harassment or threats",
+    ),
+    "reason_offensive": MessageLookupByLibrary.simpleMessage(
+      "Offensive or inappropriate content",
+    ),
+    "reason_other": MessageLookupByLibrary.simpleMessage("Something else"),
+    "reason_spam": MessageLookupByLibrary.simpleMessage("Spam"),
     "receivable": MessageLookupByLibrary.simpleMessage("Receivable"),
     "refuse_product": MessageLookupByLibrary.simpleMessage("Refuse Product"),
     "regain_access": MessageLookupByLibrary.simpleMessage(
@@ -652,6 +669,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "regular_price": MessageLookupByLibrary.simpleMessage("Regular Price"),
     "renew": MessageLookupByLibrary.simpleMessage("Renew"),
     "reply_label": MessageLookupByLibrary.simpleMessage("Reply"),
+    "report_customer": MessageLookupByLibrary.simpleMessage("Report customer"),
+    "report_details_hint": MessageLookupByLibrary.simpleMessage(
+      "More details (optional)",
+    ),
     "requestWithdrawErr": MessageLookupByLibrary.simpleMessage(
       "Something went wrong while requesting withdraw",
     ),
@@ -694,6 +715,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "seller_center": MessageLookupByLibrary.simpleMessage("Seller Center"),
     "seller_profile": MessageLookupByLibrary.simpleMessage("Seller Profile"),
     "send_label": MessageLookupByLibrary.simpleMessage("Send"),
+    "send_report": MessageLookupByLibrary.simpleMessage("Send report"),
     "server_error": MessageLookupByLibrary.simpleMessage(
       "Server problem, please try again later",
     ),
@@ -835,6 +857,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "trashed_product": MessageLookupByLibrary.simpleMessage("Trashed Product"),
     "type_keywords": MessageLookupByLibrary.simpleMessage("Type Keywords"),
     "type_label": MessageLookupByLibrary.simpleMessage("Type"),
+    "unblock_customer": MessageLookupByLibrary.simpleMessage("Unblock"),
     "update": MessageLookupByLibrary.simpleMessage("Update"),
     "updateAttribute": MessageLookupByLibrary.simpleMessage("Update Attribute"),
     "update_digital_product": MessageLookupByLibrary.simpleMessage(
