@@ -6,7 +6,6 @@ import 'package:flutter/foundation.dart';
 import 'package:html_editor_enhanced_plus/html_editor.dart';
 import 'package:html_editor_enhanced_plus/src/html_editor_controller_unsupported.dart'
     as unsupported;
-import 'package:meta/meta.dart';
 
 /// Controller for web
 class HtmlEditorController extends unsupported.HtmlEditorController {
